@@ -36,97 +36,6 @@ a { color: inherit; }
 button { font: inherit; color: inherit; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* ---------- Header ---------- */
-/* the islands left · logo in the true centre · Partners right (same as the rest of the site) */
-.header {
-  position: fixed; inset: 0 0 auto; z-index: 50; height: var(--header);
-  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 32px;
-  padding: 0 clamp(24px, 5vw, 56px); pointer-events: none;  /* same side margins as the rest of the site */
-}
-.header > * { pointer-events: auto; }
-.header::before {
-  content: ""; position: absolute; inset: 0 auto -24px 0; width: 62%; z-index: -1; pointer-events: none;
-  background: linear-gradient(180deg, rgba(10, 16, 12, 0.34), rgba(10, 16, 12, 0));
-  -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent); mask-image: linear-gradient(90deg, #000 70%, transparent);
-}
-.header--light::before { width: 100%; -webkit-mask-image: none; mask-image: none; }
-.brand { grid-column: 2; grid-row: 1; justify-self: center; display: flex; flex-direction: column; gap: 6px; color: #fff; text-decoration: none; }
-.brand img { width: 170px; height: auto; }  /* same logo size as the rest of the site (23px tall) */
-/* the centred logo sits where a split panel's photograph fades into the page: a soft shadow keeps it legible */
-.header:not(.header--light) .brand img { filter: drop-shadow(0 1px 10px rgba(10, 16, 12, 0.45)); }
-/* header links look exactly like the footer's: small Inter capitals, softened, full colour on hover.
-   Dark over the cream side of a panel, white over a dark panel (the script toggles .header--light). */
-.nav { display: flex; align-items: center; gap: 24px; color: rgba(29, 35, 30, 0.72); }
-.nav--left { grid-column: 1; grid-row: 1; justify-self: start; }
-.header-actions { grid-column: 3; grid-row: 1; justify-self: end; display: flex; align-items: center; gap: 24px; }
-/* Contact: the site's green pill, opens the request form */
-.nav-cta {
-  display: inline-flex; align-items: center; gap: 10px; height: 32px; padding: 0 10px 0 16px;
-  border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 999px; color: #fff; background: rgba(54, 113, 73, 0.92);
-  box-shadow: inset 0 1px rgba(255, 255, 255, 0.16), 0 10px 28px rgba(0, 0, 0, 0.16);
-  font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; line-height: 1; white-space: nowrap; cursor: pointer;
-  transition: background-color 0.4s var(--ease), transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
-}
-.nav-cta:hover { background: #418356; transform: translateY(-1px); box-shadow: inset 0 1px rgba(255, 255, 255, 0.22), 0 16px 36px rgba(0, 0, 0, 0.24); }
-.nav-cta:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
-.nav-cta .cta-arrow { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); transition: transform 0.4s var(--ease); }
-.nav-cta:hover .cta-arrow { transform: translateX(2px); }
-.header--light .nav { color: rgba(255, 255, 255, 0.72); }
-/* the islands always sit over a photograph, so they stay white */
-.nav--left, .header--light .nav--left { color: rgba(255, 255, 255, 0.78); }
-.nav > a {
-  position: relative; color: inherit; text-decoration: none; white-space: nowrap;
-  font-family: var(--sans); font-style: normal; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.17em; text-transform: uppercase;
-  transition: color 0.5s var(--ease);
-}
-.nav > a::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 1px;
-  background: currentColor; opacity: 0; transform: scaleX(0.3);
-  transition: opacity 0.36s var(--ease), transform 0.36s var(--ease);
-}
-.nav > a:hover { color: var(--ink); }
-.header--light .nav > a:hover, .nav--left > a:hover { color: #fff; }
-.nav > a:hover::after { opacity: 0.65; transform: scaleX(1); }
-.nav > a[aria-current]::after { opacity: 0.9; transform: scaleX(1); }
-
-/* the bar has its own see-through dark background, so its text stays white and legible over every panel */
-.header { background: rgba(10, 12, 11, 0.5); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-.header::before { display: none; }
-.header .nav, .header.header--light .nav { color: rgba(255, 255, 255, 0.82); }
-.header .nav > a:hover { color: #fff; }
-.header:not(.header--light) .brand img { filter: none; }
-
-/* menu button and phone menu (shown when the links fold away) */
-.nav-toggle {
-  display: none; position: relative; width: 40px; height: 40px; margin-right: -9px;
-  padding: 0; border: 0; background: none; color: #fff; cursor: pointer;
-}
-.header--light .nav-toggle { color: #fff; }
-.nav-toggle span { position: absolute; left: 10px; right: 10px; top: 50%; }
-.nav-toggle span::before, .nav-toggle span::after {
-  content: ""; position: absolute; left: 0; right: 0; height: 1.5px; background: currentColor; transition: transform 0.3s var(--ease), top 0.3s var(--ease);
-}
-.nav-toggle span::before { top: -4px; }
-.nav-toggle span::after { top: 3px; }
-.nav-toggle[aria-expanded="true"] span::before { top: 0; transform: rotate(45deg); }
-.nav-toggle[aria-expanded="true"] span::after { top: 0; transform: rotate(-45deg); }
-.nav-toggle:focus-visible { outline: 1px solid currentColor; outline-offset: 2px; border-radius: 4px; }
-.nav-menu {
-  position: absolute; top: 100%; left: 0; right: 0; display: flex; flex-direction: column;
-  padding: 6px clamp(24px, 5vw, 56px) 18px; background: var(--paper); color: var(--ink);
-  border-top: 1px solid var(--line); box-shadow: 0 24px 50px rgba(10, 16, 12, 0.16);
-}
-.nav-menu[hidden] { display: none; }
-.nav-menu-heading { margin: 16px 0 2px; color: var(--ink-faint); font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
-.nav-menu a { padding: 13px 0; border-bottom: 1px solid var(--line); color: var(--ink); font-size: 16px; text-decoration: none; }
-.nav-menu a:has(+ .nav-menu-heading), .nav-menu a:last-child { border-bottom: 0; }
-.nav-menu a[aria-current] { color: var(--accent); }
-/* same as the rest of the site: the links show from 1280px; below that they fold into the menu (Contact stays) */
-@media (max-width: 1279px) {
-  .header .nav { display: none; }
-  .brand { grid-column: 1; justify-self: start; }
-  .nav-toggle { display: block; }
-}
 
 /* ---------- Panels ---------- */
 .panel {
@@ -251,54 +160,51 @@ button { font: inherit; color: inherit; }
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(90deg, rgba(10, 16, 12, 0.78) 0%, rgba(10, 16, 12, 0.42) 46%, rgba(10, 16, 12, 0.08) 100%);
 }
-.why-copy { position: relative; z-index: 1; width: min(520px, 100%); padding: 0 var(--gutter) clamp(96px, 16vh, 160px); }
+.why-copy { position: relative; z-index: 1; width: min(520px, 100%); }
+/* the copy bottom-left, a charter-only form on the right; the last panel may grow taller than the screen */
+.why {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); align-items: end; gap: var(--gutter);
+  height: auto; min-height: 100vh; padding: calc(var(--header) + 32px) var(--gutter) clamp(64px, 10vh, 120px);
+}
+.charter-card {
+  position: relative; z-index: 1; padding: 30px 30px 28px; border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(10, 16, 12, 0.46); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+}
+.charter-form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 22px; }
+.cf-wide, .cf-title { grid-column: 1 / -1; }
+.cf-title { margin: 0 0 2px; font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1.05; }
+.charter-form fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.charter-form legend, .cf-field label { margin-bottom: 10px; padding: 0; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255, 255, 255, 0.7); }
+.cf-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.cf-choice { position: relative; }
+.cf-choice input { position: absolute; opacity: 0; pointer-events: none; }
+.cf-choice span {
+  display: inline-block; padding: 7px 16px; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 999px;
+  font-family: var(--serif); font-style: italic; font-size: 17px; cursor: pointer; transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+.cf-choice input:checked + span { background: #fff; color: var(--ink); border-color: #fff; }
+.cf-choice input:focus-visible + span { outline: 1px solid #fff; outline-offset: 3px; }
+.cf-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.cf-field label { margin-bottom: 0; }
+.cf-optional { letter-spacing: 0.08em; text-transform: none; color: rgba(255, 255, 255, 0.45); }
+.cf-field input, .cf-field textarea {
+  width: 100%; padding: 7px 0 9px; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.45); border-radius: 0;
+  background: transparent; color: #fff; font: inherit; font-size: 15px; outline: none; color-scheme: dark;
+}
+.cf-field textarea { min-height: 56px; resize: vertical; }
+.cf-field input::placeholder, .cf-field textarea::placeholder { color: rgba(255, 255, 255, 0.42); }
+.cf-field input:focus, .cf-field textarea:focus { border-bottom-color: #fff; }
+.cf-error { margin: 0; font-size: 13px; color: #f3d9a4; }
+.cf-error[hidden], .charter-form[hidden], .cf-done[hidden] { display: none; }
+.charter-form .cf-send { grid-column: 1 / -1; justify-self: end; margin-top: 6px; color: #fff; }
+.cf-done { outline: none; }
+.cf-done b { display: block; font-family: var(--serif); font-weight: 400; font-size: 32px; }
+.cf-done p { margin: 12px 0 0; font-size: 14px; line-height: 1.65; color: rgba(255, 255, 255, 0.84); }
+.cf-done .text-link { color: #fff; }
 .why-copy .eyebrow { font-family: var(--serif); font-style: italic; font-size: 20px; letter-spacing: 0; text-transform: none; margin-bottom: 4px; }
 .why-copy h2 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 3.8vw, 58px); line-height: 1; }
 .why-copy p { margin: 22px 0 0; font-size: 14px; line-height: 1.7; color: rgba(255, 255, 255, 0.84); }
 .why-copy p + p { margin-top: 12px; }
-
-/* ---------- Request dialog ---------- */
-.request { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: #fff; }
-.request::backdrop { background: rgba(10, 16, 12, 0.4); }
-.request-bg { position: fixed; inset: 0; z-index: -1; }
-.request-bg img { width: 100%; height: 100%; object-fit: cover; filter: blur(14px) brightness(0.62); transform: scale(1.06); }
-.request-inner {
-  min-height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gutter);
-  padding: calc(var(--header) + 32px) var(--gutter) 56px;
-}
-.request-intro h2 { margin: 0; max-width: 460px; font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 3.4vw, 52px); line-height: 1.02; }
-.request-intro p { margin: 18px 0 0; max-width: 380px; font-size: 14px; line-height: 1.65; color: rgba(255, 255, 255, 0.8); }
-.request-close {
-  position: fixed; top: 24px; right: var(--gutter); z-index: 2; width: 44px; height: 44px; border: 1px solid rgba(255, 255, 255, 0.4);
-  border-radius: 50%; background: rgba(10, 16, 12, 0.3); color: #fff; font-size: 20px; line-height: 1; cursor: pointer;
-}
-.request-close:hover { background: rgba(10, 16, 12, 0.55); }
-.request-form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 26px; align-content: start; max-width: 560px; }
-.request-form fieldset { grid-column: 1 / -1; margin: 0; padding: 0; border: 0; }
-.request-form legend { margin-bottom: 12px; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255, 255, 255, 0.7); }
-.choices { display: flex; flex-wrap: wrap; gap: 8px; }
-.choice input { position: absolute; opacity: 0; pointer-events: none; }
-.choice span {
-  display: inline-block; padding: 9px 18px; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 999px;
-  font-family: var(--serif); font-style: italic; font-size: 18px; cursor: pointer; transition: background 0.3s, color 0.3s, border-color 0.3s;
-}
-.choice input:checked + span { background: #fff; color: var(--ink); border-color: #fff; }
-.choice input:focus-visible + span { outline: 1px solid #fff; outline-offset: 3px; }
-.field { display: flex; flex-direction: column; gap: 6px; }
-.field--wide { grid-column: 1 / -1; }
-.field label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255, 255, 255, 0.7); }
-.field input, .field textarea {
-  width: 100%; padding: 8px 0 10px; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.45); border-radius: 0;
-  background: transparent; color: #fff; font: inherit; font-size: 15px; outline: none; color-scheme: dark;
-}
-.field textarea { min-height: 72px; resize: vertical; }
-.field input::placeholder, .field textarea::placeholder { color: rgba(255, 255, 255, 0.42); }
-.field input:focus, .field textarea:focus { border-bottom-color: #fff; }
-.request-send { grid-column: 1 / -1; justify-self: end; }
-.request-done { grid-column: 2; align-self: start; max-width: 520px; }
-.request-form[hidden], .request-done[hidden] { display: none; }
-.request-done b { display: block; font-family: var(--serif); font-weight: 400; font-size: 32px; }
-.request-done p { margin: 12px 0 0; font-size: 14px; line-height: 1.65; color: rgba(255, 255, 255, 0.82); }
 
 /* ---------- Reveal ---------- */
 .reveal { opacity: 0; transform: translateY(26px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
@@ -309,7 +215,6 @@ button { font: inherit; color: inherit; }
 
 /* ---------- Tablet and phone: panels become a normal scroll ---------- */
 @media (max-width: 900px) {
-  .nav-toggle, .header--light .nav-toggle { color: #fff; }
   .panel { position: relative; height: auto; min-height: 0; box-shadow: none; }
   .split { grid-template-columns: 1fr; }
   .split-photo { height: 72vh; min-height: 460px; }
@@ -331,69 +236,148 @@ button { font: inherit; color: inherit; }
   .homes { grid-template-columns: 1fr 1fr; }
   .homes .home:last-child { grid-column: 1 / -1; }
   .homes .home:last-child .home-img { aspect-ratio: 16 / 10; }
-  .why { min-height: 100vh; }
-  .why-copy { padding-bottom: 72px; }
-  .request-inner { grid-template-columns: 1fr; gap: 36px; padding-top: calc(var(--header) + 24px); }
-  .request-form { grid-template-columns: 1fr; }
-  .request-done { grid-column: 1; }
+  .why { grid-template-columns: 1fr; align-items: start; gap: 36px; padding-bottom: 72px; }
 }
-/* header on smaller screens: the same sizes as the rest of the site */
+/* the shared header is 62px tall on smaller screens */
 @media (max-width: 860px) {
   :root { --header: 62px; }
-  .header { padding: 0 22px; column-gap: 16px; }
-  .nav-menu { padding-left: 22px; padding-right: 22px; }
-  .brand img { width: 148px; }
-  .header-actions { gap: 12px; }
-  .nav-toggle { margin-right: -6px; }
-}
-@media (max-width: 640px) {
-  .header { padding: 0 16px; column-gap: 10px; }
-  .nav-menu { padding-left: 16px; padding-right: 16px; }
-  .brand img { width: 132px; }
-  .header .nav-cta { font-size: 10px; letter-spacing: 0.08em; padding: 0 13px; }
-  .header .nav-cta .cta-arrow { display: none; }
 }
 @media (max-width: 480px) {
   .frame { flex-basis: 64%; }
   .why-copy p { font-size: 13.5px; }
+  .charter-card { padding: 24px 20px; }
+  .charter-form { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
   .frame-img img, .home-img img { transition: none; }
-  .nav-toggle span::before, .nav-toggle span::after { transition: none; }
 }
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="footer.css?v=7ca023a5">
-<link rel="stylesheet" href="type.css?v=10">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="footer.css?v=d544415f">
+<link rel="stylesheet" href="nav.css?v=d544415f">
+<link rel="stylesheet" href="type.css?v=11">
 </head>
 <body>
 
-<header class="header header--light" id="header">
-  <nav class="nav nav--left" aria-label="Homes">
-    <a href="grace-bay-pavilion.html" title="Grace Bay Pavilion, Providenciales">Turks &amp; Caicos</a>
-    <a href="colombier-house.html" title="Colombier House, Gustavia">St. Barts</a>
-    <a href="pink-sands-courtyard.html" title="Pink Sands Courtyard, Harbour Island">Bahamas</a>
-  </nav>
-  <a class="brand" href="index.html" aria-label="Avetre home">
-    <img src="img/avetre-logo-horizontal-white.svg" alt="Avetre" width="128" height="17">
-  </a>
-  <div class="header-actions">
-    <nav class="nav nav--right" aria-label="Main">
+<!-- nav:start · generated by tools/build_nav.py from partials/nav.html. Edit the partial, then run the script; do not edit this block by hand. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="avetre-mark" viewBox="226 217 779 578">
+    <path d="M 238 743 L 239 747 L 241 751 L 245 755 L 250 757 L 258 757 L 261 756 L 264 754 L 266 752 L 276 736 L 279 733 L 312 684 L 323 666 L 343 637 L 352 626 L 374 604 L 387 594 L 403 584 L 417 577 L 436 570 L 448 567 L 459 565 L 468 564 L 488 564 L 502 566 L 510 568 L 521 572 L 532 577 L 548 587 L 564 600 L 588 624 L 606 645 L 610 651 L 618 660 L 643 686 L 663 704 L 684 721 L 704 735 L 731 751 L 757 763 L 783 772 L 807 778 L 834 782 L 845 783 L 968 783 L 972 782 L 980 778 L 983 775 L 984 775 L 986 773 L 986 772 L 989 769 L 992 763 L 993 759 L 993 748 L 991 741 L 960 684 L 954 675 L 944 655 L 932 635 L 928 626 L 921 613 L 917 608 L 912 597 L 895 568 L 890 557 L 833 456 L 828 449 L 816 428 L 808 412 L 788 379 L 785 372 L 780 365 L 777 358 L 735 286 L 724 271 L 708 255 L 700 249 L 692 244 L 678 237 L 666 233 L 658 231 L 644 229 L 628 229 L 613 231 L 602 234 L 589 239 L 581 243 L 573 248 L 562 256 L 543 275 L 524 302 L 483 363 L 425 452 L 418 461 L 378 523 L 375 526 L 356 555 L 344 575 L 341 578 L 329 598 L 302 638 L 290 658 L 276 678 L 240 734 Z M 582 294 L 588 290 L 602 283 L 608 281 L 622 278 L 639 278 L 650 280 L 656 282 L 665 286 L 675 293 L 685 303 L 692 312 L 698 322 L 731 386 L 766 457 L 791 506 L 814 549 L 840 602 L 874 666 L 889 692 L 900 709 L 912 725 L 918 732 L 926 740 L 926 742 L 919 748 L 908 754 L 896 758 L 888 760 L 873 762 L 853 762 L 843 761 L 831 759 L 816 755 L 797 748 L 776 737 L 771 734 L 753 721 L 738 708 L 724 694 L 716 685 L 699 664 L 697 660 L 693 656 L 688 648 L 679 636 L 672 628 L 669 624 L 667 620 L 654 603 L 648 596 L 630 578 L 617 567 L 607 560 L 597 554 L 575 543 L 555 536 L 547 534 L 528 531 L 495 531 L 486 532 L 469 535 L 457 538 L 430 547 L 410 556 L 390 568 L 385 570 L 386 568 L 389 565 L 411 533 L 423 514 L 444 485 L 513 383 L 514 380 L 548 331 L 560 315 L 577 298 Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" stroke="currentColor" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="avetre-word" viewBox="23 837 1183 134">
+    <path d="M 1069 841 L 1066 846 L 1066 963 L 1067 965 L 1071 969 L 1073 970 L 1079 971 L 1104 970 L 1124 971 L 1195 971 L 1196 970 L 1200 970 L 1204 966 L 1205 964 L 1205 958 L 1203 954 L 1200 952 L 1182 951 L 1161 952 L 1148 951 L 1086 951 L 1085 924 L 1087 913 L 1182 913 L 1184 912 L 1187 909 L 1189 904 L 1189 902 L 1187 897 L 1185 895 L 1180 893 L 1086 892 L 1085 889 L 1087 857 L 1198 857 L 1202 855 L 1204 853 L 1206 848 L 1206 846 L 1204 841 L 1202 839 L 1196 837 L 1171 838 L 1150 837 L 1080 837 L 1074 838 Z M 853 841 L 853 842 L 851 844 L 850 847 L 850 964 L 851 966 L 855 970 L 858 971 L 861 971 L 864 970 L 867 968 L 869 965 L 869 920 L 871 918 L 919 918 L 926 925 L 933 930 L 963 957 L 977 969 L 982 971 L 984 971 L 985 970 L 988 970 L 992 966 L 993 964 L 993 957 L 992 955 L 967 932 L 957 924 L 952 919 L 959 917 L 966 917 L 970 916 L 975 914 L 984 909 L 993 900 L 998 891 L 1000 884 L 1000 871 L 998 864 L 993 855 L 984 846 L 975 841 L 966 838 L 959 837 L 861 837 L 858 838 Z M 870 857 L 879 856 L 956 856 L 962 857 L 971 861 L 977 867 L 980 873 L 980 881 L 978 886 L 976 889 L 972 893 L 965 897 L 961 898 L 947 899 L 871 899 L 869 897 Z M 659 839 L 656 844 L 656 850 L 657 852 L 661 856 L 712 856 L 714 858 L 714 964 L 715 966 L 718 969 L 723 971 L 725 971 L 726 970 L 729 970 L 733 966 L 734 964 L 735 857 L 745 856 L 788 856 L 790 855 L 793 852 L 794 850 L 794 844 L 792 840 L 787 837 L 663 837 Z M 477 842 L 475 846 L 474 851 L 475 963 L 476 965 L 480 969 L 486 971 L 502 971 L 506 970 L 527 971 L 602 971 L 608 970 L 610 968 L 611 968 L 612 967 L 614 961 L 613 957 L 612 955 L 610 953 L 604 951 L 581 952 L 562 951 L 524 951 L 498 952 L 496 951 L 496 913 L 590 913 L 594 911 L 597 906 L 597 900 L 596 898 L 592 894 L 589 893 L 495 892 L 494 860 L 495 858 L 606 857 L 610 855 L 612 853 L 613 851 L 613 843 L 612 841 L 610 839 L 604 837 L 598 837 L 588 838 L 587 837 L 563 837 L 550 838 L 537 837 L 489 837 L 483 838 Z M 239 843 L 239 851 L 254 875 L 263 888 L 280 915 L 284 923 L 290 931 L 294 939 L 303 953 L 312 966 L 313 966 L 315 968 L 319 970 L 323 971 L 327 971 L 331 970 L 335 968 L 340 963 L 376 909 L 408 859 L 411 856 L 414 851 L 414 844 L 412 840 L 407 837 L 402 837 L 399 838 L 395 842 L 352 908 L 328 944 L 325 947 L 323 945 L 317 936 L 311 925 L 303 914 L 282 881 L 273 865 L 268 857 L 262 849 L 261 846 L 257 841 L 257 840 L 252 837 L 246 837 L 243 838 L 240 841 Z M 23 961 L 24 965 L 26 968 L 29 970 L 32 971 L 35 971 L 40 969 L 42 967 L 50 954 L 64 935 L 64 934 L 167 933 L 170 936 L 186 961 L 191 967 L 191 968 L 192 969 L 197 971 L 200 971 L 203 970 L 208 965 L 208 957 L 206 953 L 204 950 L 201 947 L 199 944 L 198 941 L 195 938 L 178 911 L 139 854 L 132 845 L 132 844 L 125 839 L 117 837 L 110 838 L 103 842 L 100 845 L 44 926 L 37 938 L 30 947 L 25 955 Z M 152 913 L 79 912 L 82 907 L 85 904 L 96 887 L 114 862 L 118 861 L 147 902 Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/>
+  </symbol>
+</svg>
+<nav class="site-nav" id="site-nav" aria-label="Main navigation" data-bar="dark">
+  <div class="nav-main">
+    <a class="brand-link" href="index.html" aria-label="Avetre home">
+      <svg class="brand-mark" aria-hidden="true"><use href="#avetre-mark"/></svg>
+      <svg class="brand-word" aria-hidden="true"><use href="#avetre-word"/></svg>
+    </a>
+    <div class="nav-links" aria-label="Primary">
+      <div class="nav-group">
+        <button class="nav-group-toggle" type="button" aria-expanded="false" aria-controls="nav-stays">Stays <svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-dropdown" id="nav-stays" hidden>
+          <a href="grace-bay-pavilion.html"><b>Turks &amp; Caicos</b><span>Grace Bay Pavilion, Providenciales</span></a>
+          <a href="colombier-house.html"><b>St. Barts</b><span>Colombier House, Gustavia</span></a>
+          <a href="pink-sands-courtyard.html"><b>Bahamas</b><span>Pink Sands Courtyard, Harbour Island</span></a>
+          <a href="index.html#homes"><b>All stays</b><span>See all three homes and ask about dates</span></a>
+        </div>
+      </div>
+      <div class="nav-group nav-group--current">
+        <button class="nav-group-toggle" type="button" aria-expanded="false" aria-controls="nav-charter">Charter <svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-dropdown" id="nav-charter" hidden>
+          <a href="#jets"><b>Private jets</b><span>Island hops and nonstop flights home</span></a>
+          <a href="#yachts"><b>Yachts</b><span>Day sails and crewed weeks</span></a>
+          <a href="#cars"><b>Chauffeured cars</b><span>Airport and island drivers</span></a>
+          <a href="charter.html" aria-current="page"><b>All of Charter</b><span>One request for the flights, the boat and every drive</span></a>
+        </div>
+      </div>
+      <a href="owners.html">Owners</a>
       <a href="partners.html">Partners</a>
-    </nav>
-    <button class="nav-cta" type="button" data-request><span>Contact</span><span class="cta-arrow" aria-hidden="true">→</span></button>
-    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span></span></button>
+    </div>
+    <div class="nav-actions">
+      <a class="nav-access-btn" href="access.html">Access</a>
+      <button class="nav-cta" type="button" data-request="charter"><span>Contact</span><span class="cta-arrow" aria-hidden="true">→</span></button>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span></span></button>
+    </div>
   </div>
   <div class="nav-menu" id="nav-menu" hidden>
-    <p class="nav-menu-heading">Stay</p>
+    <p class="nav-menu-heading">Stays</p>
     <a href="grace-bay-pavilion.html" title="Grace Bay Pavilion, Providenciales">Turks &amp; Caicos</a>
     <a href="colombier-house.html" title="Colombier House, Gustavia">St. Barts</a>
     <a href="pink-sands-courtyard.html" title="Pink Sands Courtyard, Harbour Island">Bahamas</a>
-    <p class="nav-menu-heading">Work with us</p>
+    <a href="index.html#homes">All stays</a>
+    <p class="nav-menu-heading">Charter</p>
+    <a href="#jets">Private jets</a>
+    <a href="#yachts">Yachts</a>
+    <a href="#cars">Chauffeured cars</a>
+    <a href="charter.html" aria-current="page">All of Charter</a>
+    <p class="nav-menu-heading">More from Avetre</p>
+    <a class="nav-access" href="access.html">Avetre Access</a>
+    <a href="owners.html">Owners</a>
     <a href="partners.html">Partners</a>
   </div>
-</header>
+</nav>
+<!-- Contact pop-up ("Tell us the trip"), opened by any [data-request] button: data-request="stay" or "charter" picks
+     the kind, "jet", "yacht" or "car" picks Charter with that service. Written into each page by tools/build_nav.py. -->
+<dialog class="request" id="request" aria-labelledby="request-title">
+  <div class="request-bg" aria-hidden="true"><img src="img/charter/harbour.webp" alt=""></div>
+  <button class="request-close" type="button" data-close aria-label="Close">×</button>
+  <div class="request-inner">
+    <div class="request-intro">
+      <h2 id="request-title">Tell us the trip</h2>
+      <p>A villa, a charter, or both. Tell us where, when and who is travelling, and we reply with availability, options and a quote.</p>
+    </div>
+    <form class="request-form" id="request-form" novalidate>
+      <fieldset>
+        <legend>What can we arrange?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="kind" value="stay" checked><span>Stay</span></label>
+          <label class="choice"><input type="radio" name="kind" value="charter"><span>Charter</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="rq-group" data-kind="stay">
+        <legend class="visually-hidden">Your stay</legend>
+        <div class="field"><label for="rq-home">Home</label>
+          <select id="rq-home" name="home">
+            <option value="">Not sure yet</option>
+            <option value="Grace Bay Pavilion">Grace Bay Pavilion · Turks &amp; Caicos</option>
+            <option value="Colombier House">Colombier House · St. Barts</option>
+            <option value="Pink Sands Courtyard">Pink Sands Courtyard · Bahamas</option>
+          </select></div>
+        <div class="field"><label for="rq-stay-guests">Guests</label><input id="rq-stay-guests" name="guests" type="number" min="1" max="20" placeholder="2"></div>
+        <div class="field"><label for="rq-in">Check in</label><input id="rq-in" name="checkin" type="date"></div>
+        <div class="field"><label for="rq-out">Check out</label><input id="rq-out" name="checkout" type="date"></div>
+      </fieldset>
+      <fieldset class="rq-group" data-kind="charter" hidden disabled>
+        <fieldset>
+          <legend>What do you need?</legend>
+          <div class="choices">
+            <label class="choice"><input type="checkbox" name="service" value="jet"><span>Jet</span></label>
+            <label class="choice"><input type="checkbox" name="service" value="yacht"><span>Yacht</span></label>
+            <label class="choice"><input type="checkbox" name="service" value="car"><span>Car</span></label>
+          </div>
+        </fieldset>
+        <div class="field"><label for="rq-from">From</label><input id="rq-from" name="from" placeholder="City or airport"></div>
+        <div class="field"><label for="rq-to">To</label><input id="rq-to" name="to" placeholder="Island or airport"></div>
+        <div class="field"><label for="rq-date">Date</label><input id="rq-date" name="date" type="date"></div>
+        <div class="field"><label for="rq-guests">Guests</label><input id="rq-guests" name="guests" type="number" min="1" max="40" placeholder="2"></div>
+      </fieldset>
+      <div class="field"><label for="rq-name">Your name</label><input id="rq-name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="rq-email">Email</label><input id="rq-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field field--wide"><label for="rq-notes">Anything else</label><textarea id="rq-notes" name="notes" placeholder="A celebration, a private chef, children, arrival times"
+        data-stay="A celebration, a private chef, children, arrival times" data-charter="Return dates, luggage, children, the villa you are staying at"></textarea></div>
+      <button class="text-link request-send" type="submit">send request <span aria-hidden="true">→</span></button>
+    </form>
+    <div class="request-done" id="request-done" hidden>
+      <b>Thank you</b>
+      <p id="request-done-copy">We have your request and will reply by email.</p>
+    </div>
+  </div>
+</dialog>
+<!-- nav:end -->
 
 <main>
   <!-- 1. Hero -->
@@ -404,7 +388,7 @@ button { font: inherit; color: inherit; }
         <p class="eyebrow">Avetre charter · <b>Caribbean</b></p>
         <h1>Private jets, yachts and cars, arranged around your stay</h1>
         <p>One request covers the flight in, the days on the water and every drive in between.</p>
-        <button class="text-link" type="button" data-request>start a request <span aria-hidden="true">→</span></button>
+        <button class="text-link" type="button" data-request="charter">start a request <span aria-hidden="true">→</span></button>
       </div>
     </div>
     <div class="split-side">
@@ -476,7 +460,7 @@ button { font: inherit; color: inherit; }
         <div class="service"><h3>Private jets</h3><p>Light, midsize and long-range aircraft, one way or round trip, with ground handling at both ends.</p></div>
         <div class="service"><h3>Yachts</h3><p>Day charters, sunset sails and crewed weeks, with the tender, the lunch and the swim stops planned.</p></div>
         <div class="service"><h3>Chauffeured cars</h3><p>Meet and greet at the aircraft, on-island drivers and evening transfers to dinner and back.</p></div>
-        <button class="text-link" type="button" data-request>start a request <span aria-hidden="true">→</span></button>
+        <button class="text-link" type="button" data-request="charter">start a request <span aria-hidden="true">→</span></button>
       </div>
     </div>
   </section>
@@ -569,99 +553,93 @@ button { font: inherit; color: inherit; }
       <h2>Avetre charter</h2>
       <p>We already look after the house. Adding the flight, the boat and the drives means one team holds the whole trip, from the first message to the last bag in the car.</p>
       <p>We arrange each booking with the operators, line up the timing and handle the welcome, so the only thing left to plan is the day itself.</p>
-      <button class="text-link" type="button" data-request>start a request <span aria-hidden="true">→</span></button>
+    </div>
+    <div class="charter-card reveal">
+      <form class="charter-form" id="charter-form" novalidate aria-labelledby="cf-title">
+        <h3 class="cf-title" id="cf-title">Plan a charter</h3>
+        <fieldset class="cf-wide">
+          <legend>What do you need?</legend>
+          <div class="cf-choices">
+            <label class="cf-choice"><input type="checkbox" name="service" value="jet"><span>Jet</span></label>
+            <label class="cf-choice"><input type="checkbox" name="service" value="yacht"><span>Yacht</span></label>
+            <label class="cf-choice"><input type="checkbox" name="service" value="car"><span>Car</span></label>
+          </div>
+        </fieldset>
+        <div class="cf-field"><label for="cf-from">From</label><input id="cf-from" name="from" placeholder="City, airport or marina"></div>
+        <div class="cf-field"><label for="cf-to">To</label><input id="cf-to" name="to" placeholder="Island, cay or villa"></div>
+        <div class="cf-field"><label for="cf-depart">Departure</label><input id="cf-depart" name="depart" type="date"></div>
+        <div class="cf-field"><label for="cf-return">Return <span class="cf-optional">optional</span></label><input id="cf-return" name="return" type="date"></div>
+        <div class="cf-field"><label for="cf-guests">Guests</label><input id="cf-guests" name="guests" type="number" min="1" max="40" placeholder="2"></div>
+        <div class="cf-field"><label for="cf-name">Your name</label><input id="cf-name" name="name" autocomplete="name" required></div>
+        <div class="cf-field cf-wide"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="cf-field cf-wide"><label for="cf-notes">Anything else</label><textarea id="cf-notes" name="notes" placeholder="Luggage, children, pets, the villa you are staying at"></textarea></div>
+        <p class="cf-error cf-wide" id="cf-error" role="alert" hidden>Choose a jet, a yacht or a car.</p>
+        <button class="text-link cf-send" type="submit">send charter request <span aria-hidden="true">→</span></button>
+      </form>
+      <div class="cf-done" id="cf-done" hidden tabindex="-1">
+        <b>Thank you</b>
+        <p id="cf-done-copy"></p>
+        <button class="text-link" type="button" id="cf-again">plan another <span aria-hidden="true">→</span></button>
+      </div>
     </div>
   </section>
 </main>
 
 <!-- footer:start · generated by tools/build_nav.py from partials/footer.html. Edit the partial, then run the script; do not edit this block by hand. -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="avetre-mark" viewBox="226 217 779 578">
-    <path d="M 238 743 L 239 747 L 241 751 L 245 755 L 250 757 L 258 757 L 261 756 L 264 754 L 266 752 L 276 736 L 279 733 L 312 684 L 323 666 L 343 637 L 352 626 L 374 604 L 387 594 L 403 584 L 417 577 L 436 570 L 448 567 L 459 565 L 468 564 L 488 564 L 502 566 L 510 568 L 521 572 L 532 577 L 548 587 L 564 600 L 588 624 L 606 645 L 610 651 L 618 660 L 643 686 L 663 704 L 684 721 L 704 735 L 731 751 L 757 763 L 783 772 L 807 778 L 834 782 L 845 783 L 968 783 L 972 782 L 980 778 L 983 775 L 984 775 L 986 773 L 986 772 L 989 769 L 992 763 L 993 759 L 993 748 L 991 741 L 960 684 L 954 675 L 944 655 L 932 635 L 928 626 L 921 613 L 917 608 L 912 597 L 895 568 L 890 557 L 833 456 L 828 449 L 816 428 L 808 412 L 788 379 L 785 372 L 780 365 L 777 358 L 735 286 L 724 271 L 708 255 L 700 249 L 692 244 L 678 237 L 666 233 L 658 231 L 644 229 L 628 229 L 613 231 L 602 234 L 589 239 L 581 243 L 573 248 L 562 256 L 543 275 L 524 302 L 483 363 L 425 452 L 418 461 L 378 523 L 375 526 L 356 555 L 344 575 L 341 578 L 329 598 L 302 638 L 290 658 L 276 678 L 240 734 Z M 582 294 L 588 290 L 602 283 L 608 281 L 622 278 L 639 278 L 650 280 L 656 282 L 665 286 L 675 293 L 685 303 L 692 312 L 698 322 L 731 386 L 766 457 L 791 506 L 814 549 L 840 602 L 874 666 L 889 692 L 900 709 L 912 725 L 918 732 L 926 740 L 926 742 L 919 748 L 908 754 L 896 758 L 888 760 L 873 762 L 853 762 L 843 761 L 831 759 L 816 755 L 797 748 L 776 737 L 771 734 L 753 721 L 738 708 L 724 694 L 716 685 L 699 664 L 697 660 L 693 656 L 688 648 L 679 636 L 672 628 L 669 624 L 667 620 L 654 603 L 648 596 L 630 578 L 617 567 L 607 560 L 597 554 L 575 543 L 555 536 L 547 534 L 528 531 L 495 531 L 486 532 L 469 535 L 457 538 L 430 547 L 410 556 L 390 568 L 385 570 L 386 568 L 389 565 L 411 533 L 423 514 L 444 485 L 513 383 L 514 380 L 548 331 L 560 315 L 577 298 Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" stroke="currentColor" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/>
-  </symbol>
-  <symbol id="avetre-word" viewBox="23 837 1183 134">
-    <path d="M 1069 841 L 1066 846 L 1066 963 L 1067 965 L 1071 969 L 1073 970 L 1079 971 L 1104 970 L 1124 971 L 1195 971 L 1196 970 L 1200 970 L 1204 966 L 1205 964 L 1205 958 L 1203 954 L 1200 952 L 1182 951 L 1161 952 L 1148 951 L 1086 951 L 1085 924 L 1087 913 L 1182 913 L 1184 912 L 1187 909 L 1189 904 L 1189 902 L 1187 897 L 1185 895 L 1180 893 L 1086 892 L 1085 889 L 1087 857 L 1198 857 L 1202 855 L 1204 853 L 1206 848 L 1206 846 L 1204 841 L 1202 839 L 1196 837 L 1171 838 L 1150 837 L 1080 837 L 1074 838 Z M 853 841 L 853 842 L 851 844 L 850 847 L 850 964 L 851 966 L 855 970 L 858 971 L 861 971 L 864 970 L 867 968 L 869 965 L 869 920 L 871 918 L 919 918 L 926 925 L 933 930 L 963 957 L 977 969 L 982 971 L 984 971 L 985 970 L 988 970 L 992 966 L 993 964 L 993 957 L 992 955 L 967 932 L 957 924 L 952 919 L 959 917 L 966 917 L 970 916 L 975 914 L 984 909 L 993 900 L 998 891 L 1000 884 L 1000 871 L 998 864 L 993 855 L 984 846 L 975 841 L 966 838 L 959 837 L 861 837 L 858 838 Z M 870 857 L 879 856 L 956 856 L 962 857 L 971 861 L 977 867 L 980 873 L 980 881 L 978 886 L 976 889 L 972 893 L 965 897 L 961 898 L 947 899 L 871 899 L 869 897 Z M 659 839 L 656 844 L 656 850 L 657 852 L 661 856 L 712 856 L 714 858 L 714 964 L 715 966 L 718 969 L 723 971 L 725 971 L 726 970 L 729 970 L 733 966 L 734 964 L 735 857 L 745 856 L 788 856 L 790 855 L 793 852 L 794 850 L 794 844 L 792 840 L 787 837 L 663 837 Z M 477 842 L 475 846 L 474 851 L 475 963 L 476 965 L 480 969 L 486 971 L 502 971 L 506 970 L 527 971 L 602 971 L 608 970 L 610 968 L 611 968 L 612 967 L 614 961 L 613 957 L 612 955 L 610 953 L 604 951 L 581 952 L 562 951 L 524 951 L 498 952 L 496 951 L 496 913 L 590 913 L 594 911 L 597 906 L 597 900 L 596 898 L 592 894 L 589 893 L 495 892 L 494 860 L 495 858 L 606 857 L 610 855 L 612 853 L 613 851 L 613 843 L 612 841 L 610 839 L 604 837 L 598 837 L 588 838 L 587 837 L 563 837 L 550 838 L 537 837 L 489 837 L 483 838 Z M 239 843 L 239 851 L 254 875 L 263 888 L 280 915 L 284 923 L 290 931 L 294 939 L 303 953 L 312 966 L 313 966 L 315 968 L 319 970 L 323 971 L 327 971 L 331 970 L 335 968 L 340 963 L 376 909 L 408 859 L 411 856 L 414 851 L 414 844 L 412 840 L 407 837 L 402 837 L 399 838 L 395 842 L 352 908 L 328 944 L 325 947 L 323 945 L 317 936 L 311 925 L 303 914 L 282 881 L 273 865 L 268 857 L 262 849 L 261 846 L 257 841 L 257 840 L 252 837 L 246 837 L 243 838 L 240 841 Z M 23 961 L 24 965 L 26 968 L 29 970 L 32 971 L 35 971 L 40 969 L 42 967 L 50 954 L 64 935 L 64 934 L 167 933 L 170 936 L 186 961 L 191 967 L 191 968 L 192 969 L 197 971 L 200 971 L 203 970 L 208 965 L 208 957 L 206 953 L 204 950 L 201 947 L 199 944 L 198 941 L 195 938 L 178 911 L 139 854 L 132 845 L 132 844 L 125 839 L 117 837 L 110 838 L 103 842 L 100 845 L 44 926 L 37 938 L 30 947 L 25 955 Z M 152 913 L 79 912 L 82 907 L 85 904 L 96 887 L 114 862 L 118 861 L 147 902 Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/>
-  </symbol>
-</svg>
 <footer class="site-footer">
     <div class="footer-main">
       <div class="footer-brand">
         <a class="footer-logo" href="index.html" aria-label="Avetre home"><svg class="brand-mark" aria-hidden="true"><use href="#avetre-mark"/></svg><svg class="brand-word" aria-hidden="true"><use href="#avetre-word"/></svg></a>
         <p>Full-service management for luxury villas in Turks &amp; Caicos, St. Barts, and the Bahamas.</p>
       </div>
-      <div class="footer-column"><h3>Owners</h3><a href="index.html#property-review">Free property review</a><a href="index.html#how-it-works">Property memory</a><a href="index.html#savings">Earnings calculator</a><a href="index.html#faq">Owner FAQ</a></div>
-      <div class="footer-column"><h3>Markets</h3><a href="stays.html#turks-caicos">Turks &amp; Caicos</a><a href="stays.html#st-barts">St. Barts</a><a href="stays.html#bahamas">Bahamas</a></div>
-      <div class="footer-column"><h3>Resources</h3><a href="index.html#savings">Management fee guide</a><a href="index.html#product">Getting started</a></div>
-      <div class="footer-column"><h3>Company</h3><a href="stays.html">Find a stay</a><a href="partners.html">Partners</a><a href="index.html#owners">About Avetre</a></div>
+      <div class="footer-column"><h3>Owners</h3><a href="owners.html#property-review">Free property review</a><a href="owners.html#how-it-works">Property memory</a><a href="owners.html#savings">Earnings calculator</a><a href="owners.html#faq">Owner FAQ</a></div>
+      <div class="footer-column"><h3>Markets</h3><a href="index.html#turks-caicos">Turks &amp; Caicos</a><a href="index.html#st-barts">St. Barts</a><a href="index.html#bahamas">Bahamas</a></div>
+      <div class="footer-column"><h3>Resources</h3><a href="owners.html#savings">Management fee guide</a><a href="owners.html#product">Getting started</a></div>
+      <div class="footer-column"><h3>Company</h3><a href="index.html#homes">Find a stay</a><a href="charter.html">Charter</a><a href="access.html">Avetre Access</a><a href="partners.html">Partners</a><a href="owners.html#owners">About Avetre</a></div>
     </div>
     <div class="footer-legal">
       <span>© 2026 Avetre. All rights reserved.</span>
-      <a href="index.html#privacy">Privacy Policy</a>
-      <a href="index.html#terms">Terms of Service</a>
+      <a href="owners.html#privacy">Privacy Policy</a>
+      <a href="owners.html#terms">Terms of Service</a>
     </div>
   </footer>
 <!-- footer:end -->
 
-<!-- Request a charter -->
-<dialog class="request" id="request" aria-labelledby="request-title">
-  <div class="request-bg" aria-hidden="true"><img src="img/charter/harbour.webp" alt=""></div>
-  <button class="request-close" type="button" data-close aria-label="Close">×</button>
-  <div class="request-inner">
-    <div class="request-intro">
-      <h2 id="request-title">Tell us the trip</h2>
-      <p>Where you are going, when and who is travelling. We reply with options and a quote, and hold everything together with your stay.</p>
-    </div>
-    <form class="request-form" id="request-form" novalidate>
-      <fieldset>
-        <legend>What do you need?</legend>
-        <div class="choices">
-          <label class="choice"><input type="checkbox" name="service" value="jet"><span>Jet</span></label>
-          <label class="choice"><input type="checkbox" name="service" value="yacht"><span>Yacht</span></label>
-          <label class="choice"><input type="checkbox" name="service" value="car"><span>Car</span></label>
-        </div>
-      </fieldset>
-      <div class="field"><label for="rq-from">From</label><input id="rq-from" name="from" placeholder="City or airport"></div>
-      <div class="field"><label for="rq-to">To</label><input id="rq-to" name="to" placeholder="Island or airport"></div>
-      <div class="field"><label for="rq-date">Date</label><input id="rq-date" name="date" type="date"></div>
-      <div class="field"><label for="rq-guests">Guests</label><input id="rq-guests" name="guests" type="number" min="1" max="40" placeholder="2"></div>
-      <div class="field"><label for="rq-name">Your name</label><input id="rq-name" name="name" autocomplete="name" required></div>
-      <div class="field"><label for="rq-email">Email</label><input id="rq-email" name="email" type="email" autocomplete="email" required></div>
-      <div class="field field--wide"><label for="rq-notes">Anything else</label><textarea id="rq-notes" name="notes" placeholder="Return dates, luggage, children, the villa you are staying at"></textarea></div>
-      <button class="text-link request-send" type="submit">send request <span aria-hidden="true">→</span></button>
-    </form>
-    <div class="request-done" id="request-done" hidden>
-      <b>Thank you</b>
-      <p id="request-done-copy">We have your request and will reply by email with options.</p>
-    </div>
-  </div>
-</dialog>
 
+<script src="nav.js?v=d544415f"></script>
 <script>
 (function () {
-  /* Header: the nav colour follows the panel under it */
-  var header = document.getElementById("header");
-  var panels = Array.prototype.slice.call(document.querySelectorAll(".panel"));
-  function updateHeader() {
-    var y = header.offsetHeight / 2, current = panels[0];
-    panels.forEach(function (p) { if (p.getBoundingClientRect().top <= y) current = p; });
-    header.classList.toggle("header--light", current.getAttribute("data-nav") === "light");
+  /* Charter form (last panel): at least one service, dates not in the past, return after departure.
+     Like the site's other forms it confirms on the page and does not send anywhere yet. */
+  var cf = document.getElementById("charter-form");
+  if (cf) {
+    var cfDone = document.getElementById("cf-done"), cfError = document.getElementById("cf-error");
+    var cfDepart = document.getElementById("cf-depart"), cfReturn = document.getElementById("cf-return");
+    var cfServices = cf.querySelectorAll('input[name="service"]');
+    var today = new Date().toISOString().slice(0, 10);
+    cfDepart.min = cfReturn.min = today;
+    cfDepart.addEventListener("change", function () {
+      cfReturn.min = cfDepart.value || today;
+      if (cfReturn.value && cfReturn.value < cfDepart.value) cfReturn.value = "";
+    });
+    cfServices.forEach(function (c) { c.addEventListener("change", function () { cfError.hidden = true; }); });
+    cf.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var picked = Array.prototype.filter.call(cfServices, function (c) { return c.checked; }).map(function (c) { return c.value; });
+      cfError.hidden = picked.length > 0;
+      if (!picked.length) { cfServices[0].focus(); return; }
+      if (!cf.checkValidity()) { cf.reportValidity(); return; }
+      var name = cf.elements.name.value.trim().split(" ")[0];
+      var what = picked.join(", ").replace(/, ([^,]*)$/, " and $1");
+      var to = cf.elements.to.value.trim();
+      document.getElementById("cf-done-copy").textContent = "Thanks" + (name ? ", " + name : "") + ". We have your " + what +
+        " request" + (to ? " to " + to : "") + " and will reply by email with options and a quote.";
+      cf.hidden = true; cfDone.hidden = false; cfDone.focus();
+    });
+    document.getElementById("cf-again").addEventListener("click", function () {
+      cf.reset(); cfReturn.min = today; cfDone.hidden = true; cf.hidden = false; cfServices[0].focus();
+    });
   }
-  window.addEventListener("scroll", updateHeader, { passive: true });
-  window.addEventListener("resize", updateHeader);
-  updateHeader();
-
-  /* Phone menu: the links fold into it below 1280px */
-  var navToggle = document.getElementById("nav-toggle");
-  var navMenu = document.getElementById("nav-menu");
-  function setMenu(open) {
-    navMenu.hidden = !open;
-    navToggle.setAttribute("aria-expanded", String(open));
-    navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-  }
-  navToggle.addEventListener("click", function () { setMenu(navMenu.hidden); });
-  navMenu.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !navMenu.hidden) { setMenu(false); navToggle.focus(); } });
-  window.addEventListener("resize", function () { if (window.innerWidth >= 1280 && !navMenu.hidden) setMenu(false); });
 
   /* Reveal panel content as each panel arrives */
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -675,44 +653,23 @@ button { font: inherit; color: inherit; }
     reveals.forEach(function (el) { io.observe(el); });
   }
 
-  /* Section links scroll to the panel's own position, which sticky stacking would otherwise hide */
-  document.querySelectorAll('.nav a[href^="#"], .nav-menu a[href^="#"]').forEach(function (a) {
+  /* Section links scroll to the panel's own position, which sticky stacking would otherwise hide.
+     A stuck panel reports where it is stuck, so its place is worked out from the panels above it. */
+  function panelTop(target) {
+    var panel = target.closest(".panel") || target, top = 0, el = panel.parentElement;
+    for (var s = el.firstElementChild; s && s !== panel; s = s.nextElementSibling) top += s.offsetHeight;
+    while (el) { top += el.offsetTop; el = el.offsetParent; }
+    return top;
+  }
+  document.querySelectorAll('.site-nav a[href^="#"]').forEach(function (a) {
     a.addEventListener("click", function (e) {
       var target = document.querySelector(a.getAttribute("href"));
       if (!target) return;
       e.preventDefault();
-      var top = 0, el = target;
-      while (el) { top += el.offsetTop; el = el.offsetParent; }
-      window.scrollTo({ top: top, behavior: reduced ? "auto" : "smooth" });
+      window.scrollTo({ top: panelTop(target), behavior: reduced ? "auto" : "smooth" });
     });
   });
 
-  /* Request dialog */
-  var dialog = document.getElementById("request");
-  var form = document.getElementById("request-form");
-  var done = document.getElementById("request-done");
-  document.querySelectorAll("[data-request]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var pick = btn.getAttribute("data-request");
-      if (pick) form.querySelectorAll('input[name="service"]').forEach(function (c) { c.checked = c.value === pick; });
-      form.hidden = false; done.hidden = true;
-      if (typeof dialog.showModal === "function") dialog.showModal(); else dialog.setAttribute("open", "");
-      var first = form.querySelector(pick ? "#rq-from" : 'input[name="service"]');
-      if (first) first.focus();
-    });
-  });
-  dialog.querySelector("[data-close]").addEventListener("click", function () { dialog.close(); });
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (!form.checkValidity()) { form.reportValidity(); return; }
-    var name = form.elements.name.value.trim().split(" ")[0];
-    var picked = Array.prototype.filter.call(form.querySelectorAll('input[name="service"]'), function (c) { return c.checked; })
-      .map(function (c) { return c.value === "car" ? "car" : c.value; });
-    var what = picked.length ? picked.join(", ").replace(/, ([^,]*)$/, " and $1") : "charter";
-    document.getElementById("request-done-copy").textContent =
-      "Thanks" + (name ? ", " + name : "") + ". We have your " + what + " request and will reply by email with options.";
-    form.hidden = true; done.hidden = false;
-  });
 })();
 </script>
 </body>

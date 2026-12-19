@@ -1,0 +1,57 @@
+<!-- Contact pop-up ("Tell us the trip"), opened by any [data-request] button: data-request="stay" or "charter" picks
+     the kind, "jet", "yacht" or "car" picks Charter with that service. Written into each page by tools/build_nav.py. -->
+<dialog class="request" id="request" aria-labelledby="request-title">
+  <div class="request-bg" aria-hidden="true"><img src="img/charter/harbour.webp" alt=""></div>
+  <button class="request-close" type="button" data-close aria-label="Close">×</button>
+  <div class="request-inner">
+    <div class="request-intro">
+      <h2 id="request-title">Tell us the trip</h2>
+      <p>A villa, a charter, or both. Tell us where, when and who is travelling, and we reply with availability, options and a quote.</p>
+    </div>
+    <form class="request-form" id="request-form" novalidate>
+      <fieldset>
+        <legend>What can we arrange?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="kind" value="stay" checked><span>Stay</span></label>
+          <label class="choice"><input type="radio" name="kind" value="charter"><span>Charter</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="rq-group" data-kind="stay">
+        <legend class="visually-hidden">Your stay</legend>
+        <div class="field"><label for="rq-home">Home</label>
+          <select id="rq-home" name="home">
+            <option value="">Not sure yet</option>
+            <option value="Grace Bay Pavilion">Grace Bay Pavilion · Turks &amp; Caicos</option>
+            <option value="Colombier House">Colombier House · St. Barts</option>
+            <option value="Pink Sands Courtyard">Pink Sands Courtyard · Bahamas</option>
+          </select></div>
+        <div class="field"><label for="rq-stay-guests">Guests</label><input id="rq-stay-guests" name="guests" type="number" min="1" max="20" placeholder="2"></div>
+        <div class="field"><label for="rq-in">Check in</label><input id="rq-in" name="checkin" type="date"></div>
+        <div class="field"><label for="rq-out">Check out</label><input id="rq-out" name="checkout" type="date"></div>
+      </fieldset>
+      <fieldset class="rq-group" data-kind="charter" hidden disabled>
+        <fieldset>
+          <legend>What do you need?</legend>
+          <div class="choices">
+            <label class="choice"><input type="checkbox" name="service" value="jet"><span>Jet</span></label>
+            <label class="choice"><input type="checkbox" name="service" value="yacht"><span>Yacht</span></label>
+            <label class="choice"><input type="checkbox" name="service" value="car"><span>Car</span></label>
+          </div>
+        </fieldset>
+        <div class="field"><label for="rq-from">From</label><input id="rq-from" name="from" placeholder="City or airport"></div>
+        <div class="field"><label for="rq-to">To</label><input id="rq-to" name="to" placeholder="Island or airport"></div>
+        <div class="field"><label for="rq-date">Date</label><input id="rq-date" name="date" type="date"></div>
+        <div class="field"><label for="rq-guests">Guests</label><input id="rq-guests" name="guests" type="number" min="1" max="40" placeholder="2"></div>
+      </fieldset>
+      <div class="field"><label for="rq-name">Your name</label><input id="rq-name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="rq-email">Email</label><input id="rq-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field field--wide"><label for="rq-notes">Anything else</label><textarea id="rq-notes" name="notes" placeholder="A celebration, a private chef, children, arrival times"
+        data-stay="A celebration, a private chef, children, arrival times" data-charter="Return dates, luggage, children, the villa you are staying at"></textarea></div>
+      <button class="text-link request-send" type="submit">send request <span aria-hidden="true">→</span></button>
+    </form>
+    <div class="request-done" id="request-done" hidden>
+      <b>Thank you</b>
+      <p id="request-done-copy">We have your request and will reply by email.</p>
+    </div>
+  </div>
+</dialog>

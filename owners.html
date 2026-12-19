@@ -1,339 +1,23 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Buy &amp; Sell a Caribbean Villa | Avetre</title>
-<meta name="description" content="Buying or selling a villa in Turks &amp; Caicos, St. Barts or the Bahamas? Avetre introduces you to a trusted partner broker and shows you what the home could earn under our management.">
-<link rel="icon" type="image/svg+xml" href="img/avetre-mark.svg">
-<!-- Share previews: swap the image and URL for absolute links on the live domain -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Avetre">
-<meta property="og:title" content="Buying or selling a villa? Start with Avetre">
-<meta property="og:description" content="An introduction to a trusted partner broker, plus a rental estimate for the home, in Turks &amp; Caicos, St. Barts and the Bahamas.">
-<meta property="og:image" content="img/buy-sell/og-buy-sell.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-/* Avetre Partners: a recruitment page for the firms that work alongside villa owners and their guests.
-   Warm paper sections, one deep-green band for terms and one for applying, serif headlines with an italic turn. */
-:root {
-  --paper: #fbfaf6;
-  --sand-50: #f5f1e8;
-  --sand: #e9d6b6;
-  --sand-deep: #d9bf93;
-  --ink: #1d231e;
-  --ink-soft: #545c56;
-  --ink-faint: #858c86;
-  --green: #22402c;
-  --green-2: #2c5139;
-  --accent: #315f3e;
-  --line: rgba(29, 35, 30, 0.12);
-  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
-  --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --gutter: clamp(20px, 4vw, 56px);
-  --tabs: 58px;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; background: var(--paper); }
-body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--paper); }
-img { display: block; max-width: 100%; }
-a { color: inherit; }
-button, input, select, textarea { font: inherit; color: inherit; }
-section[id] { scroll-margin-top: calc(var(--nav-height, 66px) + 0px + 12px); }
-.wrap { width: min(1180px, 100% - var(--gutter) * 2); margin-inline: auto; }
-.serif { font-family: var(--serif); font-weight: 400; }
-em { font-style: italic; }
-.h-xl, .h-l, .h-m { margin: 0; font-family: var(--serif); font-weight: 400; letter-spacing: -0.012em; text-wrap: balance; }
-.h-xl { font-size: clamp(46px, 6.4vw, 92px); line-height: 0.98; }
-.h-l { font-size: clamp(36px, 4.2vw, 60px); line-height: 1.02; }
-.h-m { font-size: clamp(30px, 3vw, 44px); line-height: 1.05; }
-.lede { margin: 0; color: var(--ink-soft); font-size: 17px; line-height: 1.65; }
-.eyebrow { margin: 0 0 14px; color: var(--ink-faint); font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
-/* Buttons: the same as Home (styles.css). Green pills with a round arrow; forms use Home's review-form button. */
-.cta-button {
-  position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  height: 32px; padding: 0 10px 0 16px; overflow: hidden;
-  border: 1px solid rgba(255,255,255,0.18); border-radius: 999px;
-  color: #fff; background: rgba(54,113,73,0.9);
-  box-shadow: inset 0 1px rgba(255,255,255,0.16), 0 10px 28px rgba(0,0,0,0.18);
-  font-size: 14px; font-weight: 400; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer;
-  transition: background-color 0.48s var(--ease), box-shadow 0.48s var(--ease), transform 0.48s var(--ease), border-color 0.48s var(--ease);
-}
-.cta-button::before {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(110deg, transparent 0%, rgba(255,255,255,0.18) 45%, transparent 62%);
-  opacity: 0; transform: translateX(-80%);
-  transition: opacity 0.48s var(--ease), transform 0.72s var(--ease);
-}
-.cta-button:hover { border-color: rgba(255,255,255,0.36); background: #418356; transform: translateY(-1px); box-shadow: inset 0 1px rgba(255,255,255,0.22), 0 16px 36px rgba(0,0,0,0.28); }
-.cta-button:hover::before { opacity: 1; transform: translateX(80%); }
-.cta-button:active { transform: translateY(0) scale(0.98); }
-.cta-arrow {
-  display: grid; place-items: center; width: 22px; height: 22px; border-radius: 999px; background: rgba(255,255,255,0.14);
-  transition: background-color 0.48s var(--ease), transform 0.48s var(--ease);
-}
-.cta-button:hover .cta-arrow { background: rgba(255,255,255,0.24); transform: translateX(2px); }
-.cta-button--hero { height: 36px; padding-left: 18px; font-size: 15px; }
-/* the second choice beside it: the same pill, clear with a white edge (Home has no second button) */
-.cta-button--ghost { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.55); box-shadow: none; }
-.cta-button--ghost:hover { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.8); box-shadow: none; }
-.form-submit { flex-shrink: 0; padding: 16px 23px; border: 0; border-radius: 5px; background: var(--accent); color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; }
-.form-submit:hover { background: #254b30; }
-.form-submit span { margin-left: 14px; }
-.link { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-size: 14px; font-weight: 500; text-decoration: none; }
-.link span { transition: transform 0.3s var(--ease); }
-.link:hover span { transform: translateX(3px); }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-
-/* ---------- Header over the hero ---------- */
-
-/* ---------- Hero ---------- */
-.hero { position: relative; display: grid; place-items: center; min-height: min(86vh, 820px); padding: 120px var(--gutter) 90px; color: #fff; text-align: center; overflow: hidden; }
-.hero > img, .hero > picture > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% center; }
-
-.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 22, 17, 0.5), rgba(14, 22, 17, 0.42) 50%, rgba(14, 22, 17, 0.55)); }
-.hero-inner { position: relative; z-index: 2; max-width: 980px; }
-.hero .eyebrow { color: rgba(255, 255, 255, 0.85); }
-.hero p.lede { max-width: 620px; margin: 26px auto 0; color: rgba(255, 255, 255, 0.88); }
-.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; }
-
-/* ---------- Sticky section tabs ---------- */
-.tabs { position: sticky; top: 0; z-index: 6; background: var(--sand-50); border-bottom: 1px solid var(--line); box-shadow: 0 6px 18px rgba(29, 35, 30, 0.04); }
-.tabs nav { display: flex; justify-content: center; gap: clamp(18px, 3vw, 40px); height: var(--tabs); overflow-x: auto; scrollbar-width: none; padding-inline: var(--gutter); }
-.tabs nav::-webkit-scrollbar { display: none; }
-.tabs a {
-  position: relative; display: flex; align-items: center; flex: none; color: var(--ink-soft); font-size: 14px; text-decoration: none; white-space: nowrap;
-  transition: color 0.2s;
-}
-.tabs a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); transform: scaleX(0); transition: transform 0.35s var(--ease); }
-.tabs a:hover { color: var(--ink); }
-.tabs a[aria-current] { color: var(--ink); }
-.tabs a[aria-current]::after { transform: scaleX(1); }
-
-/* ---------- Listings: homes our partner brokers have on the market ---------- */
-.listings { padding: clamp(72px, 9vw, 120px) 0; border-top: 1px solid var(--line); }
-.listings-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 48px; margin-bottom: clamp(36px, 5vw, 56px); }
-.listings-head > div { max-width: 660px; }
-.listings-head .lede { margin-top: 20px; font-size: 16px; }
-.listing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 32px); }
-.listing { display: flex; flex-direction: column; min-width: 0; }
-.listing-img { position: relative; aspect-ratio: 5 / 4; overflow: hidden; border-radius: 4px; background: var(--sand-50); }
-.listing-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
-.listing:hover .listing-img img { transform: scale(1.035); }
-.listing-tag {
-  position: absolute; top: 14px; left: 14px; padding: 6px 10px; border-radius: 999px;
-  background: rgba(251, 250, 246, 0.92); color: var(--ink); font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
-}
-.listing-body { display: flex; flex: 1; flex-direction: column; padding-top: 20px; }
-.listing-body .eyebrow { margin: 0 0 8px; }
-.listing h3 { margin: 0; color: var(--ink); font-family: var(--sans); font-size: 14px; font-weight: 700; line-height: 1.35; letter-spacing: 0.2em; text-transform: uppercase; }
-.listing-specs { display: flex; flex-wrap: wrap; gap: 4px 0; margin: 10px 0 18px; padding: 0; list-style: none; color: var(--ink-soft); font-size: 14px; line-height: 1.5; }
-.listing-specs li + li::before { content: "\00b7"; margin: 0 9px; color: var(--ink-faint); }
-.listing-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); }
-.listing-price { color: var(--ink); font-size: 14px; font-weight: 600; }
-.listings-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; margin-top: clamp(32px, 4vw, 48px); padding-top: 22px; border-top: 1px solid var(--line); }
-.listings-note p { max-width: 620px; margin: 0; color: var(--ink-faint); font-size: 13px; line-height: 1.6; }
-@media (max-width: 1024px) { .listing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .listing-grid { grid-template-columns: 1fr; } }
-
-/* ---------- Intro ---------- */
-.intro { padding: clamp(72px, 10vw, 120px) 0 56px; text-align: center; }
-.intro .h-l { max-width: 900px; margin-inline: auto; }
-.intro .lede { max-width: 680px; margin: 26px auto 34px; }
-.chooser-label { margin: 0 0 14px; color: var(--ink-faint); font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
-.chooser-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-.chooser-list a {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px; border: 1px solid rgba(29, 35, 30, 0.2); border-radius: 999px;
-  background: #fff; font-size: 15px; text-decoration: none; transition: background 0.25s, color 0.25s, border-color 0.25s;
-}
-.chooser-list a::after { content: "\2193"; color: var(--accent); font-size: 13px; transition: color 0.25s; }
-.chooser-list a:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
-.chooser-list a:hover::after { color: #fff; }
-
-/* ---------- Homes carousel ---------- */
-.homes { padding-bottom: clamp(72px, 9vw, 120px); }
-.rail-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 26px; }
-.rail-arrows { display: flex; gap: 8px; }
-.rail-arrows button {
-  display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: #fff; cursor: pointer;
-  transition: border-color 0.2s, opacity 0.2s;
-}
-.rail-arrows button:hover { border-color: var(--ink); }
-.rail-arrows button:disabled { opacity: 0.35; cursor: default; }
-.rail-arrows[hidden] { display: none; }
-.rail { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3 * 20px) / 4); gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-.rail::-webkit-scrollbar { display: none; }
-.home-card { scroll-snap-align: start; text-decoration: none; }
-.home-card-img { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px; background: var(--sand-50); }
-.home-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease); }
-.home-card:hover .home-card-img img { transform: scale(1.05); }
-.home-card small { display: block; margin-top: 16px; color: var(--ink-faint); font-size: 10.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
-.home-card b { display: block; margin-top: 6px; font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1; text-transform: uppercase; letter-spacing: 0.01em; }
-.home-card .link { margin-top: 12px; }
-
-/* ---------- Partner rows ---------- */
-.partners { padding: clamp(72px, 9vw, 120px) 0; border-top: 1px solid var(--line); }
-.partners-head { max-width: 760px; margin-bottom: clamp(48px, 7vw, 88px); }
-.partners-head .lede { margin-top: 20px; }
-.row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
-.row + .row { margin-top: clamp(64px, 9vw, 120px); }
-.row:nth-of-type(even) .row-img { order: 2; }
-.row-img { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px; background: var(--sand-50); }
-.row-img img { width: 100%; height: 100%; object-fit: cover; }
-.row-copy { max-width: 500px; }
-.row-copy .lede { margin-top: 20px; font-size: 16px; }
-.row[id] { scroll-margin-top: calc(var(--nav-height, 66px) + 0px + 32px); }
-.row-links { display: flex; flex-wrap: wrap; gap: 10px 28px; }
-.ticks { margin: 26px 0 30px; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-.ticks li { display: flex; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.45; }
-.ticks li::before { content: ""; flex: none; width: 7px; height: 7px; margin-top: 7px; border-radius: 50%; background: var(--accent); }
-
-/* ---------- Services row ---------- */
-.services { padding: clamp(64px, 8vw, 104px) 0; background: var(--sand-50); }
-.services .wrap { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
-.services .lede { margin-top: 18px; }
-.icons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.icon-tile { display: grid; gap: 12px; padding: 22px 18px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
-.icon-tile svg { width: 26px; height: 26px; color: var(--accent); }
-.icon-tile b { font-size: 15px; font-weight: 600; }
-.icon-tile span { color: var(--ink-soft); font-size: 13px; line-height: 1.5; }
-
-/* ---------- Team ---------- */
-.team { padding: clamp(72px, 9vw, 120px) 0; }
-.team .row { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); }
-
-/* ---------- Terms band ---------- */
-.terms { padding: clamp(80px, 10vw, 128px) 0; background: var(--green); color: #fff; text-align: center; }
-.terms .h-l { max-width: 820px; margin-inline: auto; }
-.terms-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 56px); margin-top: clamp(48px, 6vw, 72px); text-align: center; }
-.terms-grid svg { width: 26px; height: 26px; margin: 0 auto 16px; color: var(--sand); }
-.terms-grid b { display: block; font-size: 16px; font-weight: 600; }
-.terms-grid p { margin: 10px auto 0; max-width: 300px; color: rgba(255, 255, 255, 0.76); font-size: 14.5px; line-height: 1.6; }
-
-.how-steps { margin-top: clamp(64px, 8vw, 96px); padding-top: clamp(48px, 6vw, 72px); border-top: 1px solid rgba(255, 255, 255, 0.16); }
-.how-steps .eyebrow { margin-bottom: 32px; color: rgba(255, 255, 255, 0.7); }
-.steps-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; counter-reset: step; text-align: left; }
-.step { padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.4); }
-.step::before { counter-increment: step; content: counter(step, decimal-leading-zero); display: block; margin-bottom: 16px; font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--sand); }
-.step b { display: block; font-size: 17px; font-weight: 600; }
-.step p { margin: 10px 0 0; color: rgba(255, 255, 255, 0.76); font-size: 14.5px; line-height: 1.6; }
-.how-cta { margin-top: 44px; }
-
-/* ---------- Apply ---------- */
-.apply { padding: clamp(80px, 10vw, 128px) 0; background: var(--sand-50); }
-.apply .wrap { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(36px, 6vw, 88px); align-items: start; }
-.apply .lede { margin-top: 20px; }
-.apply-note { margin-top: 26px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink-soft); font-size: 14px; line-height: 1.6; }
-.apply-note button { padding: 0; border: 0; background: none; color: var(--accent); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.apply-card { padding: clamp(24px, 3vw, 40px); border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); box-shadow: 0 24px 60px rgba(29, 35, 30, 0.06); }
-.apply-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 26px; padding: 4px; border-radius: 999px; background: var(--sand-50); }
-.apply-switch button { min-height: 42px; border: 0; border-radius: 999px; background: transparent; color: var(--ink-soft); font-size: 14px; font-weight: 500; cursor: pointer; transition: background 0.25s, color 0.25s; }
-.apply-switch button[aria-selected="true"] { background: var(--accent); color: #fff; }
-.form-intro { grid-column: 1 / -1; margin: 0; color: var(--ink-soft); font-size: 14.5px; line-height: 1.6; }
-.form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.form[hidden], .apply-done[hidden] { display: none; }
-.field { display: grid; gap: 7px; }
-.field--wide, .form fieldset, .form .form-submit, .form-legal { grid-column: 1 / -1; }
-.field label, .form legend { color: var(--ink-soft); font-size: 13px; font-weight: 500; }
-.field input, .field select, .field textarea {
-  width: 100%; min-height: 46px; padding: 11px 14px; border: 1px solid rgba(29, 35, 30, 0.2); border-radius: 6px; background: #fff; font-size: 15px;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-.field textarea { min-height: 96px; resize: vertical; }
-.field select {
-  appearance: none; -webkit-appearance: none; padding-right: 40px; cursor: pointer;
-  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23545c56' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 15px center;
-}
-.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(49, 95, 62, 0.14); outline: none; }
-.form fieldset { margin: 0; padding: 0; border: 0; }
-.form legend { margin-bottom: 9px; }
-.checks { display: flex; flex-wrap: wrap; gap: 8px; }
-.check { position: relative; }
-.check input { position: absolute; opacity: 0; pointer-events: none; }
-.check span { display: inline-block; padding: 9px 16px; border: 1px solid rgba(29, 35, 30, 0.2); border-radius: 999px; font-size: 14px; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s; }
-.check input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; }
-.check input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
-.form .form-submit { justify-self: start; }
-.form-legal { margin: 0; color: var(--ink-faint); font-size: 12.5px; line-height: 1.5; }
-.apply-done b { display: block; font-family: var(--serif); font-weight: 400; font-size: 34px; }
-.apply-done p { margin: 12px 0 0; color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
-
-/* ---------- FAQ ---------- */
-.faq { padding: clamp(72px, 9vw, 120px) 0; }
-.faq .wrap { max-width: 900px; }
-.faq .h-m { margin-bottom: 32px; }
-.faq details { border-top: 1px solid var(--line); }
-.faq details:last-of-type { border-bottom: 1px solid var(--line); }
-.faq summary {
-  display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 0; list-style: none; cursor: pointer;
-  font-size: 17px; font-weight: 500;
-}
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; flex: none; font-family: var(--serif); font-size: 26px; line-height: 1; color: var(--accent); transition: transform 0.3s var(--ease); }
-.faq details[open] summary::after { transform: rotate(45deg); }
-.faq details p { margin: 0 0 22px; max-width: 720px; color: var(--ink-soft); font-size: 15.5px; line-height: 1.65; }
-
-/* ---------- Reveal ---------- */
-.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
-.reveal.is-in { opacity: 1; transform: none; }
-
-/* ---------- Responsive ---------- */
-@media (max-width: 1024px) {
-  .rail { grid-auto-columns: calc((100% - 2 * 20px) / 2.6); }
-  .icons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
-}
-@media (max-width: 860px) {
-  .row, .team .row, .services .wrap, .apply .wrap { grid-template-columns: 1fr; }
-  .row:nth-of-type(even) .row-img { order: 0; }
-  .row-img { aspect-ratio: 4 / 3; }
-  .terms-grid { grid-template-columns: 1fr; gap: 36px; }
-  .tabs nav { justify-content: flex-start; }
-  .rail-head { flex-direction: column; align-items: flex-start; }
-}
-@media (max-width: 560px) {
-  .rail { grid-auto-columns: 78%; }
-  .icons { grid-template-columns: 1fr 1fr; }
-  .icon-tile { padding: 18px 14px; }
-  .steps-grid { grid-template-columns: 1fr; }
-  .form { grid-template-columns: 1fr; }
-  .rail-arrows { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
-}
-
-/* ---------- Buy & sell additions ---------- */
-.roles-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 64px); max-width: 960px; margin: clamp(44px, 6vw, 64px) auto 0; text-align: left; }
-.roles-grid h3 { margin: 0; color: var(--sand); font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
-.roles-grid ul { margin: 16px 0 0; padding: 0; list-style: none; border-top: 1px solid rgba(255, 255, 255, 0.16); }
-.roles-grid li { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.16); color: rgba(255, 255, 255, 0.86); font-size: 15px; line-height: 1.5; }
-.roles-grid li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: 8px; border-radius: 50%; background: var(--sand); }
-.roles-grid .theirs li::before { background: transparent; box-shadow: inset 0 0 0 1px var(--sand); }
-.checks--intent .check span { min-width: 104px; text-align: center; }
-.consent { grid-column: 1 / -1; display: flex; gap: 12px; align-items: flex-start; color: var(--ink-soft); font-size: 14px; line-height: 1.55; cursor: pointer; }
-.consent input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--accent); }
-.field-hint { color: var(--ink-faint); font-size: 12.5px; }
-.how-steps .steps-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media (max-width: 860px) {
-  .roles-grid { grid-template-columns: 1fr; }
-  .how-steps .steps-grid { grid-template-columns: 1fr; }
-}
-</style>
-<link rel="stylesheet" href="nav.css?v=7ca023a5">
-<link rel="stylesheet" href="footer.css?v=7ca023a5">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="type.css?v=10">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Owners — Luxury Villa Management in the Caribbean | Avetre</title>
+    <meta name="description" content="Avetre manages luxury villas in Turks &amp; Caicos, St. Barts, and the Bahamas. One flat 20% booking fee covers bookings, guest care, pricing, housekeeping, maintenance, and owner reporting." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="img/avetre-mark.svg" />
+    <link rel="stylesheet" href="styles.css?v=2026-11-20e" />
+  <link rel="stylesheet" href="nav.css?v=d544415f">
+<link rel="stylesheet" href="footer.css?v=d544415f">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="type.css?v=11">
 </head>
-<body>
-
+  <body>
+<!-- BODY START -->
+<div class="site-shell" id="top">
 <!-- nav:start · generated by tools/build_nav.py from partials/nav.html. Edit the partial, then run the script; do not edit this block by hand. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="avetre-mark" viewBox="226 217 779 578">
@@ -344,335 +28,511 @@ em { font-style: italic; }
   </symbol>
 </svg>
 <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+    <a class="announcement" href="#how-it-works">
+      <span class="announcement-badge" aria-hidden="true">A</span>
+      <span class="announcement-text">Now taking new homes in three Caribbean markets</span>
+      <span class="announcement-cta">See where we operate <span aria-hidden="true">↗</span></span>
+    </a>
   <div class="nav-main">
-    <div class="nav-links" aria-label="Primary">
-      <a href="grace-bay-pavilion.html" title="Grace Bay Pavilion, Providenciales">Turks &amp; Caicos</a>
-      <a href="colombier-house.html" title="Colombier House, Gustavia">St. Barts</a>
-      <a href="pink-sands-courtyard.html" title="Pink Sands Courtyard, Harbour Island">Bahamas</a>
-    </div>
     <a class="brand-link" href="index.html" aria-label="Avetre home">
       <svg class="brand-mark" aria-hidden="true"><use href="#avetre-mark"/></svg>
       <svg class="brand-word" aria-hidden="true"><use href="#avetre-word"/></svg>
     </a>
+    <div class="nav-links" aria-label="Primary">
+      <div class="nav-group">
+        <button class="nav-group-toggle" type="button" aria-expanded="false" aria-controls="nav-stays">Stays <svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-dropdown" id="nav-stays" hidden>
+          <a href="grace-bay-pavilion.html"><b>Turks &amp; Caicos</b><span>Grace Bay Pavilion, Providenciales</span></a>
+          <a href="colombier-house.html"><b>St. Barts</b><span>Colombier House, Gustavia</span></a>
+          <a href="pink-sands-courtyard.html"><b>Bahamas</b><span>Pink Sands Courtyard, Harbour Island</span></a>
+          <a href="index.html#homes"><b>All stays</b><span>See all three homes and ask about dates</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-group-toggle" type="button" aria-expanded="false" aria-controls="nav-charter">Charter <svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-dropdown" id="nav-charter" hidden>
+          <a href="charter.html#jets"><b>Private jets</b><span>Island hops and nonstop flights home</span></a>
+          <a href="charter.html#yachts"><b>Yachts</b><span>Day sails and crewed weeks</span></a>
+          <a href="charter.html#cars"><b>Chauffeured cars</b><span>Airport and island drivers</span></a>
+          <a href="charter.html"><b>All of Charter</b><span>One request for the flights, the boat and every drive</span></a>
+        </div>
+      </div>
+      <a href="owners.html" aria-current="page">Owners</a>
+      <a href="partners.html">Partners</a>
+    </div>
     <div class="nav-actions">
-      <a class="nav-secondary" href="partners.html">Partners</a>
-      <a class="nav-cta" href="#introduce"><span>Contact</span><span class="cta-arrow" aria-hidden="true">→</span></a>
+      <a class="nav-access-btn" href="access.html">Access</a>
+      <button class="nav-cta" type="button" data-request="stay"><span>Contact</span><span class="cta-arrow" aria-hidden="true">→</span></button>
       <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span></span></button>
     </div>
   </div>
   <div class="nav-menu" id="nav-menu" hidden>
-    <p class="nav-menu-heading">Stay</p>
+    <p class="nav-menu-heading">Stays</p>
     <a href="grace-bay-pavilion.html" title="Grace Bay Pavilion, Providenciales">Turks &amp; Caicos</a>
     <a href="colombier-house.html" title="Colombier House, Gustavia">St. Barts</a>
     <a href="pink-sands-courtyard.html" title="Pink Sands Courtyard, Harbour Island">Bahamas</a>
-    <a href="stays.html">All stays</a>
-    <p class="nav-menu-heading">Work with us</p>
+    <a href="index.html#homes">All stays</a>
+    <p class="nav-menu-heading">Charter</p>
+    <a href="charter.html#jets">Private jets</a>
+    <a href="charter.html#yachts">Yachts</a>
+    <a href="charter.html#cars">Chauffeured cars</a>
+    <a href="charter.html">All of Charter</a>
+    <p class="nav-menu-heading">More from Avetre</p>
+    <a class="nav-access" href="access.html">Avetre Access</a>
+    <a href="owners.html" aria-current="page">Owners</a>
     <a href="partners.html">Partners</a>
   </div>
 </nav>
+<!-- Contact pop-up ("Tell us the trip"), opened by any [data-request] button: data-request="stay" or "charter" picks
+     the kind, "jet", "yacht" or "car" picks Charter with that service. Written into each page by tools/build_nav.py. -->
+<dialog class="request" id="request" aria-labelledby="request-title">
+  <div class="request-bg" aria-hidden="true"><img src="img/charter/harbour.webp" alt=""></div>
+  <button class="request-close" type="button" data-close aria-label="Close">×</button>
+  <div class="request-inner">
+    <div class="request-intro">
+      <h2 id="request-title">Tell us the trip</h2>
+      <p>A villa, a charter, or both. Tell us where, when and who is travelling, and we reply with availability, options and a quote.</p>
+    </div>
+    <form class="request-form" id="request-form" novalidate>
+      <fieldset>
+        <legend>What can we arrange?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="kind" value="stay" checked><span>Stay</span></label>
+          <label class="choice"><input type="radio" name="kind" value="charter"><span>Charter</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="rq-group" data-kind="stay">
+        <legend class="visually-hidden">Your stay</legend>
+        <div class="field"><label for="rq-home">Home</label>
+          <select id="rq-home" name="home">
+            <option value="">Not sure yet</option>
+            <option value="Grace Bay Pavilion">Grace Bay Pavilion · Turks &amp; Caicos</option>
+            <option value="Colombier House">Colombier House · St. Barts</option>
+            <option value="Pink Sands Courtyard">Pink Sands Courtyard · Bahamas</option>
+          </select></div>
+        <div class="field"><label for="rq-stay-guests">Guests</label><input id="rq-stay-guests" name="guests" type="number" min="1" max="20" placeholder="2"></div>
+        <div class="field"><label for="rq-in">Check in</label><input id="rq-in" name="checkin" type="date"></div>
+        <div class="field"><label for="rq-out">Check out</label><input id="rq-out" name="checkout" type="date"></div>
+      </fieldset>
+      <fieldset class="rq-group" data-kind="charter" hidden disabled>
+        <fieldset>
+          <legend>What do you need?</legend>
+          <div class="choices">
+            <label class="choice"><input type="checkbox" name="service" value="jet"><span>Jet</span></label>
+            <label class="choice"><input type="checkbox" name="service" value="yacht"><span>Yacht</span></label>
+            <label class="choice"><input type="checkbox" name="service" value="car"><span>Car</span></label>
+          </div>
+        </fieldset>
+        <div class="field"><label for="rq-from">From</label><input id="rq-from" name="from" placeholder="City or airport"></div>
+        <div class="field"><label for="rq-to">To</label><input id="rq-to" name="to" placeholder="Island or airport"></div>
+        <div class="field"><label for="rq-date">Date</label><input id="rq-date" name="date" type="date"></div>
+        <div class="field"><label for="rq-guests">Guests</label><input id="rq-guests" name="guests" type="number" min="1" max="40" placeholder="2"></div>
+      </fieldset>
+      <div class="field"><label for="rq-name">Your name</label><input id="rq-name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="rq-email">Email</label><input id="rq-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field field--wide"><label for="rq-notes">Anything else</label><textarea id="rq-notes" name="notes" placeholder="A celebration, a private chef, children, arrival times"
+        data-stay="A celebration, a private chef, children, arrival times" data-charter="Return dates, luggage, children, the villa you are staying at"></textarea></div>
+      <button class="text-link request-send" type="submit">send request <span aria-hidden="true">→</span></button>
+    </form>
+    <div class="request-done" id="request-done" hidden>
+      <b>Thank you</b>
+      <p id="request-done-copy">We have your request and will reply by email.</p>
+    </div>
+  </div>
+</dialog>
 <!-- nav:end -->
 
-<main>
-  <section class="hero">
-    <picture>
-      <source media="(max-width: 860px)" srcset="img/buy-sell/hero-sunset-portrait.webp?v=1">
-      <img src="img/buy-sell/hero-sunset.webp?v=1" alt="Sun loungers and cream umbrellas on a teak deck beside an infinity pool, looking over the sea and anchored yachts at sunset" fetchpriority="high">
-    </picture>
-    <div class="hero-inner">
-      <p class="eyebrow">Owners</p>
-      <h1 class="h-xl">Buying or selling a villa? <em>Start with how it will be run</em></h1>
-      <p class="lede">Avetre doesn't sell homes. We introduce you to a trusted local broker we work with in Turks &amp; Caicos, St. Barts or the Bahamas, and show you what the home could earn under our management, so the numbers are clear before you decide.</p>
-      <div class="hero-actions">
-        <a class="cta-button cta-button--hero" href="#introduce" data-intent="buying"><span>I'm buying</span><span class="cta-arrow" aria-hidden="true">→</span></a>
-        <a class="cta-button cta-button--hero cta-button--ghost" href="#introduce" data-intent="selling"><span>I'm selling</span><span class="cta-arrow" aria-hidden="true">→</span></a>
-        <a class="cta-button cta-button--hero cta-button--ghost" href="#introduce" data-intent="listing"><span>I'm listing</span><span class="cta-arrow" aria-hidden="true">→</span></a>
+  <main>
+    <section class="hero-section" aria-labelledby="hero-title">
+      <video class="hero-media" id="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+        <source src="img/hero.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <div class="hero-lead">
+          <p class="hero-label"><span>One flat 20% booking fee</span><i aria-hidden="true">·</i><span>Cared for between stays</span></p>
+          <h1 id="hero-title">Full-Service Luxury Villa Management</h1>
+        </div>
+        <div class="hero-support">
+          <p>We run your villa in Turks &amp; Caicos, St. Barts and the Bahamas, from the first inquiry to the final statement.</p>
+          <div class="hero-actions">
+            <a class="cta-button cta-button--hero" href="#property-review"><span>Get a free property review</span><span class="cta-arrow" aria-hidden="true">→</span></a>
+            <a class="hero-tag" href="#how-it-works">See how it works</a>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="paths">
-    <div class="intro wrap">
-      <h2 class="h-l reveal">One introduction, <em>both sides of the move</em></h2>
-      <p class="lede reveal">Whether you're looking for a home or ready to sell one, we connect you with a partner broker in your market and bring the rental side of the story, which is the part most sales leave out.</p>
-    </div>
-  </section>
-
-  <section class="partners" id="sides" style="border-top: 0; padding-top: 0;">
-    <div class="wrap">
-      <article class="row" id="buying">
-        <div class="row-img reveal"><img src="img/buy-sell/buying.webp?v=6" alt="A courtyard pool in front of a white villa, its wooden doors folded open onto a bedroom" loading="lazy"></div>
-        <div class="row-copy reveal">
-          <p class="eyebrow">Buying</p>
-          <h3 class="h-m">Find a home that <em>pays its way</em></h3>
-          <p class="lede">Many buyers in our markets want a home they can enjoy for part of the year and rent for the rest. Tell us what you're looking for and we'll introduce you to a partner broker who knows the market, then show you what a shortlisted home could earn under Avetre.</p>
-          <ul class="ticks">
-            <li>An introduction to a partner broker in your market</li>
-            <li>A rental estimate for the home you're considering</li>
-            <li>Management ready from the day you get the keys</li>
-          </ul>
-          <a class="link" href="#introduce" data-intent="buying">I'm buying <span aria-hidden="true">→</span></a>
+    <section class="page-section product-section" id="product">
+      <div class="section-grid section-grid--intro">
+        <div><h2>Avetre is the operator behind your villa</h2></div>
+        <div class="section-lede-stack">
+          <p class="section-lede">Guests, housekeeping, repairs, pricing, and the monthly owner statement all run through one team of experienced operators on the island, with software keeping every detail in view.</p>
+          <p class="section-lede">You see everything from wherever you are. You do none of the daily work.</p>
         </div>
-      </article>
-
-      <article class="row" id="selling">
-        <div class="row-img reveal"><img src="img/buy-sell/selling.webp?v=9" alt="The entrance of a stone-and-plaster villa, with an olive tree, a terracotta urn and an oak front door" loading="lazy"></div>
-        <div class="row-copy reveal">
-          <p class="eyebrow">Selling</p>
-          <h3 class="h-m">Sell with <em>the rental story told</em></h3>
-          <p class="lede">A home with a clear rental record is easier to explain to buyers. We introduce you to a partner broker in your market and, if Avetre manages the home today, help you show how it has performed, with your permission.</p>
-          <ul class="ticks">
-            <li>An introduction to a partner broker in your market</li>
-            <li>Your home's rental record, presented clearly</li>
-            <li>Management that can continue for the new owner</li>
-          </ul>
-          <a class="link" href="#introduce" data-intent="selling">I'm selling <span aria-hidden="true">→</span></a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section class="listings" id="listings">
-    <div class="wrap">
-      <div class="listings-head">
-        <div>
-          <p class="eyebrow">Listings</p>
-          <h2 class="h-l reveal">Homes on the market, <em>with the rental numbers attached</em></h2>
-          <p class="lede reveal">Villas our partner brokers are offering in Turks &amp; Caicos, St. Barts and the Bahamas. Ask about any of them and we'll introduce you to the broker and show you what the home could earn under Avetre.</p>
-        </div>
-        <a class="link" href="#introduce" data-intent="buying">Tell us what you're looking for <span aria-hidden="true">&rarr;</span></a>
       </div>
+    </section>
 
-      <!-- Sample listings: replace the names, details, prices and photos with real ones from the partner brokers before publishing. -->
-      <div class="listing-grid">
-        <article class="listing reveal">
-          <div class="listing-img"><img src="img/grace-2.webp" alt="An infinity pool with loungers looking over a white-sand beach at sunset" loading="lazy"><span class="listing-tag">Sample listing</span></div>
-          <div class="listing-body">
-            <p class="eyebrow">Turks &amp; Caicos &middot; Long Bay</p>
-            <h3>Long Bay Beach Villa</h3>
-            <ul class="listing-specs"><li>5 bedrooms</li><li>6 baths</li><li>Beachfront</li></ul>
-            <div class="listing-foot">
-              <span class="listing-price">Price on request</span>
-              <a class="link" href="#introduce" data-intent="buying" data-home="Long Bay Beach Villa">Ask about this home <span aria-hidden="true">&rarr;</span></a>
+    <section class="page-section homes-section" id="our-homes" aria-labelledby="our-homes-title">
+      <div class="homes-shell">
+        <div class="homes-heading">
+          <div>
+            <p class="eyebrow">Homes in our care</p>
+            <h2 id="our-homes-title">Our Homes</h2>
+          </div>
+          <div class="homes-intro">
+            <p>Distinctive homes, hosted with care.<br />A look inside a few of the properties we manage.</p>
+            <div class="market-pills" role="group" aria-label="Jump to a market">
+              <button type="button" class="market-pill" data-home="0">Turks &amp; Caicos</button>
+              <button type="button" class="market-pill" data-home="1">St. Barts</button>
+              <button type="button" class="market-pill" data-home="2">Bahamas</button>
             </div>
           </div>
+        </div>
+        <div class="homes-grid" id="homes-grid"></div>
+        <a class="homes-review-link" href="#property-review">Let’s talk about your home<span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="page-section roi-section" id="savings">
+      <div class="roi-shell">
+        <div class="roi-copy">
+          <div class="roi-heading">
+            <h2 class="roi-mode-copy roi-mode-copy--active" data-mode="agency">One fee in place of two</h2>
+            <h2 class="roi-mode-copy" data-mode="weekly" aria-hidden="true">Priced the way villas book</h2>
+          </div>
+          <div class="roi-description-stack">
+            <p class="roi-description roi-mode-copy roi-mode-copy--active" data-mode="agency">Many villa owners pay an agency a commission on every booking, then pay a separate manager a monthly retainer to look after the house. Avetre’s flat 20% covers both jobs.</p>
+            <p class="roi-description roi-mode-copy" data-mode="weekly" aria-hidden="true">Enter your weekly rate and the weeks you book each year to see what you keep after Avetre’s fee.</p>
+          </div>
+        </div>
+        <div class="roi-stage">
+          <div class="roi-tabs" role="tablist" aria-label="Calculator view">
+            <button class="roi-tab roi-tab--active" type="button" role="tab" aria-selected="true" data-mode="agency" id="roi-tab-agency">If you use an agency</button>
+            <button class="roi-tab" type="button" role="tab" aria-selected="false" data-mode="weekly" id="roi-tab-weekly">By weekly rate</button>
+          </div>
+          <div class="roi-calculator" id="roi-calculator">
+            <div class="roi-controls">
+              <label class="roi-control" data-mode="agency">
+                <span><span>Annual booking revenue</span><strong id="roi-revenue-value">$400,000</strong></span>
+                <input id="roi-revenue" type="range" min="0" max="100" step="0.1" value="51.2" />
+                <div class="roi-scale"><span>$100k</span><span>$1.5M+</span></div>
+              </label>
+              <label class="roi-control" data-mode="agency">
+                <span><span>Agency commission</span><strong id="roi-commission-value">20%</strong></span>
+                <input id="roi-commission" type="range" min="10" max="35" step="1" value="20" />
+                <div class="roi-scale"><span>10%</span><span>35%</span></div>
+              </label>
+              <label class="roi-control" data-mode="agency">
+                <span><span>Separate management retainer</span><strong id="roi-retainer-value">$2,500/mo</strong></span>
+                <input id="roi-retainer" type="range" min="0" max="10000" step="250" value="2500" />
+                <div class="roi-scale"><span>$0</span><span>$10k/mo</span></div>
+              </label>
+              <label class="roi-control" data-mode="weekly" hidden>
+                <span><span>Weekly rate</span><strong id="roi-rate-value">$35,000</strong></span>
+                <input id="roi-rate" type="range" min="0" max="100" step="0.1" value="46.3" />
+                <div class="roi-scale"><span>$10k</span><span>$150k+</span></div>
+              </label>
+              <label class="roi-control" data-mode="weekly" hidden>
+                <span><span>Booked weeks each year</span><strong id="roi-weeks-value">16 weeks</strong></span>
+                <input id="roi-weeks" type="range" min="4" max="40" step="1" value="16" />
+                <div class="roi-scale"><span>4</span><span>22</span><span>40</span></div>
+              </label>
+            </div>
+            <div class="roi-result">
+              <div class="roi-card-header"><span id="roi-result-heading">You keep</span></div>
+              <p class="roi-number" id="roi-number">$30,000</p>
+              <div class="roi-label-stack">
+                <p class="roi-label roi-mode-copy roi-mode-copy--active" data-mode="agency" id="roi-agency-label">more each year than paying an agency commission plus a separate management retainer</p>
+                <p class="roi-label roi-mode-copy" data-mode="weekly" aria-hidden="true">a year after Avetre’s 20% fee, before guest-paid cleaning and ownership costs</p>
+              </div>
+              <div class="roi-result-grid">
+                <div><span id="roi-cell-1-label">Agency + retainer</span><strong id="roi-cell-1">$110,000</strong></div>
+                <div><span id="roi-cell-2-label">Avetre fee</span><strong id="roi-cell-2">$80,000</strong></div>
+                <div><span id="roi-cell-3-label">Monthly difference</span><strong id="roi-cell-3">$2,500</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section operations-section">
+      <div class="operations-proof" aria-labelledby="operations-title">
+        <div class="operations-heading">
+          <div><h3 id="operations-title">A villa is a hospitality operation.</h3></div>
+          <p>Guests paying for a week in your home expect hotel-level service in a private house. Avetre runs that service and cares for the house between stays, so you never coordinate it from abroad.</p>
+        </div>
+        <div class="operations-stat-grid">
+          <article class="operations-stat"><strong>Arrival</strong><p>Guests are welcomed into a house that has been checked and made ready, and their questions go to people who know the home.</p></article>
+          <article class="operations-stat"><strong>Turnover</strong><p>Housekeeping, inspections, and repairs are tracked between stays, so the villa is ready for the next arrival.</p></article>
+          <article class="operations-stat"><strong>Season</strong><p>Rates, minimum stays, and holiday weeks are set around the season and demand, not a static rate card.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section how-section" id="how-it-works">
+      <div class="section-grid section-grid--how">
+        <div><h2>We give your home a memory</h2></div>
+        <div class="how-copy">
+          <p>Every stay teaches the system something: what guests ask, which vendor shows up, how pricing moves with the season. That knowledge stays with your property and improves the next booking.</p>
+        </div>
+      </div>
+      <div class="memory-visual" aria-label="Property memory graph">
+        <img class="memory-backdrop" src="img/memory-backdrop.webp" alt="" loading="lazy" />
+        <div class="knowledge-graph">
+          <div class="graph-canvas" id="graph-canvas">
+            <div class="graph-stage">
+              <svg class="graph-links" viewBox="0 0 100 100" aria-hidden="true">
+                <circle class="graph-orbit" cx="50" cy="50" r="40"></circle>
+              </svg>
+              <button class="graph-core" type="button" aria-label="Property memory" aria-describedby="graph-info">
+                <svg class="graph-core-mark" aria-hidden="true"><use href="#avetre-mark"/></svg>
+                <span class="graph-core-label" aria-hidden="true">Property memory</span>
+              </button>
+            </div>
+          </div>
+          <div class="graph-info" id="graph-info" aria-live="polite">
+            <div class="graph-info-meta">
+              <p class="graph-info-eyebrow" id="graph-info-eyebrow">Guest care</p>
+              <span class="graph-info-count" id="graph-info-count" aria-hidden="true">01 / 06</span>
+            </div>
+            <div class="graph-info-content" id="graph-info-content">
+              <h3 class="graph-info-title" id="graph-info-title">Guest Experience</h3>
+              <p class="graph-info-body" id="graph-info-body">Check-in instructions, mid-stay questions, and quick issue response all use the property's own context.</p>
+            </div>
+            <div class="graph-info-progress" aria-hidden="true"><i></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section benefits-section" id="owners">
+      <div class="section-grid section-grid--benefits">
+        <div><h2>Who Avetre is for</h2></div>
+        <p class="section-lede">Owners of luxury homes in Turks &amp; Caicos, St. Barts, and the Bahamas who want the villa rented well and cared for properly, without coordinating an agency, a caretaker, and a dozen vendors from abroad.</p>
+        <a class="cta-button cta-button--light" href="#property-review"><span>Get a free property review</span><span class="cta-arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div class="benefit-cards">
+        <article class="benefit-card">
+          <div class="benefit-visual">
+            <img class="benefit-image" src="img/operator.webp" alt="Entrance of a stone-and-plaster coastal villa with an olive tree" loading="lazy" />
+            <div class="benefit-number" aria-hidden="true">1</div>
+          </div>
+          <div class="benefit-copy"><h3>An operator near your home</h3><p>A real person stays close to the property to coordinate guests, vendors, and anything urgent the moment it comes up.</p></div>
         </article>
-        <article class="listing reveal">
-          <div class="listing-img"><img src="img/colombier-2.webp" alt="A covered terrace lounge opening onto a harbour view with bougainvillea" loading="lazy"><span class="listing-tag">Sample listing</span></div>
-          <div class="listing-body">
-            <p class="eyebrow">St. Barts &middot; Lurin</p>
-            <h3>Lurin Hillside Villa</h3>
-            <ul class="listing-specs"><li>4 bedrooms</li><li>4 baths</li><li>Harbour views</li></ul>
-            <div class="listing-foot">
-              <span class="listing-price">Price on request</span>
-              <a class="link" href="#introduce" data-intent="buying" data-home="Lurin Hillside Villa">Ask about this home <span aria-hidden="true">&rarr;</span></a>
-            </div>
+        <article class="benefit-card">
+          <div class="benefit-visual">
+            <img class="benefit-image" src="img/control.webp" alt="Living room with doors open onto a terrace and the sea" loading="lazy" />
+            <div class="benefit-number" aria-hidden="true">2</div>
           </div>
+          <div class="benefit-copy"><h3>You stay in control</h3><p>Clear approvals, transparent statements, and one flat fee keep the arrangement simple from the first booking on.</p></div>
         </article>
-        <article class="listing reveal">
-          <div class="listing-img"><img src="img/pinksands-2.webp" alt="A pool terrace with sun loungers and palms above a turquoise beach" loading="lazy"><span class="listing-tag">Sample listing</span></div>
-          <div class="listing-body">
-            <p class="eyebrow">Bahamas &middot; Harbour Island</p>
-            <h3>Pink Sand Beach House</h3>
-            <ul class="listing-specs"><li>4 bedrooms</li><li>5 baths</li><li>Beachfront</li></ul>
-            <div class="listing-foot">
-              <span class="listing-price">Price on request</span>
-              <a class="link" href="#introduce" data-intent="buying" data-home="Pink Sand Beach House">Ask about this home <span aria-hidden="true">&rarr;</span></a>
-            </div>
+        <article class="benefit-card">
+          <div class="benefit-visual">
+            <img class="benefit-image" src="img/memory.webp" alt="Courtyard pool with loungers outside a bedroom" loading="lazy" />
+            <div class="benefit-number" aria-hidden="true">3</div>
           </div>
+          <div class="benefit-copy"><h3>It knows your property</h3><p>House rules, vendors, calendars, pricing, and guest history stay in context for every stay.</p></div>
         </article>
       </div>
+    </section>
 
-      <div class="listings-note">
-        <p>Homes are listed and sold by our partner brokers. Avetre doesn't sell homes: we make the introduction and prepare the rental estimate.</p>
-        <a class="link" href="#introduce" data-intent="listing">I'm listing a home <span aria-hidden="true">&rarr;</span></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="terms" id="how">
-    <div class="wrap">
-      <p class="eyebrow" style="color: rgba(255,255,255,0.7)">How introductions work</p>
-      <h2 class="h-l reveal">Clear roles, <em>one conversation</em></h2>
-      <div class="roles-grid reveal">
-        <div>
-          <h3>What Avetre does</h3>
-          <ul>
-            <li>Introduces you to a partner broker in your market</li>
-            <li>Prepares a rental estimate for the home</li>
-            <li>Runs the home after the sale, if you'd like us to</li>
-          </ul>
+    <section class="page-section review-section" id="property-review" aria-labelledby="review-title">
+      <div class="review-shell">
+        <div class="review-intro">
+          <p class="eyebrow">A fresh look at your home</p>
+          <h2 id="review-title">Get your free property review</h2>
+          <p>Curious what your villa could earn? Share a few details and our team will review its income potential, its booking calendar, and what managing it would involve. Pick a call time right after you submit.</p>
         </div>
-        <div class="theirs">
-          <h3>What your broker does</h3>
-          <ul>
-            <li>Shows you homes, or lists yours for sale</li>
-            <li>Advises on price and handles the negotiation</li>
-            <li>Takes the purchase or sale through to completion</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="how-steps">
-        <p class="eyebrow">From first message to keys, in three steps</p>
-        <div class="steps-grid">
-          <div class="step reveal"><b>Tell us</b><p>Share what you're buying or selling, where, and when.</p></div>
-          <div class="step reveal"><b>Meet your broker</b><p>With your consent, we introduce you to a partner broker in your market.</p></div>
-          <div class="step reveal"><b>Know the numbers</b><p>Your Avetre contact walks you through what the home could earn.</p></div>
-        </div>
-        <a class="cta-button cta-button--hero how-cta" href="#introduce"><span>Get introduced</span><span class="cta-arrow" aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="apply" id="introduce">
-    <div class="wrap">
-      <div class="reveal">
-        <p class="eyebrow">Get introduced</p>
-        <h2 class="h-l">Tell us <em>where you are in the move</em></h2>
-        <p class="lede">We read every request personally and reply by email before we introduce you to anyone.</p>
-        <div class="apply-note">Are you a broker, adviser or concierge referring a client? Use the <a href="partners.html#apply" style="color: var(--accent);">partner referral form</a> instead.</div>
-      </div>
-      <div class="apply-card reveal">
-        <form class="form" id="intro-form" novalidate>
-          <fieldset>
-            <legend>I'm</legend>
-            <div class="checks checks--intent">
-              <label class="check"><input type="radio" name="intent" value="buying" checked><span>Buying</span></label>
-              <label class="check"><input type="radio" name="intent" value="selling"><span>Selling</span></label>
-              <label class="check"><input type="radio" name="intent" value="listing"><span>Listing</span></label>
+        <div class="review-card">
+          <form class="review-form" id="review-form" novalidate>
+            <div class="review-row">
+              <label class="review-field"><span>Street address<span aria-hidden="true"> *</span></span><input id="rf-address" name="street_address" type="text" autocomplete="street-address" required minlength="3" maxlength="300" /></label>
+              <label class="review-field"><span>Island<span aria-hidden="true"> *</span></span>
+                <select id="rf-island" name="island" required>
+                  <option value="">Please select</option><option>Providenciales</option><option>Other Turks &amp; Caicos</option><option>St. Barts</option><option>Harbour Island</option><option>Eleuthera</option><option>Exuma</option><option>Other Bahamas</option>
+                </select>
+              </label>
             </div>
-          </fieldset>
-          <div class="field"><label for="in-name">Your name</label><input id="in-name" name="name" autocomplete="name" required></div>
-          <div class="field"><label for="in-email">Email</label><input id="in-email" name="email" type="email" autocomplete="email" required></div>
-          <div class="field">
-            <label for="in-market">Market</label>
-            <select id="in-market" name="market" required>
-              <option value="">Choose one</option>
-              <option>Turks &amp; Caicos</option>
-              <option>St. Barts</option>
-              <option>Bahamas</option>
-              <option>Not sure yet</option>
-            </select>
+            <div class="review-row">
+              <label class="review-field"><span>Number of bedrooms<span aria-hidden="true"> *</span></span>
+                <select id="rf-bedrooms" name="bedrooms" required>
+                  <option value="">Please select</option><option>Studio</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11+</option>
+                </select>
+              </label>
+              <label class="review-field"><span>Number of bathrooms<span aria-hidden="true"> *</span></span>
+                <select id="rf-bathrooms" name="bathrooms" required>
+                  <option value="">Please select</option><option>1</option><option>1.5</option><option>2</option><option>2.5</option><option>3</option><option>3.5</option><option>4</option><option>4.5</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10+</option>
+                </select>
+              </label>
+            </div>
+            <div class="review-row review-row--contact">
+              <label class="review-field"><span>Your name<span aria-hidden="true"> *</span></span><input id="rf-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="160" /></label>
+              <label class="review-field"><span>Email<span aria-hidden="true"> *</span></span><input id="rf-email" name="email" type="email" autocomplete="email" required maxlength="254" /></label>
+              <label class="review-field"><span>Phone<span aria-hidden="true"> *</span></span><input id="rf-phone" name="phone" type="tel" autocomplete="tel" required maxlength="40" placeholder="(555) 123-4567" /></label>
+            </div>
+            <label class="review-field review-referral"><span>Referral <span class="review-optional">(optional)</span></span><input id="rf-referral" name="referral" type="text" maxlength="200" placeholder="Who referred you?" /></label>
+            <div class="review-form-footer">
+              <p>By submitting, you agree that Avetre may contact you about your property review. See our <a href="#privacy" data-dialog="privacy-dialog">Privacy Policy</a>.</p>
+              <button type="submit" class="review-submit">Get my free review<span aria-hidden="true">→</span></button>
+            </div>
+          </form>
+          <div class="review-success" id="review-success" hidden>
+            <span class="review-received">Request received</span>
+            <h3>Thanks, we have what we need.</h3>
+            <p id="review-success-copy">We will review the home and reach out within one business day to set up a call.</p>
           </div>
-          <div class="field">
-            <label for="in-timing">Timing</label>
-            <select id="in-timing" name="timing">
-              <option value="">Choose one</option>
-              <option>As soon as possible</option>
-              <option>Within 6 months</option>
-              <option>6 to 12 months</option>
-              <option>Just exploring</option>
-            </select>
+        </div>
+        <p class="review-footnote">No cost. No obligation. A private conversation about your home’s potential.</p>
+      </div>
+    </section>
+
+    <section class="page-section faq-section" id="faq">
+      <div class="section-grid section-grid--faq">
+        <div><h2>Common questions from owners</h2></div>
+        <div class="faq-list" id="faq-list">
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false"><span class="faq-chevron" aria-hidden="true">›</span><span>What is Avetre?</span></button>
+            <div class="faq-answer"><p>Avetre is a full-service manager for luxury villas in Turks &amp; Caicos, St. Barts, and the Bahamas. Experienced operators on the island and purpose-built software run bookings, guests, pricing, and day-to-day care of the home.</p></div>
           </div>
-          <div class="field field--wide"><label for="in-phone">Phone <span style="color:var(--ink-faint)">(optional)</span></label><input id="in-phone" name="phone" type="tel" autocomplete="tel"></div>
-          <div class="field field--wide">
-            <label for="in-notes" id="in-notes-label">What are you looking for?</label>
-            <textarea id="in-notes" name="notes" placeholder="Area, bedrooms, budget, and anything that matters to you"></textarea>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false"><span class="faq-chevron" aria-hidden="true">›</span><span>How long does onboarding take?</span></button>
+            <div class="faq-answer"><p>After we review the property, its listings, access, and operating needs, we send a setup timeline specific to your home. Most homes are live within a few weeks.</p></div>
           </div>
-          <label class="consent"><input type="checkbox" name="consent" required><span>I agree that Avetre may share my details with a partner broker in my market so they can contact me.</span></label>
-          <button class="form-submit" type="submit">Get introduced<span aria-hidden="true">→</span></button>
-          <p class="form-legal">We only share your details after you've agreed above. See our <a href="index.html#privacy">Privacy Policy</a>.</p>
-        </form>
-        <div class="apply-done" id="intro-done" hidden>
-          <b>Thank you</b>
-          <p id="intro-done-copy">We have your request and will reply by email before introducing you to anyone.</p>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false"><span class="faq-chevron" aria-hidden="true">›</span><span>Do I have to switch tools?</span></button>
+            <div class="faq-answer"><p>No. We work with the listings and tools you already use, and consolidate only where it makes things faster or clearer for you.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false"><span class="faq-chevron" aria-hidden="true">›</span><span>Which properties are a fit?</span></button>
+            <div class="faq-answer"><p>Luxury homes in our three markets whose owners want them rented well and cared for properly, with one team accountable in place of an agency plus a separate manager. Tell us where your home is and we will confirm whether we can take it on.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false"><span class="faq-chevron" aria-hidden="true">›</span><span>How is Avetre priced?</span></button>
+            <div class="faq-answer"><p>A flat 20% of booking revenue covers bookings, guest care, pricing, and day-to-day management of the home. Guest-paid cleaning fees and normal ownership costs are separate.</p></div>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="faq" id="faqs">
-    <div class="wrap">
-      <h2 class="h-m">Questions about buying and selling</h2>
-      <details><summary>Is Avetre a real estate broker?</summary><p>No. Avetre manages luxury villas. We introduce buyers and sellers to local brokers we work with, and your broker handles the purchase or sale itself.</p></details>
-      <details><summary>Who will contact me?</summary><p>Your Avetre contact first, by email. We only pass your details to a partner broker once you've agreed to it in the form.</p></details>
-      <details><summary>What is a rental estimate?</summary><p>An outline of how a home could perform as a rental under Avetre, based on its details, location and the season. It is a guide to help you decide, not a valuation of the property.</p></details>
-      <details><summary>Do I have to use Avetre to manage the home?</summary><p>No. If you'd like us to, we can have management ready from the day the sale completes.</p></details>
-      <details><summary>I'm selling a home Avetre already manages. What changes?</summary><p>Nothing until you sell. With your permission, your owner reports and booking history can be shared with your broker to show buyers how the home performs.</p></details>
-      <details><summary>Who sets the fees?</summary><p>Your broker's fees are agreed directly between you and your broker. If Avetre manages the home, our fee is the flat 20% booking fee shown on our homepage.</p></details>
-      <details><summary>Which markets do you cover?</summary><p>Turks &amp; Caicos, St. Barts and the Bahamas.</p></details>
-    </div>
-  </section>
-</main>
+    <section class="closing-section" id="signup" aria-labelledby="closing-title">
+      <img class="closing-media" src="img/closing.webp" alt="A timber-clad villa with an infinity pool looking out over the sea" loading="lazy" />
+      <div class="closing-overlay" aria-hidden="true"></div>
+      <div class="closing-copy">
+        <h2 id="closing-title">Luxury villa management, rebuilt around owners.</h2>
+        <p>Your home deserves hotel-level care without an agency, a caretaker, and a dozen vendors to coordinate from abroad.</p>
+        <a class="cta-button cta-button--hero" href="#property-review"><span>Get a free property review</span><span class="cta-arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
 
-<!-- footer:start · generated by tools/build_nav.py from partials/footer.html. Edit the partial, then run the script; do not edit this block by hand. -->
+  <!-- footer:start · generated by tools/build_nav.py from partials/footer.html. Edit the partial, then run the script; do not edit this block by hand. -->
 <footer class="site-footer">
     <div class="footer-main">
       <div class="footer-brand">
         <a class="footer-logo" href="index.html" aria-label="Avetre home"><svg class="brand-mark" aria-hidden="true"><use href="#avetre-mark"/></svg><svg class="brand-word" aria-hidden="true"><use href="#avetre-word"/></svg></a>
         <p>Full-service management for luxury villas in Turks &amp; Caicos, St. Barts, and the Bahamas.</p>
       </div>
-      <div class="footer-column"><h3>Owners</h3><a href="index.html#property-review">Free property review</a><a href="index.html#how-it-works">Property memory</a><a href="index.html#savings">Earnings calculator</a><a href="index.html#faq">Owner FAQ</a></div>
-      <div class="footer-column"><h3>Markets</h3><a href="stays.html#turks-caicos">Turks &amp; Caicos</a><a href="stays.html#st-barts">St. Barts</a><a href="stays.html#bahamas">Bahamas</a></div>
-      <div class="footer-column"><h3>Resources</h3><a href="index.html#savings">Management fee guide</a><a href="index.html#product">Getting started</a></div>
-      <div class="footer-column"><h3>Company</h3><a href="stays.html">Find a stay</a><a href="partners.html">Partners</a><a href="index.html#owners">About Avetre</a></div>
+      <div class="footer-column"><h3>Owners</h3><a href="#property-review">Free property review</a><a href="#how-it-works">Property memory</a><a href="#savings">Earnings calculator</a><a href="#faq">Owner FAQ</a></div>
+      <div class="footer-column"><h3>Markets</h3><a href="index.html#turks-caicos">Turks &amp; Caicos</a><a href="index.html#st-barts">St. Barts</a><a href="index.html#bahamas">Bahamas</a></div>
+      <div class="footer-column"><h3>Resources</h3><a href="#savings">Management fee guide</a><a href="#product">Getting started</a></div>
+      <div class="footer-column"><h3>Company</h3><a href="index.html#homes">Find a stay</a><a href="charter.html">Charter</a><a href="access.html">Avetre Access</a><a href="partners.html">Partners</a><a href="#owners">About Avetre</a></div>
     </div>
     <div class="footer-legal">
       <span>© 2026 Avetre. All rights reserved.</span>
-      <a href="index.html#privacy">Privacy Policy</a>
-      <a href="index.html#terms">Terms of Service</a>
+      <a href="#privacy" data-dialog="privacy-dialog">Privacy Policy</a>
+      <a href="#terms" data-dialog="terms-dialog">Terms of Service</a>
     </div>
   </footer>
 <!-- footer:end -->
+</div>
 
-<script src="nav.js?v=7ca023a5"></script>
-<script>
-(function () {
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+<dialog class="home-lightbox" id="home-lightbox" aria-label="Property photo">
+  <div class="home-lightbox-content">
+    <div class="home-lightbox-header">
+      <h3 id="lightbox-title">Photo</h3>
+      <button type="button" id="lightbox-close" aria-label="Close">×</button>
+    </div>
+    <img id="lightbox-image" src="" alt="" />
+    <div class="home-lightbox-controls">
+      <button type="button" id="lightbox-prev" aria-label="Previous photo">‹</button>
+      <p id="lightbox-count">1 / 1</p>
+      <button type="button" id="lightbox-next" aria-label="Next photo">›</button>
+    </div>
+  </div>
+</dialog>
+<dialog class="legal-dialog" id="privacy-dialog" aria-labelledby="privacy-title">
+  <div class="legal-dialog-header">
+    <div>
+      <p class="legal-eyebrow">Last updated October 2026</p>
+      <h2 id="privacy-title">Privacy Policy</h2>
+    </div>
+    <button type="button" class="legal-close" data-close aria-label="Close">×</button>
+  </div>
+  <div class="legal-dialog-body">
+    <p class="legal-note">This is a draft for review. Have it checked by counsel before publishing.</p>
+    <h3>Who we are</h3>
+    <p>Avetre manages short-term rental homes on behalf of their owners in Turks &amp; Caicos, St. Barts, and the Bahamas. This policy explains what information we collect through this website and our services, how we use it, and the choices you have.</p>
+    <h3>What we collect</h3>
+    <p>When you request a property review we collect your name, email address, phone number, the address and size of the property, and anything you add about how you were referred. If you become a client we also hold the details needed to run your home: access instructions, house rules, vendor contacts, calendars, pricing settings, and the financial information needed to report to you and pay you.</p>
+    <p>Our website records standard technical information such as your browser type, device, pages visited, and approximate location, through cookies and similar tools. You can limit cookies in your browser settings.</p>
+    <h3>How we use it</h3>
+    <ul>
+      <li>To review your property and respond to your enquiry.</li>
+      <li>To deliver the management service you have engaged us for, including guest communication, turnovers, maintenance, pricing, and owner reporting.</li>
+      <li>To send service updates and, if you agree, occasional news about Avetre. You can opt out of marketing at any time.</li>
+      <li>To keep the website working well and understand how it is used.</li>
+      <li>To meet legal, tax, and regulatory obligations.</li>
+    </ul>
+    <h3>Who we share it with</h3>
+    <p>We share information only where needed to provide the service: with booking platforms where your home is listed, with cleaners, maintenance providers, and other vendors who work on your property, with payment and accounting providers, and with the software tools we use to run operations. Each is bound to use the information only for the work we have asked of them. We do not sell personal information.</p>
+    <p>We may also disclose information where the law requires it or to protect the rights, safety, or property of Avetre, our clients, or guests.</p>
+    <h3>How long we keep it</h3>
+    <p>Enquiry details are kept for up to 24 months unless you become a client. Client records are kept for the length of the engagement and for as long afterwards as tax and legal rules require, then deleted or anonymised.</p>
+    <h3>Your choices</h3>
+    <p>You can ask us to show you the personal information we hold about you, correct it, or delete it where we have no continuing need for it. You can withdraw marketing consent at any time. Contact us using the details below and we will respond within 30 days.</p>
+    <h3>Security</h3>
+    <p>We use access controls, encryption in transit, and vetted providers to protect the information we hold. No system is perfectly secure, and we will tell you promptly if a breach affects your information.</p>
+    <h3>Contact</h3>
+    <p>Questions about this policy or your information can be sent to the Avetre team through the free property review form or the contact details on your owner agreement.</p>
+  </div>
+</dialog>
 
-  /* Reveal on scroll */
-  var reveals = document.querySelectorAll(".reveal");
-  if (reduced || !("IntersectionObserver" in window)) {
-    reveals.forEach(function (el) { el.classList.add("is-in"); });
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
-    }, { threshold: 0.15 });
-    reveals.forEach(function (el) { io.observe(el); });
-  }
-
-  /* Buying / selling: preselect from any link, and tailor the notes prompt */
-  var form = document.getElementById("intro-form");
-  var notesLabel = document.getElementById("in-notes-label");
-  var notes = document.getElementById("in-notes");
-  var prompts = {
-    buying: ["What are you looking for?", "Area, bedrooms, budget, and anything that matters to you"],
-    selling: ["Tell us about the home", "Location, bedrooms, whether it's rented today, and your timing"],
-    listing: ["Tell us about the home you'd like listed", "Location, bedrooms, asking price if you have one, and when it's available"],
-  };
-  function setIntent(v) {
-    var r = form.querySelector('input[name="intent"][value="' + v + '"]');
-    if (r) r.checked = true;
-    notesLabel.textContent = prompts[v][0];
-    notes.placeholder = prompts[v][1];
-  }
-  form.querySelectorAll('input[name="intent"]').forEach(function (r) {
-    r.addEventListener("change", function () { setIntent(r.value); });
-  });
-  document.querySelectorAll("[data-intent]").forEach(function (a) {
-    a.addEventListener("click", function () {
-      setIntent(a.getAttribute("data-intent"));
-      // a listing's "Ask about this home" names the home in the message, unless the visitor has already written one
-      var home = a.getAttribute("data-home");
-      if (home && !notes.value.trim()) notes.value = "I'd like to know more about " + home + ".";
-      form.hidden = false;
-      document.getElementById("intro-done").hidden = true;
-    });
-  });
-
-  /* Checked in the browser; there is no backend yet, so it confirms on the page */
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (!form.checkValidity()) { form.reportValidity(); return; }
-    var name = form.elements.name.value.trim().split(" ")[0];
-    var intent = form.querySelector('input[name="intent"]:checked').value;
-    var what = intent === "selling" ? "selling your home" : intent === "listing" ? "listing your home" : "your search";
-    document.getElementById("intro-done-copy").textContent =
-      "Thanks" + (name ? ", " + name : "") + ". We have your request about " + what + " and will reply by email before introducing you to a partner broker.";
-    form.hidden = true;
-    document.getElementById("intro-done").hidden = false;
-  });
-})();
-</script>
-</body>
+<dialog class="legal-dialog" id="terms-dialog" aria-labelledby="terms-title">
+  <div class="legal-dialog-header">
+    <div>
+      <p class="legal-eyebrow">Last updated October 2026</p>
+      <h2 id="terms-title">Terms of Service</h2>
+    </div>
+    <button type="button" class="legal-close" data-close aria-label="Close">×</button>
+  </div>
+  <div class="legal-dialog-body">
+    <p class="legal-note">This is a draft for review. Have it checked by counsel before publishing.</p>
+    <h3>Using this website</h3>
+    <p>This website describes Avetre's property management service and lets owners request a free property review. By using it you agree to these terms. The content is for general information and does not form an offer to manage any particular property until a written owner agreement is signed.</p>
+    <h3>The property review</h3>
+    <p>A property review is a free, no-obligation assessment of a home's income potential and management needs. Estimates are based on the details you give us and market data at the time, and are not a guarantee of future revenue.</p>
+    <h3>The management service</h3>
+    <p>If you engage Avetre, the specific terms of the engagement, including the scope of services, approvals, reporting, and termination, are set out in your owner agreement. Where these website terms and your owner agreement differ, the owner agreement applies.</p>
+    <h3>Fees</h3>
+    <p>Avetre charges a flat booking fee of 20% of booking revenue for full-service management. Guest-paid cleaning charges, platform fees, taxes, and the normal costs of owning and maintaining the property are separate and remain the owner's responsibility unless the owner agreement says otherwise.</p>
+    <h3>Owner responsibilities</h3>
+    <p>Owners confirm they have the right to rent the property short-term, hold any permits or licences required locally, maintain appropriate insurance, and keep the home in a safe and habitable condition. Owners agree to respond to approval requests promptly so that guest stays are not disrupted.</p>
+    <h3>Earnings calculator</h3>
+    <p>The calculator on this website is an illustration. It applies simple assumptions to the figures you enter and does not account for seasonality, occupancy, taxes, or the costs specific to your home. Treat its output as a starting point for a conversation, not a forecast.</p>
+    <h3>Content and trademarks</h3>
+    <p>The text, photographs, video, and the Avetre name and mark on this website belong to Avetre or its licensors. You may view and share links to the site but may not copy or reuse its content commercially without written permission.</p>
+    <h3>Limitation of liability</h3>
+    <p>To the extent permitted by law, Avetre is not liable for indirect or consequential losses arising from use of this website or reliance on its content. Liability relating to the management service is governed by your owner agreement.</p>
+    <h3>Changes</h3>
+    <p>We may update these terms from time to time. The date at the top shows when they last changed, and continued use of the website after a change means you accept the updated terms.</p>
+    <h3>Governing law</h3>
+    <p>These website terms are governed by the laws of the jurisdiction named in your owner agreement or, before an agreement exists, the jurisdiction in which Avetre is registered.</p>
+  </div>
+</dialog>
+<!-- BODY END -->
+<script src="nav.js?v=d544415f"></script>
+    <script src="app.js?v=2026-11-18n"></script>
+  </body>
 </html>
