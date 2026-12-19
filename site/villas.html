@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Villas — Private Villas &amp; Concierge in the Caribbean | Avetre</title>
+<meta name="description" content="Avetre's private villas in Turks &amp; Caicos, St. Barts and the Bahamas, each with a local team who look after you from first call to checkout.">
+<link rel="icon" type="image/svg+xml" href="img/avetre-mark.svg">
+<!-- Share previews: swap the image and URL for absolute links on the live domain -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Avetre">
+<meta property="og:title" content="Private villas, looked after by Avetre">
+<meta property="og:description" content="Three Caribbean villas and a local team for every stay: Turks &amp; Caicos, St. Barts and the Bahamas.">
+<meta property="og:image" content="img/colombier/hero-day-sm.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Avetre Villas (mockup): a quiet, concierge-led villa homepage.
+   A crossfading hero with a slim search bar, a statement with a row of five facts, then
+   carousels (featured villas, how we look after you, the islands) with small "01 / 03"
+   counters, a short note from the team and a plan-your-stay form. Off-white paper, warm ink,
+   capital serif headlines, one accent green for actions. */
+:root {
+  --paper: #f8f7f4;
+  --card: #f1ede6;
+  --ink: #291f15;            /* warm near-black */
+  --ink-soft: #5b5148;
+  --ink-faint: #8a8078;
+  --line: rgba(41, 31, 21, 0.14);
+  --accent: #315f3e;
+  --accent-hover: #397049;
+  --serif: "Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;
+  --sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --gutter: clamp(20px, 4vw, 48px);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+main > section { scroll-margin-top: 80px; }
+.wrap { width: min(1360px, 100%); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* ---------- type ---------- */
+.kicker { margin: 0; font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-faint); }
+.head { text-align: center; }
+.head h2 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.1; letter-spacing: 0.06em; text-transform: uppercase; }
+.head p { margin: 10px 0 0; color: var(--ink-soft); font-size: 15px; }
+.btn-line {
+  display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border: 1px solid currentColor; border-radius: 999px;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; transition: background-color .25s ease, color .25s ease;
+}
+
+/* ---------- 1. hero slideshow + search ---------- */
+.hero { position: relative; min-height: max(620px, 100svh); color: #fff; isolation: isolate; overflow: hidden; }
+.slide { position: absolute; inset: 0; z-index: -2; opacity: 0; transition: opacity 1.4s ease; }
+.slide.is-active { opacity: 1; }
+.slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 7s linear; }
+.slide.is-active img { transform: scale(1); }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background:
+  radial-gradient(ellipse 60% 40% at 50% 54%, rgba(10,8,6,.52), rgba(10,8,6,.12) 65%, transparent 80%),
+  linear-gradient(180deg, rgba(10,8,6,.42), rgba(10,8,6,.05) 35%, rgba(10,8,6,.35)); }
+.hero-inner { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 110px var(--gutter) 90px; text-align: center; }
+.hero-badge { text-shadow: 0 1px 14px rgba(0,0,0,.5); margin: 0 0 22px; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,.9); }
+.hero-lines { position: relative; display: grid; width: min(980px, 100%); }
+.hero-line { grid-area: 1 / 1; margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 4.4vw, 64px); line-height: 1.04; letter-spacing: 0.04em; text-transform: uppercase;
+  opacity: 0; transform: translateY(14px); transition: opacity .9s ease, transform .9s var(--ease); text-shadow: 0 2px 28px rgba(0,0,0,.25); }
+.hero-line.is-active { opacity: 1; transform: none; }
+.hero-line em { font-style: italic; text-transform: none; letter-spacing: 0.01em; }
+.hero-link { text-shadow: 0 1px 14px rgba(0,0,0,.5); margin-top: 18px; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #fff; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: rgba(255,255,255,.5); }
+.search {
+  display: grid; grid-template-columns: 1.3fr 1fr 1fr 0.9fr auto; align-items: center; width: min(900px, 100%); margin-top: 34px;
+  padding: 6px 6px 6px 10px; background: #fff; color: var(--ink); border-radius: 999px; box-shadow: 0 18px 50px rgba(0,0,0,.22);
+}
+.search-field { display: flex; flex-direction: column; gap: 2px; padding: 8px 18px; border-right: 1px solid var(--line); text-align: left; min-width: 0; }
+.search-field:nth-last-child(2) { border-right: 0; }
+.search-field label { font-size: 10px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-faint); }
+.search-field select, .search-field input { width: 100%; padding: 0; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 14px; outline: none; appearance: none; -webkit-appearance: none; }
+.search button { height: 48px; padding: 0 26px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: inherit; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; transition: background-color .25s ease; }
+.search button:hover { background: var(--accent); }
+.hero-dots { position: absolute; left: 50%; bottom: 28px; display: flex; gap: 10px; transform: translateX(-50%); }
+.hero-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.45); cursor: pointer; transition: background-color .3s ease, transform .3s ease; }
+.hero-dots button[aria-current="true"] { background: #fff; transform: scale(1.25); }
+
+/* ---------- 2. statement + facts ---------- */
+.statement { padding: 96px 0 72px; text-align: center; }
+.statement h2 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 4vw, 56px); line-height: 1.04; letter-spacing: .05em; text-transform: uppercase; }
+.statement h2 em { display: block; font-style: italic; text-transform: none; letter-spacing: 0; font-size: 1.1em; }
+.statement > .wrap > p { margin: 18px auto 0; max-width: 560px; color: var(--ink-soft); font-size: 16px; line-height: 1.6; }
+.facts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 56px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.fact { padding: 28px 20px; border-right: 1px solid var(--line); }
+.fact:last-child { border-right: 0; }
+.fact strong { display: block; font-size: 15px; font-weight: 600; }
+.fact span { display: block; margin-top: 8px; color: var(--ink-soft); font-size: 14px; line-height: 1.5; }
+
+/* ---------- carousels (villas, concierge, islands) ---------- */
+.carousel-section { padding: 72px 0 96px; }
+.carousel-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 16px; margin-bottom: 36px; }
+.carousel-top .head { grid-column: 2; }
+.carousel-nav { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 14px; font-size: 13px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.carousel-nav button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; transition: border-color .2s ease, background-color .2s ease, opacity .2s ease; }
+.carousel-nav button:hover:not(:disabled) { border-color: var(--ink); }
+.carousel-nav button:disabled { opacity: .35; cursor: default; }
+.track { display: grid; grid-auto-flow: column; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.track::-webkit-scrollbar { display: none; }
+.track > * { scroll-snap-align: start; }
+.track-3 { grid-auto-columns: calc((100% - 40px) / 3); }
+.track-4 { grid-auto-columns: calc((100% - 60px) / 4); }
+.track-1 { grid-auto-columns: 100%; }
+
+/* featured villa cards */
+.villa { display: flex; flex-direction: column; background: var(--card); text-decoration: none; }
+.villa-media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+.villa-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease); }
+.villa:hover .villa-media img { transform: scale(1.04); }
+.villa-body { padding: 20px 22px 22px; }
+.villa h3 { margin: 8px 0 0; font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 30px; line-height: 1.1; }
+.villa-specs { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 16px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); list-style: none; color: var(--ink-soft); font-size: 13px; }
+.villa-specs li::before { content: "·"; margin-right: 8px; color: var(--ink-faint); }
+.villa-specs li:first-child::before { content: none; }
+
+/* concierge steps */
+.step-media { aspect-ratio: 3 / 4; overflow: hidden; background: var(--card); }
+.step-media img { width: 100%; height: 100%; object-fit: cover; }
+.step h3 { margin: 16px 0 0; font-size: 15px; font-weight: 600; }
+.step p { margin: 8px 0 0; color: var(--ink-soft); font-size: 14px; line-height: 1.55; }
+
+/* island slides */
+.island { position: relative; height: clamp(440px, 72vh, 720px); overflow: hidden; color: #fff; isolation: isolate; }
+.island img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.island::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10,8,6,0) 30%, rgba(10,8,6,.35) 55%, rgba(10,8,6,.72)); }
+.island-copy { text-shadow: 0 1px 16px rgba(0,0,0,.45); }
+.island-copy { position: absolute; left: 50%; bottom: 44px; width: min(560px, 88%); transform: translateX(-50%); text-align: center; }
+.island h3 { margin: 0; font-family: var(--serif); font-weight: 400; font-style: italic; font-size: clamp(34px, 3.6vw, 52px); line-height: 1; }
+.island p { margin: 12px 0 18px; font-size: 15px; line-height: 1.55; color: rgba(255,255,255,.92); }
+.island .btn-line { color: #fff; }
+.island .btn-line:hover { background: #fff; color: var(--ink); }
+
+/* ---------- 5. note from the team ---------- */
+.note { display: grid; grid-template-columns: 1fr 1fr; min-height: 560px; background: var(--card); }
+.note-media { position: relative; overflow: hidden; }
+.note-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.note-copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(36px, 6vw, 96px); }
+.note-copy h2 { margin: 12px 0 0; font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 2.8vw, 40px); line-height: 1.1; letter-spacing: .05em; text-transform: uppercase; }
+.note-copy p { margin: 22px 0 0; max-width: 520px; color: var(--ink-soft); font-family: var(--serif); font-size: clamp(20px, 1.7vw, 24px); line-height: 1.5; }
+.note-copy .sig { margin-top: 26px; font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-faint); }
+
+/* ---------- 6. plan your stay ---------- */
+.plan { padding: 100px 0 110px; }
+.plan-inner { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(32px, 6vw, 88px); align-items: start; }
+.plan .head { text-align: left; }
+.plan .head p { max-width: 420px; line-height: 1.6; }
+.contact-lines { margin: 28px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-soft); }
+.contact-lines li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; }
+.form .full { grid-column: 1 / -1; }
+.field { display: flex; flex-direction: column; gap: 7px; }
+.field label { font-size: 10px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-faint); }
+.field input, .field select, .field textarea { width: 100%; padding: 13px 14px; border: 1px solid var(--line); border-radius: 0; background: #fff; color: var(--ink); font: inherit; font-size: 15px; transition: border-color .2s ease, box-shadow .2s ease; }
+.field textarea { min-height: 110px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(49,95,62,.12); }
+.form-submit { justify-self: start; height: 50px; padding: 0 30px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: inherit; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; transition: background-color .25s ease; }
+.form-submit:hover { background: var(--accent); }
+.form-small { margin: 0; color: var(--ink-faint); font-size: 13px; }
+.form-success { padding: 30px; background: var(--card); border-left: 3px solid var(--accent); }
+.form-success h3 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 30px; }
+.form-success p { margin: 10px 0 0; color: var(--ink-soft); line-height: 1.6; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1100px) {
+  .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fact:nth-child(3) { border-right: 0; }
+  .fact:nth-child(n+4) { border-top: 1px solid var(--line); }
+  .track-4 { grid-auto-columns: calc((100% - 40px) / 3); }
+  .plan-inner { grid-template-columns: 1fr; }
+}
+@media (max-width: 860px) {
+  .search { grid-template-columns: 1fr 1fr; border-radius: 22px; padding: 8px; gap: 0; }
+  .search-field { border-right: 0; border-bottom: 1px solid var(--line); }
+  .search-field:nth-child(odd) { border-right: 1px solid var(--line); }
+  .search button { grid-column: 1 / -1; margin-top: 8px; }
+  .track-3, .track-4 { grid-auto-columns: 82%; }
+  .carousel-top { grid-template-columns: 1fr auto; }
+  .carousel-top .head { grid-column: 1; text-align: left; }
+  .carousel-nav { grid-column: 2; }
+  .note { grid-template-columns: 1fr; }
+  .note-media { min-height: 320px; }
+}
+@media (max-width: 560px) {
+  .facts { grid-template-columns: 1fr 1fr; }
+  .fact { border-right: 0; border-top: 1px solid var(--line); }
+  .fact:nth-child(odd) { border-right: 1px solid var(--line); }
+  .fact:first-child, .fact:nth-child(2) { border-top: 0; }
+  .fact:last-child { grid-column: 1 / -1; border-right: 0; }
+  .form { grid-template-columns: 1fr; }
+  .statement, .plan { padding-block: 72px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .slide, .slide img, .hero-line, .villa-media img { transition: none; }
+}
+</style>
+<link rel="stylesheet" href="nav.css?v=d544415f">
+<link rel="stylesheet" href="footer.css?v=d544415f">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="type.css?v=11">
+</head>
+<body id="top">
+<!-- nav:start · generated by tools/build_nav.py from partials/nav.html. Edit the partial, then run the script; do not edit this block by hand. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="avetre-mark" viewBox="226 217 779 578">
+    <path d="M 238 743 L 239 747 L 241 751 L 245 755 L 250 757 L 258 757 L 261 756 L 264 754 L 266 752 L 276 736 L 279 733 L 312 684 L 323 666 L 343 637 L 352 626 L 374 604 L 387 594 L 403 584 L 417 577 L 436 570 L 448 567 L 459 565 L 468 564 L 488 564 L 502 566 L 510 568 L 521 572 L 532 577 L 548 587 L 564 600 L 588 624 L 606 645 L 610 651 L 618 660 L 643 686 L 663 704 L 684 721 L 704 735 L 731 751 L 757 763 L 783 772 L 807 778 L 834 782 L 845 783 L 968 783 L 972 782 L 980 778 L 983 775 L 984 775 L 986 773 L 986 772 L 989 769 L 992 763 L 993 759 L 993 748 L 991 741 L 960 684 L 954 675 L 944 655 L 932 635 L 928 626 L 921 613 L 917 608 L 912 597 L 895 568 L 890 557 L 833 456 L 828 449 L 816 428 L 808 412 L 788 379 L 785 372 L 780 365 L 777 358 L 735 286 L 724 271 L 708 255 L 700 249 L 692 244 L 678 237 L 666 233 L 658 231 L 644 229 L 628 229 L 613 231 L 602 234 L 589 239 L 581 243 L 573 248 L 562 256 L 543 275 L 524 302 L 483 363 L 425 452 L 418 461 L 378 523 L 375 526 L 356 555 L 344 575 L 341 578 L 329 598 L 302 638 L 290 658 L 276 678 L 240 734 Z M 582 294 L 588 290 L 602 283 L 608 281 L 622 278 L 639 278 L 650 280 L 656 282 L 665 286 L 675 293 L 685 303 L 692 312 L 698 322 L 731 386 L 766 457 L 791 506 L 814 549 L 840 602 L 874 666 L 889 692 L 900 709 L 912 725 L 918 732 L 926 740 L 926 742 L 919 748 L 908 754 L 896 758 L 888 760 L 873 762 L 853 762 L 843 761 L 831 759 L 816 755 L 797 748 L 776 737 L 771 734 L 753 721 L 738 708 L 724 694 L 716 685 L 699 664 L 697 660 L 693 656 L 688 648 L 679 636 L 672 628 L 669 624 L 667 620 L 654 603 L 648 596 L 630 578 L 617 567 L 607 560 L 597 554 L 575 543 L 555 536 L 547 534 L 528 531 L 495 531 L 486 532 L 469 535 L 457 538 L 430 547 L 410 556 L 390 568 L 385 570 L 386 568 L 389 565 L 411 533 L 423 514 L 444 485 L 513 383 L 514 380 L 548 331 L 560 315 L 577 298 Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" stroke="currentColor" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="avetre-word" viewBox="23 837 1183 134">
+    <path d="M 1069 841 L 1066 846 L 1066 963 L 1067 965 L 1071 969 L 1073 970 L 1079 971 L 1104 970 L 1124 971 L 1195 971 L 1196 970 L 1200 970 L 1204 966 L 1205 964 L 1205 958 L 1203 954 L 1200 952 L 1182 951 L 1161 952 L 1148 951 L 1086 951 L 1085 924 L 1087 913 L 1182 913 L 1184 912 L 1187 909 L 1189 904 L 1189 902 L 1187 897 L 1185 895 L 1180 893 L 1086 892 L 1085 889 L 1087 857 L 1198 857 L 1202 855 L 1204 853 L 1206 848 L 1206 846 L 1204 841 L 1202 839 L 1196 837 L 1171 838 L 1150 837 L 1080 837 L 1074 838 Z M 853 841 L 853 842 L 851 844 L 850 847 L 850 964 L 851 966 L 855 970 L 858 971 L 861 971 L 864 970 L 867 968 L 869 965 L 869 920 L 871 918 L 919 918 L 926 925 L 933 930 L 963 957 L 977 969 L 982 971 L 984 971 L 985 970 L 988 970 L 992 966 L 993 964 L 993 957 L 992 955 L 967 932 L 957 924 L 952 919 L 959 917 L 966 917 L 970 916 L 975 914 L 984 909 L 993 900 L 998 891 L 1000 884 L 1000 871 L 998 864 L 993 855 L 984 846 L 975 841 L 966 838 L 959 837 L 861 837 L 858 838 Z M 870 857 L 879 856 L 956 856 L 962 857 L 971 861 L 977 867 L 980 873 L 980 881 L 978 886 L 976 889 L 972 893 L 965 897 L 961 898 L 947 899 L 871 899 L 869 897 Z M 659 839 L 656 844 L 656 850 L 657 852 L 661 856 L 712 856 L 714 858 L 714 964 L 715 966 L 718 969 L 723 971 L 725 971 L 726 970 L 729 970 L 733 966 L 734 964 L 735 857 L 745 856 L 788 856 L 790 855 L 793 852 L 794 850 L 794 844 L 792 840 L 787 837 L 663 837 Z M 477 842 L 475 846 L 474 851 L 475 963 L 476 965 L 480 969 L 486 971 L 502 971 L 506 970 L 527 971 L 602 971 L 608 970 L 610 968 L 611 968 L 612 967 L 614 961 L 613 957 L 612 955 L 610 953 L 604 951 L 581 952 L 562 951 L 524 951 L 498 952 L 496 951 L 496 913 L 590 913 L 594 911 L 597 906 L 597 900 L 596 898 L 592 894 L 589 893 L 495 892 L 494 860 L 495 858 L 606 857 L 610 855 L 612 853 L 613 851 L 613 843 L 612 841 L 610 839 L 604 837 L 598 837 L 588 838 L 587 837 L 563 837 L 550 838 L 537 837 L 489 837 L 483 838 Z M 239 843 L 239 851 L 254 875 L 263 888 L 280 915 L 284 923 L 290 931 L 294 939 L 303 953 L 312 966 L 313 966 L 315 968 L 319 970 L 323 971 L 327 971 L 331 970 L 335 968 L 340 963 L 376 909 L 408 859 L 411 856 L 414 851 L 414 844 L 412 840 L 407 837 L 402 837 L 399 838 L 395 842 L 352 908 L 328 944 L 325 947 L 323 945 L 317 936 L 311 925 L 303 914 L 282 881 L 273 865 L 268 857 L 262 849 L 261 846 L 257 841 L 257 840 L 252 837 L 246 837 L 243 838 L 240 841 Z M 23 961 L 24 965 L 26 968 L 29 970 L 32 971 L 35 971 L 40 969 L 42 967 L 50 954 L 64 935 L 64 934 L 167 933 L 170 936 L 186 961 L 191 967 L 191 968 L 192 969 L 197 971 L 200 971 L 203 970 L 208 965 L 208 957 L 206 953 L 204 950 L 201 947 L 199 944 L 198 941 L 195 938 L 178 911 L 139 854 L 132 845 L 132 844 L 125 839 L 117 837 L 110 838 L 103 842 L 100 845 L 44 926 L 37 938 L 30 947 L 25 955 Z M 152 913 L 79 912 L 82 907 L 85 904 L 96 887 L 114 862 L 118 861 L 147 902 Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/>
+  </symbol>
+</svg>
+<nav class="site-nav" id="site-nav" aria-label="Main navigation">
+  <div class="nav-main">
+    <a class="brand-link" href="index.html" aria-label="Avetre home">
+      <svg class="brand-mark" aria-hidden="true"><use href="#avetre-mark"/></svg>
+      <svg class="brand-word" aria-hidden="true"><use href="#avetre-word"/></svg>
+    </a>
+    <div class="nav-links" aria-label="Primary">
+      <div class="nav-group">
+        <button class="nav-group-toggle" type="button" aria-expanded="false" aria-controls="nav-stays">Stays <svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-dropdown" id="nav-stays" hidden>
+          <a href="grace-bay-pavilion.html"><b>Turks &amp; Caicos</b><span>Grace Bay Pavilion, Providenciales</span></a>
+          <a href="colombier-house.html"><b>St. Barts</b><span>Colombier House, Gustavia</span></a>
+          <a href="pink-sands-courtyard.html"><b>Bahamas</b><span>Pink Sands Courtyard, Harbour Island</span></a>
+          <a href="index.html#homes"><b>All stays</b><span>See all three homes and ask about dates</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-group-toggle" type="button" aria-expanded="false" aria-controls="nav-charter">Charter <svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-dropdown" id="nav-charter" hidden>
+          <a href="charter.html#jets"><b>Private jets</b><span>Island hops and nonstop flights home</span></a>
+          <a href="charter.html#yachts"><b>Yachts</b><span>Day sails and crewed weeks</span></a>
+          <a href="charter.html#cars"><b>Chauffeured cars</b><span>Airport and island drivers</span></a>
+          <a href="charter.html"><b>All of Charter</b><span>One request for the flights, the boat and every drive</span></a>
+        </div>
+      </div>
+      <a href="owners.html">Owners</a>
+      <a href="partners.html">Partners</a>
+    </div>
+    <div class="nav-actions">
+      <a class="nav-access-btn" href="access.html">Access</a>
+      <button class="nav-cta" type="button" data-request="stay"><span>Contact</span><span class="cta-arrow" aria-hidden="true">→</span></button>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span></span></button>
+    </div>
+  </div>
+  <div class="nav-menu" id="nav-menu" hidden>
+    <p class="nav-menu-heading">Stays</p>
+    <a href="grace-bay-pavilion.html" title="Grace Bay Pavilion, Providenciales">Turks &amp; Caicos</a>
+    <a href="colombier-house.html" title="Colombier House, Gustavia">St. Barts</a>
+    <a href="pink-sands-courtyard.html" title="Pink Sands Courtyard, Harbour Island">Bahamas</a>
+    <a href="index.html#homes">All stays</a>
+    <p class="nav-menu-heading">Charter</p>
+    <a href="charter.html#jets">Private jets</a>
+    <a href="charter.html#yachts">Yachts</a>
+    <a href="charter.html#cars">Chauffeured cars</a>
+    <a href="charter.html">All of Charter</a>
+    <p class="nav-menu-heading">More from Avetre</p>
+    <a class="nav-access" href="access.html">Avetre Access</a>
+    <a href="owners.html">Owners</a>
+    <a href="partners.html">Partners</a>
+  </div>
+</nav>
+<!-- Contact pop-up ("Tell us the trip"), opened by any [data-request] button: data-request="stay" or "charter" picks
+     the kind, "jet", "yacht" or "car" picks Charter with that service. Written into each page by tools/build_nav.py. -->
+<dialog class="request" id="request" aria-labelledby="request-title">
+  <div class="request-bg" aria-hidden="true"><img src="img/charter/harbour.webp" alt=""></div>
+  <button class="request-close" type="button" data-close aria-label="Close">×</button>
+  <div class="request-inner">
+    <div class="request-intro">
+      <h2 id="request-title">Tell us the trip</h2>
+      <p>A villa, a charter, or both. Tell us where, when and who is travelling, and we reply with availability, options and a quote.</p>
+    </div>
+    <form class="request-form" id="request-form" novalidate>
+      <fieldset>
+        <legend>What can we arrange?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="kind" value="stay" checked><span>Stay</span></label>
+          <label class="choice"><input type="radio" name="kind" value="charter"><span>Charter</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="rq-group" data-kind="stay">
+        <legend class="visually-hidden">Your stay</legend>
+        <div class="field"><label for="rq-home">Home</label>
+          <select id="rq-home" name="home">
+            <option value="">Not sure yet</option>
+            <option value="Grace Bay Pavilion">Grace Bay Pavilion · Turks &amp; Caicos</option>
+            <option value="Colombier House">Colombier House · St. Barts</option>
+            <option value="Pink Sands Courtyard">Pink Sands Courtyard · Bahamas</option>
+          </select></div>
+        <div class="field"><label for="rq-stay-guests">Guests</label><input id="rq-stay-guests" name="guests" type="number" min="1" max="20" placeholder="2"></div>
+        <div class="field"><label for="rq-in">Check in</label><input id="rq-in" name="checkin" type="date"></div>
+        <div class="field"><label for="rq-out">Check out</label><input id="rq-out" name="checkout" type="date"></div>
+      </fieldset>
+      <fieldset class="rq-group" data-kind="charter" hidden disabled>
+        <fieldset>
+          <legend>What do you need?</legend>
+          <div class="choices">
+            <label class="choice"><input type="checkbox" name="service" value="jet"><span>Jet</span></label>
+            <label class="choice"><input type="checkbox" name="service" value="yacht"><span>Yacht</span></label>
+            <label class="choice"><input type="checkbox" name="service" value="car"><span>Car</span></label>
+          </div>
+        </fieldset>
+        <div class="field"><label for="rq-from">From</label><input id="rq-from" name="from" placeholder="City or airport"></div>
+        <div class="field"><label for="rq-to">To</label><input id="rq-to" name="to" placeholder="Island or airport"></div>
+        <div class="field"><label for="rq-date">Date</label><input id="rq-date" name="date" type="date"></div>
+        <div class="field"><label for="rq-guests">Guests</label><input id="rq-guests" name="guests" type="number" min="1" max="40" placeholder="2"></div>
+      </fieldset>
+      <div class="field"><label for="rq-name">Your name</label><input id="rq-name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="rq-email">Email</label><input id="rq-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field field--wide"><label for="rq-notes">Anything else</label><textarea id="rq-notes" name="notes" placeholder="A celebration, a private chef, children, arrival times"
+        data-stay="A celebration, a private chef, children, arrival times" data-charter="Return dates, luggage, children, the villa you are staying at"></textarea></div>
+      <button class="text-link request-send" type="submit">send request <span aria-hidden="true">→</span></button>
+    </form>
+    <div class="request-done" id="request-done" hidden>
+      <b>Thank you</b>
+      <p id="request-done-copy">We have your request and will reply by email.</p>
+    </div>
+  </div>
+</dialog>
+<!-- nav:end -->
+
+<main>
+
+<!-- 1. Hero: three homes crossfade, each with its own line -->
+<section class="hero" aria-label="Avetre villas" aria-roledescription="carousel">
+  <div class="slide is-active">
+    <img src="img/grace-bay/hero-day.jpg" srcset="img/grace-bay/hero-day-sm.jpg 1200w, img/grace-bay/hero-day.jpg 2752w, img/grace-bay/hero-day-4k.jpg 4096w"
+         sizes="(max-aspect-ratio: 179/100) 179vh, 100vw" alt="Grace Bay Pavilion and its pool, Turks &amp; Caicos" fetchpriority="high">
+  </div>
+  <div class="slide">
+    <img src="img/colombier/hero-day.jpg" srcset="img/colombier/hero-day-sm.jpg 1200w, img/colombier/hero-day.jpg 2752w, img/colombier/hero-day-4k.jpg 4096w"
+         sizes="(max-aspect-ratio: 179/100) 179vh, 100vw" alt="Colombier House above Gustavia harbour, St. Barts">
+  </div>
+  <div class="slide">
+    <img src="img/pink-sands/hero-day.jpg" srcset="img/pink-sands/hero-day-sm.jpg 1200w, img/pink-sands/hero-day.jpg 2752w, img/pink-sands/hero-day-4k.jpg 4096w"
+         sizes="(max-aspect-ratio: 179/100) 179vh, 100vw" alt="Pink Sands Courtyard entrance, Harbour Island, Bahamas">
+  </div>
+  <div class="hero-inner">
+    <p class="hero-badge">Private villas · Turks &amp; Caicos · St. Barts · Bahamas</p>
+    <div class="hero-lines" aria-live="polite">
+      <h1 class="hero-line is-active" data-slide="0">Swap winter for <em>Grace Bay</em></h1>
+      <p class="hero-line" data-slide="1">Harbour light from a <em>St. Barts</em> veranda</p>
+      <p class="hero-line" data-slide="2">Pink sand past the <em>pool terrace</em></p>
+    </div>
+    <a class="hero-link" id="hero-link" href="grace-bay-pavilion.html">Discover Grace Bay Pavilion</a>
+    <form class="search" id="search" role="search" aria-label="Find a villa">
+      <div class="search-field"><label for="s-where">Villa or island</label>
+        <select id="s-where"><option value="">All three villas</option><option value="Grace Bay Pavilion">Turks &amp; Caicos</option><option value="Colombier House">St. Barts</option><option value="Pink Sands Courtyard">Bahamas</option></select></div>
+      <div class="search-field"><label for="s-in">Check in</label><input id="s-in" type="date"></div>
+      <div class="search-field"><label for="s-out">Check out</label><input id="s-out" type="date"></div>
+      <div class="search-field"><label for="s-guests">Guests</label>
+        <select id="s-guests"><option>1 guest</option><option selected>2 guests</option><option>3 guests</option><option>4 guests</option><option>5 guests</option><option>6 guests</option><option>7 guests</option><option>8 guests</option><option>9+ guests</option></select></div>
+      <button type="submit">Search</button>
+    </form>
+  </div>
+  <div class="hero-dots" role="tablist" aria-label="Choose a villa">
+    <button type="button" aria-label="Grace Bay Pavilion" aria-current="true" data-go="0"></button>
+    <button type="button" aria-label="Colombier House" data-go="1"></button>
+    <button type="button" aria-label="Pink Sands Courtyard" data-go="2"></button>
+  </div>
+</section>
+
+<!-- 2. Statement + five facts -->
+<section class="statement" aria-labelledby="statement-title">
+  <div class="wrap">
+    <h2 id="statement-title">Private villas,<br>looked after <em>by people who live there</em></h2>
+    <p>Three homes on three islands, each run by Avetre's own team, with someone to call from your first question to the day you fly home.</p>
+    <div class="facts">
+      <div class="fact"><strong>Three islands</strong><span>Turks &amp; Caicos, St. Barts and the Bahamas</span></div>
+      <div class="fact"><strong>Managed by us</strong><span>Every villa run by our own team, never a third party</span></div>
+      <div class="fact"><strong>Around the clock</strong><span>A local team on call through your stay</span></div>
+      <div class="fact"><strong>One point of contact</strong><span>The same team from first call to checkout</span></div>
+      <div class="fact"><strong>On request</strong><span>Private chefs, boat days, massages and more</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3a. Featured villas -->
+<section class="carousel-section" id="villas" aria-labelledby="villas-title">
+  <div class="wrap">
+    <div class="carousel-top">
+      <div class="head"><h2 id="villas-title">Featured villas</h2><p>Homes we run ourselves</p></div>
+      <div class="carousel-nav" data-for="villas-track"><button type="button" data-dir="-1" aria-label="Previous villas">←</button><span class="count">01 / 03</span><button type="button" data-dir="1" aria-label="Next villas">→</button></div>
+    </div>
+    <div class="track track-3" id="villas-track">
+      <a class="villa" href="grace-bay-pavilion.html" data-villa="Grace Bay Pavilion">
+        <div class="villa-media"><img src="img/grace-bay/hero-day-sm.jpg" srcset="img/grace-bay/hero-day-sm.jpg 1200w, img/grace-bay/hero-day.jpg 2752w" sizes="(max-width: 860px) 110vw, 42vw" alt="Grace Bay Pavilion and its pool" loading="lazy"></div>
+        <div class="villa-body"><p class="kicker">Providenciales, Turks &amp; Caicos</p><h3>Grace Bay Pavilion</h3>
+          <ul class="villa-specs"><li>Private pool</li><li>Sea-view terrace</li><li>Outdoor kitchen</li></ul></div>
+      </a>
+      <a class="villa" href="colombier-house.html" data-villa="Colombier House">
+        <div class="villa-media"><img src="img/colombier/hero-day-sm.jpg" srcset="img/colombier/hero-day-sm.jpg 1200w, img/colombier/hero-day.jpg 2752w" sizes="(max-width: 860px) 110vw, 42vw" alt="Colombier House above the harbour" loading="lazy"></div>
+        <div class="villa-body"><p class="kicker">Gustavia, St. Barts</p><h3>Colombier House</h3>
+          <ul class="villa-specs"><li>Private pool</li><li>Harbour views</li><li>Veranda dining</li></ul></div>
+      </a>
+      <a class="villa" href="pink-sands-courtyard.html" data-villa="Pink Sands Courtyard">
+        <div class="villa-media"><img src="img/pink-sands/hero-day-sm.jpg" srcset="img/pink-sands/hero-day-sm.jpg 1200w, img/pink-sands/hero-day.jpg 2752w" sizes="(max-width: 860px) 110vw, 42vw" alt="Pink Sands Courtyard entrance" loading="lazy"></div>
+        <div class="villa-body"><p class="kicker">Harbour Island, Bahamas</p><h3>Pink Sands Courtyard</h3>
+          <ul class="villa-specs"><li>Private pool</li><li>Walled courtyard</li><li>Pink-sand beach</li></ul></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 3b. How we look after you -->
+<section class="carousel-section" aria-labelledby="care-title" style="padding-top:24px">
+  <div class="wrap">
+    <div class="carousel-top">
+      <div class="head"><h2 id="care-title">Villa concierge</h2><p>How we look after you</p></div>
+      <div class="carousel-nav" data-for="care-track"><button type="button" data-dir="-1" aria-label="Previous">←</button><span class="count">01 / 04</span><button type="button" data-dir="1" aria-label="Next">→</button></div>
+    </div>
+    <div class="track track-4" id="care-track">
+      <div class="step"><div class="step-media"><img src="img/pink-sands/kitchen-sm.jpg" srcset="img/pink-sands/kitchen-sm.jpg 1200w, img/pink-sands/kitchen.jpg 1792w" sizes="(max-width: 860px) 82vw, 24vw" alt="A bright villa kitchen" loading="lazy"></div>
+        <h3>Before you arrive</h3><p>Your plans shaped, the pantry stocked if you'd like, and the house checked one last time.</p></div>
+      <div class="step"><div class="step-media"><img src="img/pink-sands/hero-night-sm.jpg" srcset="img/pink-sands/hero-night-sm.jpg 1200w, img/pink-sands/hero-night.jpg 2752w" sizes="(max-width: 860px) 196vw, 58vw" alt="A villa entrance lit by lanterns at dusk" loading="lazy"></div>
+        <h3>When you land</h3><p>A personal greeting at the door and a walk-through of the house, lights on and ready.</p></div>
+      <div class="step"><div class="step-media"><img src="img/grace-bay/dining-sm.jpg" srcset="img/grace-bay/dining-sm.jpg 1200w, img/grace-bay/dining.jpg 1792w" sizes="(max-width: 860px) 82vw, 24vw" alt="An outdoor dining table at sunset" loading="lazy"></div>
+        <h3>During your stay</h3><p>Housekeeping on a regular rhythm, a private chef if you want one, and a local team on call.</p></div>
+      <div class="step"><div class="step-media"><img src="img/colombier/beach-sm.jpg" srcset="img/colombier/beach-sm.jpg 1200w, img/colombier/beach.jpg 1856w" sizes="(max-width: 860px) 88vw, 26vw" alt="Sailboats anchored in a quiet cove" loading="lazy"></div>
+        <h3>Beyond the villa</h3><p>Boat days, dinner tables and drivers, arranged by people who know the island.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3c. The islands -->
+<section class="carousel-section" aria-labelledby="islands-title" style="padding-top:24px">
+  <div class="wrap">
+    <div class="carousel-top">
+      <div class="head"><h2 id="islands-title">Islands we know best</h2><p>Where our teams live and work</p></div>
+      <div class="carousel-nav" data-for="islands-track"><button type="button" data-dir="-1" aria-label="Previous island">←</button><span class="count">01 / 03</span><button type="button" data-dir="1" aria-label="Next island">→</button></div>
+    </div>
+    <div class="track track-1" id="islands-track">
+      <div class="island"><img src="img/grace-bay/aerial-sm.jpg" srcset="img/grace-bay/aerial-sm.jpg 1200w, img/grace-bay/aerial.jpg 3168w" sizes="max(94vw, 170vh)" alt="Aerial view of a villa behind Grace Bay beach" loading="lazy">
+        <div class="island-copy"><h3>Turks &amp; Caicos</h3><p>Powder-soft sand, impossibly clear water and the long, calm curve of Grace Bay.</p><a class="btn-line" href="grace-bay-pavilion.html">Discover Grace Bay Pavilion</a></div></div>
+      <div class="island"><img src="img/colombier/aerial-sm.jpg" srcset="img/colombier/aerial-sm.jpg 1200w, img/colombier/aerial.jpg 3168w" sizes="max(94vw, 170vh)" alt="Aerial view of a hillside villa above Gustavia harbour" loading="lazy">
+        <div class="island-copy"><h3>St. Barts</h3><p>Red roofs, a harbour full of sailboats, quiet coves and long lunches.</p><a class="btn-line" href="colombier-house.html">Discover Colombier House</a></div></div>
+      <div class="island"><img src="img/pink-sands/aerial-sm.jpg" srcset="img/pink-sands/aerial-sm.jpg 1200w, img/pink-sands/aerial.jpg 3168w" sizes="max(94vw, 170vh)" alt="Aerial view of a villa behind a pink sand beach" loading="lazy">
+        <div class="island-copy"><h3>The Bahamas</h3><p>Pastel cottages, golf carts instead of cars, and miles of soft pink sand.</p><a class="btn-line" href="pink-sands-courtyard.html">Discover Pink Sands Courtyard</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. A note from the team -->
+<section class="note" aria-labelledby="note-title">
+  <div class="note-media"><img src="img/colombier/colombier-2.jpg" srcset="img/colombier/colombier-2-sm.jpg 1200w, img/colombier/colombier-2.jpg 1600w" sizes="(max-width: 860px) 100vw, 60vw" alt="A living room opening onto a veranda above the harbour" loading="lazy"></div>
+  <div class="note-copy">
+    <p class="kicker">A note from the team</p>
+    <h2 id="note-title">Why we keep it small</h2>
+    <p>We don't list hundreds of houses. We run a handful ourselves, on islands where our team lives, so the person who answers your first message is the same one who knows which shutters stick and which cove is quiet on a Sunday.</p>
+    <span class="sig">The Avetre team</span>
+  </div>
+</section>
+
+<!-- 6. Plan your stay -->
+<section class="plan" id="plan" aria-labelledby="plan-title">
+  <div class="wrap plan-inner">
+    <div class="head">
+      <p class="kicker">Plan your stay</p>
+      <h2 id="plan-title" style="margin-top:10px">Tell us what matters to you</h2>
+      <p>Share your dates and who's coming, and the team that runs the villa will come back to you with availability and ideas.</p>
+      <ul class="contact-lines">
+        <li>A reply within one business day</li>
+        <li>Book direct, or on Airbnb and Vrbo</li>
+      </ul>
+    </div>
+    <div>
+      <form class="form" id="plan-form" novalidate>
+        <div class="field"><label for="p-name">Full name</label><input id="p-name" autocomplete="name" required></div>
+        <div class="field"><label for="p-email">Email address</label><input id="p-email" type="email" autocomplete="email" required></div>
+        <div class="field full"><label for="p-villa">Villa</label>
+          <select id="p-villa"><option value="">Not sure yet</option><option>Grace Bay Pavilion</option><option>Colombier House</option><option>Pink Sands Courtyard</option></select></div>
+        <div class="field"><label for="p-in">Check in</label><input id="p-in" type="date"></div>
+        <div class="field"><label for="p-out">Check out</label><input id="p-out" type="date"></div>
+        <div class="field full"><label for="p-guests">Guests</label>
+          <select id="p-guests"><option>1 guest</option><option selected>2 guests</option><option>3 guests</option><option>4 guests</option><option>5 guests</option><option>6 guests</option><option>7 guests</option><option>8 guests</option><option>9+ guests</option></select></div>
+        <div class="field full"><label for="p-notes">What would make the stay?</label><textarea id="p-notes" placeholder="A birthday dinner, a boat day, travelling with children…"></textarea></div>
+        <button class="form-submit full" type="submit">Send</button>
+        <p class="form-small full">We'll only use your details to reply about this stay.</p>
+      </form>
+      <div class="form-success" id="plan-success" hidden tabindex="-1"><h3>Thank you.</h3><p id="plan-success-copy"></p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- footer:start · generated by tools/build_nav.py from partials/footer.html. Edit the partial, then run the script; do not edit this block by hand. -->
+<footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="footer-logo" href="index.html" aria-label="Avetre home"><svg class="brand-mark" aria-hidden="true"><use href="#avetre-mark"/></svg><svg class="brand-word" aria-hidden="true"><use href="#avetre-word"/></svg></a>
+        <p>Full-service management for luxury villas in Turks &amp; Caicos, St. Barts, and the Bahamas.</p>
+      </div>
+      <div class="footer-column"><h3>Owners</h3><a href="owners.html#property-review">Free property review</a><a href="owners.html#how-it-works">Property memory</a><a href="owners.html#savings">Earnings calculator</a><a href="owners.html#faq">Owner FAQ</a></div>
+      <div class="footer-column"><h3>Markets</h3><a href="index.html#turks-caicos">Turks &amp; Caicos</a><a href="index.html#st-barts">St. Barts</a><a href="index.html#bahamas">Bahamas</a></div>
+      <div class="footer-column"><h3>Resources</h3><a href="owners.html#savings">Management fee guide</a><a href="owners.html#product">Getting started</a></div>
+      <div class="footer-column"><h3>Company</h3><a href="index.html#homes">Find a stay</a><a href="charter.html">Charter</a><a href="access.html">Avetre Access</a><a href="partners.html">Partners</a><a href="owners.html#owners">About Avetre</a></div>
+    </div>
+    <div class="footer-legal">
+      <span>© 2026 Avetre. All rights reserved.</span>
+      <a href="owners.html#privacy">Privacy Policy</a>
+      <a href="owners.html#terms">Terms of Service</a>
+    </div>
+  </footer>
+<!-- footer:end -->
+
+<script src="nav.js?v=d544415f"></script>
+<script>
+(function () {
+  "use strict";
+  var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Hero: crossfade the three villas, each with its own line and link ---------- */
+  var slides = document.querySelectorAll(".slide");
+  var lines = document.querySelectorAll(".hero-line");
+  var dots = document.querySelectorAll(".hero-dots button");
+  var link = document.getElementById("hero-link");
+  var LINKS = [["grace-bay-pavilion.html", "Discover Grace Bay Pavilion"], ["colombier-house.html", "Discover Colombier House"], ["pink-sands-courtyard.html", "Discover Pink Sands Courtyard"]];
+  var current = 0, timer = 0;
+  function show(i) {
+    current = (i + slides.length) % slides.length;
+    slides.forEach(function (s, j) { s.classList.toggle("is-active", j === current); });
+    lines.forEach(function (l, j) { l.classList.toggle("is-active", j === current); });
+    dots.forEach(function (d, j) { d.setAttribute("aria-current", String(j === current)); });
+    link.href = LINKS[current][0]; link.textContent = LINKS[current][1];
+  }
+  function play() { clearInterval(timer); if (!reduced) timer = setInterval(function () { show(current + 1); }, 6500); }
+  dots.forEach(function (d) { d.addEventListener("click", function () { show(+d.dataset.go); play(); }); });
+  // pause while someone is using the search
+  var search = document.getElementById("search");
+  search.addEventListener("focusin", function () { clearInterval(timer); });
+  search.addEventListener("focusout", play);
+  play();
+
+  /* ---------- Carousels: arrows, a "01 / 03" counter, and swipe on phones ---------- */
+  document.querySelectorAll(".carousel-nav").forEach(function (nav) {
+    var track = document.getElementById(nav.dataset.for);
+    var items = track.children, count = nav.querySelector(".count");
+    var prev = nav.querySelector('[data-dir="-1"]'), next = nav.querySelector('[data-dir="1"]');
+    function step() { return items[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 20); }
+    function update() {
+      var i = Math.round(track.scrollLeft / step());
+      var visible = Math.max(1, Math.round(track.clientWidth / step()));
+      var pages = items.length - visible + 1;
+      count.textContent = String(Math.min(i + 1, items.length)).padStart(2, "0") + " / " + String(items.length).padStart(2, "0");
+      nav.style.visibility = track.scrollWidth <= track.clientWidth + 2 ? "hidden" : "";
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = i >= pages - 1 || track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    }
+    nav.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () { track.scrollBy({ left: step() * +b.dataset.dir, behavior: reduced ? "auto" : "smooth" }); });
+    });
+    track.addEventListener("scroll", function () { window.requestAnimationFrame(update); }, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  });
+
+  /* ---------- Dates: nothing in the past; check-out after check-in ---------- */
+  function iso(d) { return d.toISOString().slice(0, 10); }
+  var today = iso(new Date());
+  function pair(a, b) {
+    a.min = b.min = today;
+    a.addEventListener("change", function () {
+      if (!a.value) return;
+      var n = new Date(a.value + "T12:00:00"); n.setDate(n.getDate() + 1); b.min = iso(n);
+      if (!b.value || b.value <= a.value) b.value = iso(n);
+    });
+  }
+  pair(document.getElementById("s-in"), document.getElementById("s-out"));
+  pair(document.getElementById("p-in"), document.getElementById("p-out"));
+
+  /* ---------- Search: carry everything into the plan-your-stay form ---------- */
+  search.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var villa = document.getElementById("s-where").value;
+    document.getElementById("p-villa").value = villa;
+    ["in", "out"].forEach(function (k) {
+      var v = document.getElementById("s-" + k).value;
+      if (v) { var t = document.getElementById("p-" + k); t.min = today; t.value = v; }
+    });
+    document.getElementById("p-guests").value = document.getElementById("s-guests").value;
+    document.getElementById("plan").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+    setTimeout(function () { document.getElementById("p-name").focus({ preventScroll: true }); }, 700);
+  });
+
+  /* ---------- Plan form: confirms on the page; it does not send anywhere yet ---------- */
+  var form = document.getElementById("plan-form");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    var name = document.getElementById("p-name").value.trim().split(" ")[0];
+    var villa = document.getElementById("p-villa").value;
+    document.getElementById("plan-success-copy").textContent = "Thanks" + (name ? ", " + name : "") + ". The team " +
+      (villa ? "at " + villa + " " : "") + "will reply within one business day with availability.";
+    form.hidden = true;
+    var ok = document.getElementById("plan-success"); ok.hidden = false; ok.focus();
+  });
+})();
+</script>
+</body>
+</html>

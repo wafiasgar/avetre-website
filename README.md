@@ -10,16 +10,17 @@ All pages live in `site/`:
 
 | Page | File |
 | --- | --- |
-| Home | `index.html` |
+| Home (stays, for guests) | `index.html` |
+| Owners (villa management) | `owners.html` |
 | Partners | `partners.html` |
-| Owners | `owners.html` |
-| Stays (guests) | `stays.html` |
+| Buy & Sell | `buy-sell.html` |
+| Villas (mockup) | `villas.html` |
 | Charter | `charter.html` |
 | Grace Bay Pavilion (Turks & Caicos) | `grace-bay-pavilion.html` |
 | Colombier House (St. Barts) | `colombier-house.html` |
 | Pink Sands Courtyard (Bahamas) | `pink-sands-courtyard.html` |
 
-Charter and Owners are live pages but are not linked from the header, footer or phone menu.
+Buy & Sell and Villas are live pages but are not linked from the header, footer or phone menu.
 
 ## Run it locally
 
@@ -37,7 +38,9 @@ The header (`site/partials/nav.html`) and footer (`site/partials/footer.html`) a
 python3 tools/build_nav.py
 ```
 
-The script writes the header and footer into Home, Partners and Owners, the footer into Charter (which keeps its own header), and refreshes the `?v=` versions on the shared stylesheets so browsers pick up changes.
+The script writes the same header into every page, and the footer into every page except the three homes (which keep their own footers). It also refreshes the `?v=` versions on the shared stylesheets so browsers pick up changes.
+
+Each page's header settings are in `PAGES` in `tools/build_nav.py`: the button on the right, the current page, a row of links to the page's own sections, a white or dark see-through bar, and whether it slides away while scrolling down.
 
 ## Styles
 

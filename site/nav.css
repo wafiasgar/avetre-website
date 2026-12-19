@@ -1,7 +1,12 @@
-/* Avetre shared navigation: one nav for Home, Partners and Buy & sell.
+/* Avetre shared navigation: the one header on every page.
    Markup is written into each page by tools/build_nav.py from partials/nav.html.
-   Self-contained: its own tokens, so it renders the same on every page. */
-:root { --nav-height: 66px; }
+   Self-contained: its own tokens, so it renders the same on every page.
+   Options (set per page in the build script): data-solid (white bar from the start), data-bar="dark"
+   (see-through dark bar), data-over (see-through while over that element), data-autohide (slides away
+   while scrolling down), and a row of in-page section links (.nav-sub). */
+:root { --nav-height: 66px; --nav-sub-height: 44px; }
+/* in-page links land below the header and its section row */
+html:has(.nav-sub) { scroll-padding-top: calc(var(--nav-height) + var(--nav-sub-height) + 12px); }
 .site-nav {
   --nav-accent: #315f3e; --nav-accent-hover: #397049; --nav-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --nav-gutter: clamp(24px, 5vw, 56px); --nav-sage: #f4f6ef; --nav-mist: #f1f3ed; --nav-muted: #666f69; --nav-faint: #7a817c;
@@ -11,7 +16,10 @@
 .site-nav p { margin: 0; }
 /* hidden parts stay hidden whatever the page's own stylesheet does */
 .site-nav [hidden] { display: none !important; }
-.site-nav { position: fixed; inset: 0 0 auto; z-index: 50; color: #fff; }
+.site-nav { position: fixed; inset: 0 0 auto; z-index: 50; color: #fff; transition: transform 0.5s var(--nav-ease); }
+/* hide on scroll down (data-autohide); with a section row, only the main bar slides away */
+.site-nav--hidden { transform: translateY(-100%); }
+.site-nav--hidden:has(.nav-sub) { transform: translateY(calc(-1 * (var(--nav-height) + var(--announcement-height, 0px)))); }
 .announcement {
   display: flex; align-items: center; justify-content: center; gap: 9px;
   height: var(--announcement-height); padding: 0 18px;
@@ -43,9 +51,9 @@
   box-shadow: 0 12px 32px rgba(13,18,15,0.06);
 }
 .nav-links, .nav-actions { display: flex; align-items: center; gap: 24px; }
-/* the islands left · logo in the true centre · Charter, Ownership, Partners, Contact (and the menu icon) right */
-.nav-links { grid-column: 1; justify-self: start; justify-content: flex-start; }
-.brand-link { grid-column: 2; justify-self: center; }
+/* logo far left · Stays ▾, Charter ▾, Owners, Partners in the centre · Access, the page's button (and the menu icon) right */
+.brand-link { grid-column: 1; justify-self: start; }
+.nav-links { grid-column: 2; justify-self: center; justify-content: center; }
 .nav-actions { grid-column: 3; justify-self: end; justify-content: flex-end; gap: 24px; }
 .nav-links a, .nav-secondary {
   position: relative; color: rgba(255,255,255,0.9); font-size: 16px; white-space: nowrap; text-decoration: none;
@@ -106,6 +114,51 @@
 .site-nav .brand-mark { display: block; height: 23px; width: auto; aspect-ratio: 779 / 578; }
 .site-nav .brand-word { display: block; height: 14px; width: auto; aspect-ratio: 1183 / 134; }
 
+/* Row of in-page section links (property pages, Access): scrolls sideways on phones */
+.nav-sub {
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 32px;
+  height: var(--nav-sub-height); padding: 0 var(--nav-gutter); overflow-x: auto; scrollbar-width: none;
+  border-top: 1px solid rgba(255,255,255,0.16);
+  transition: background-color 0.36s var(--nav-ease), border-color 0.36s var(--nav-ease), box-shadow 0.36s var(--nav-ease);
+}
+.nav-sub::-webkit-scrollbar { display: none; }
+/* section links start in line with the logo; anything informational (sub_aside) sits quietly on the right */
+.nav-sub-links { display: flex; align-items: center; gap: 30px; }
+.nav-sub-aside {
+  display: flex; align-items: baseline; gap: 18px; margin: 0; white-space: nowrap;
+  font-size: 12px; font-variant-numeric: tabular-nums; color: rgba(255,255,255,0.5);
+}
+.nav-sub-aside span + span::before { content: "·"; margin-right: 18px; color: rgba(255,255,255,0.3); }
+.nav-sub-aside i { margin-right: 4px; font-family: "Cormorant Garamond", "Cormorant", Garamond, Georgia, serif; font-style: italic; font-size: 15px; color: rgba(255,255,255,0.78); }
+.site-nav--scrolled .nav-sub-aside { color: rgba(13,18,15,0.5); }
+.site-nav--scrolled .nav-sub-aside i { color: rgba(13,18,15,0.78); }
+.site-nav--scrolled .nav-sub-aside span + span::before { color: rgba(13,18,15,0.25); }
+.nav-sub a {
+  position: relative; padding: 6px 0; color: rgba(255,255,255,0.78); text-decoration: none; white-space: nowrap;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  transition: color 0.36s var(--nav-ease);
+}
+.nav-sub a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: currentColor; opacity: 0; transform: scaleX(0.3);
+  transition: opacity 0.36s var(--nav-ease), transform 0.36s var(--nav-ease);
+}
+.nav-sub a:hover, .nav-sub a[aria-current] { color: #fff; }
+.nav-sub a:hover::after { opacity: 0.65; transform: scaleX(1); }
+.nav-sub a[aria-current]::after { opacity: 0.9; transform: scaleX(1); }
+/* with data-over, the section row waits until the header turns solid (it would cross the hero's title) */
+.site-nav[data-over]:not(.site-nav--scrolled) .nav-sub { opacity: 0; visibility: hidden; }
+.site-nav[data-over] .nav-sub { transition: opacity 0.36s var(--nav-ease), visibility 0.36s, background-color 0.36s var(--nav-ease), border-color 0.36s var(--nav-ease), box-shadow 0.36s var(--nav-ease); }
+.site-nav--scrolled .nav-sub { background: rgba(255,255,255,0.98); border-color: rgba(16,24,18,0.08); box-shadow: 0 12px 32px rgba(13,18,15,0.06); }
+.site-nav--scrolled:has(.nav-sub) .nav-main { box-shadow: none; }
+.site-nav--scrolled .nav-sub a { color: rgba(13,18,15,0.6); }
+.site-nav--scrolled .nav-sub a:hover, .site-nav--scrolled .nav-sub a[aria-current] { color: #0d120f; }
+
+/* Dark bar (data-bar="dark"): a see-through dark bar with white text, legible over every panel */
+.site-nav[data-bar="dark"] { background: rgba(10,12,11,0.55); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.site-nav[data-bar="dark"] .nav-main { border-color: rgba(255,255,255,0.08); }
+.site-nav[data-bar="dark"] .nav-sub { border-color: rgba(255,255,255,0.1); }
+
 /* Hamburger menu (below laptop width) */
 .nav-toggle {
   display: none; align-items: center; justify-content: center;
@@ -136,11 +189,11 @@
 .nav-menu-heading:first-child { margin-top: 8px; }
 .nav-menu a:has(+ .nav-menu-heading) { border-bottom: 0; }
 .nav-menu a:hover { color: #0d120f; }
-/* the islands, and the three links plus Contact, fit beside the centred logo from 1280px; below that the links fold into the menu (Contact stays) */
-@media (max-width: 1279px) {
+/* the centre links fit between the logo and the button from 1100px (a little tighter up to 1440px);
+   below that they fold into the menu (the button stays) */
+@media (max-width: 1439px) { .nav-links, .nav-actions { gap: 18px; } }
+@media (max-width: 1099px) {
   .nav-links, .nav-secondary { display: none; }
-  /* links fold into the menu, so the logo returns to the left beside the menu button */
-  .brand-link { grid-column: 1; justify-self: start; }
   .nav-toggle { display: inline-flex; }
 }
 
@@ -169,6 +222,8 @@
 }
 .nav-cta:hover .cta-arrow { background: rgba(255,255,255,0.24); transform: translateX(2px); }
 .nav-cta { font-family: inherit; }
+/* a long label (e.g. "Check availability") keeps only its short part until there is room beside the centred logo */
+@media (max-width: 1499px) { .nav-actions .cta-long { display: none; } }
 
 .nav-menu a[aria-current] { color: var(--nav-accent); }
 
@@ -176,7 +231,11 @@
 .site-nav--open .brand-link { color: #0d120f; }
 
 @media (max-width: 860px) {
-  :root { --nav-height: 62px; }
+  :root { --nav-height: 62px; --nav-sub-height: 40px; }
+  .nav-sub { padding: 0 22px; }
+  .nav-sub-links { gap: 22px; }
+  .nav-sub-aside { display: none; }   /* phones: the section links keep the row */
+  .nav-sub a { font-size: 11px; letter-spacing: 0.12em; }
   .nav-main { padding: 0 22px; column-gap: 16px; }
   .nav-toggle { margin-right: -6px; }
   .site-nav .brand-mark { height: 19px; }
@@ -195,7 +254,109 @@
   .nav-actions .nav-cta { height: 32px; gap: 8px; padding: 0 8px 0 12px; font-size: 13px; }
   .nav-actions .cta-long { display: none; }
   .nav-menu { padding-left: 16px; padding-right: 16px; }
+  .nav-sub { padding: 0 16px; }
+}
+/* Lettering: small Inter capitals. Kept here (not only in type.css) so the header looks the same on every page */
+.site-nav .nav-links > a, .site-nav .nav-secondary, .site-nav .nav-group-toggle { font-size: 12px; font-weight: 600; letter-spacing: 0.17em; text-transform: uppercase; }
+.site-nav .nav-cta { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
+/* Access, the members' club: an outlined pill in the bold italic serif (Cormorant 600 italic, loaded on every page) (the voice of the Jet / Yacht / Car choices),
+   beside the page's own green button, which stays the lead action. Folds into the menu with the links. */
+.site-nav .nav-access-btn {
+  display: inline-flex; align-items: center; justify-content: center; height: 32px; padding: 0 17px 1px;
+  border: 1px solid rgba(255,255,255,0.55); border-radius: 999px; color: #fff; text-decoration: none; white-space: nowrap;
+  font-family: "Cormorant Garamond", "Cormorant", Garamond, Georgia, serif; font-style: italic; font-weight: 600;
+  font-size: 18px; line-height: 1; letter-spacing: 0.01em; text-transform: none;
+  transition: background-color 0.36s var(--nav-ease), border-color 0.36s var(--nav-ease), color 0.36s var(--nav-ease), transform 0.36s var(--nav-ease);
+}
+.site-nav .nav-access-btn:hover { border-color: #fff; background: rgba(255,255,255,0.12); transform: translateY(-1px); }
+/* on the Access page itself the pill stays, lightly filled to mark the current page */
+.site-nav .nav-access-btn[aria-current] { border-color: #fff; background: rgba(255,255,255,0.16); }
+.site-nav--scrolled .nav-access-btn[aria-current], .site-nav--open .nav-access-btn[aria-current] { border-color: #0d120f; background: rgba(13,18,15,0.06); }
+.site-nav--scrolled .nav-access-btn, .site-nav--open .nav-access-btn { color: #0d120f; border-color: rgba(13,18,15,0.32); }
+.site-nav--scrolled .nav-access-btn:hover, .site-nav--open .nav-access-btn:hover { border-color: #0d120f; background: rgba(13,18,15,0.04); }
+.site-nav .nav-access-btn:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
+@media (max-width: 1099px) { .site-nav .nav-access-btn { display: none; } }
+.site-nav .nav-menu a.nav-access { font-family: "Cormorant Garamond", "Cormorant", Garamond, Georgia, serif; font-style: italic; font-weight: 600; font-size: 21px; padding: 12px 0; }
+@media (max-width: 640px) {
+  /* the button: smaller capitals and no arrow, so the menu icon keeps its room */
+  .site-nav .nav-actions .nav-cta { font-size: 10px; letter-spacing: 0.08em; padding: 0 13px; }
+  .site-nav .nav-actions .nav-cta .cta-arrow { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .site-nav,
   .site-nav *, .site-nav *::before, .site-nav *::after { transition: none !important; animation: none !important; }
+}
+
+/* ---------- Contact pop-up ("Tell us the trip"): opened by the header's Contact button and any [data-request] ----------
+   Everything is scoped to .request so it never meets a page's own form styles. */
+.request {
+  --rq-gutter: clamp(24px, 5vw, 56px); --rq-serif: "Cormorant Garamond", "Cormorant", Garamond, Georgia, serif;
+  --rq-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; --rq-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0;
+  background: transparent; color: #fff; font-family: var(--rq-sans); -webkit-font-smoothing: antialiased; overflow-y: auto;
+}
+.request *, .request *::before, .request *::after { box-sizing: border-box; }
+.request::backdrop { background: rgba(10, 16, 12, 0.4); }
+.request-bg { position: fixed; inset: 0; z-index: -1; }
+.request-bg img { display: block; width: 100%; height: 100%; object-fit: cover; filter: blur(14px) brightness(0.62); transform: scale(1.06); }
+.request-inner {
+  min-height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--rq-gutter);
+  padding: calc(var(--nav-height) + 32px) var(--rq-gutter) 56px;
+}
+.request .request-intro h2 { margin: 0; max-width: 460px; font-family: var(--rq-serif); font-weight: 400; font-size: clamp(34px, 3.4vw, 52px); line-height: 1.02; letter-spacing: 0; text-transform: none; color: #fff; }
+.request .request-intro p { margin: 18px 0 0; max-width: 380px; font-size: 14px; line-height: 1.65; color: rgba(255, 255, 255, 0.8); }
+.request-close {
+  position: fixed; top: 24px; right: var(--rq-gutter); z-index: 2; width: 44px; height: 44px; padding: 0; border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%; background: rgba(10, 16, 12, 0.3); color: #fff; font: inherit; font-size: 20px; line-height: 1; cursor: pointer;
+}
+.request-close:hover { background: rgba(10, 16, 12, 0.55); }
+.request-form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 26px; align-content: start; max-width: 560px; margin: 0; }
+.request-form fieldset { grid-column: 1 / -1; margin: 0; padding: 0; border: 0; min-width: 0; }
+.request-form legend { margin-bottom: 12px; padding: 0; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255, 255, 255, 0.7); }
+.request .choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.request .choice { position: relative; margin: 0; }
+.request .choice input { position: absolute; opacity: 0; pointer-events: none; }
+.request .choice span {
+  display: inline-block; padding: 9px 18px; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 999px;
+  font-family: var(--rq-serif); font-style: italic; font-size: 18px; line-height: 1.2; letter-spacing: 0; text-transform: none; color: #fff;
+  cursor: pointer; transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+.request .choice input:checked + span { background: #fff; color: #1d231e; border-color: #fff; }
+.request .choice input:focus-visible + span { outline: 1px solid #fff; outline-offset: 3px; }
+.request .field { display: flex; flex-direction: column; gap: 6px; margin: 0; }
+.request .field--wide { grid-column: 1 / -1; }
+.request .field label { font-size: 10px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255, 255, 255, 0.7); }
+.request .field input, .request .field textarea {
+  width: 100%; margin: 0; padding: 8px 0 10px; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.45); border-radius: 0; box-shadow: none;
+  background: transparent; color: #fff; font: inherit; font-size: 15px; outline: none; color-scheme: dark;
+}
+.request .field textarea { min-height: 72px; resize: vertical; }
+/* Stay or Charter: each kind's fields sit in their own group, laid out on the same two columns */
+.request .rq-group { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 22px 26px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.request .rq-group[hidden] { display: none; }
+.request .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.request .field select {
+  width: 100%; margin: 0; padding: 8px 22px 10px 0; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.45); border-radius: 0; box-shadow: none;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='white' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 2px center;
+  color: #fff; font: inherit; font-size: 15px; outline: none; color-scheme: dark; cursor: pointer; -webkit-appearance: none; appearance: none;
+}
+.request .field select:focus { border-bottom-color: #fff; }
+.request .field select option { color: #1d231e; background: #fff; }
+.request .field input::placeholder, .request .field textarea::placeholder { color: rgba(255, 255, 255, 0.42); }
+.request .field input:focus, .request .field textarea:focus { border-bottom-color: #fff; box-shadow: none; }
+.request .request-send {
+  grid-column: 1 / -1; justify-self: end; display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 0 0 4px;
+  border: 0; border-bottom: 1px solid currentColor; border-radius: 0; background: none; color: #fff; cursor: pointer;
+  font: inherit; font-size: 12px; letter-spacing: 0.16em; text-transform: lowercase;
+}
+.request .request-send span { transition: transform 0.4s var(--rq-ease); }
+.request .request-send:hover span { transform: translateX(4px); }
+.request-done { grid-column: 2; align-self: start; max-width: 520px; }
+.request-form[hidden], .request-done[hidden] { display: none; }
+.request .request-done b { display: block; font-family: var(--rq-serif); font-weight: 400; font-size: 32px; color: #fff; }
+.request .request-done p { margin: 12px 0 0; font-size: 14px; line-height: 1.65; color: rgba(255, 255, 255, 0.82); }
+@media (max-width: 900px) {
+  .request-inner { grid-template-columns: 1fr; gap: 36px; padding-top: calc(var(--nav-height) + 24px); }
+  .request-form, .request .rq-group { grid-template-columns: 1fr; }
+  .request-done { grid-column: 1; }
 }

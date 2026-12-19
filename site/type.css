@@ -78,19 +78,11 @@
 }
 
 /* ---------- 4. Nav and buttons ---------- */
-.site-nav .nav-links a, .site-nav .nav-secondary {
-  font-family: var(--t-sans); font-size: 12px; font-weight: 600; letter-spacing: 0.17em; text-transform: uppercase;
-}
+/* the header's own lettering lives in nav.css, so it is the same on every page */
 .nav-cta, .cta-button, .review-submit, .form-submit {
   font-family: var(--t-sans); font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
 }
 .cta-button--hero { font-size: 11.5px; }
 .home-card-link, .homes-review-link, .link {
   font-family: var(--t-sans); font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
-}
-
-@media (max-width: 640px) {
-  /* the nav button: small capitals so the menu icon keeps its room */
-  .nav-actions .nav-cta { font-size: 10px; letter-spacing: 0.08em; padding: 0 13px; }
-  .nav-actions .nav-cta .cta-arrow { display: none; }
 }
