@@ -90,7 +90,8 @@ a:hover .roll span,button:hover .roll span{transform:translateY(-100%)}
 /* ---------- Hero ---------- */
 .hero{height:200vh} /* pinned for 1 screen: two half-screen steps, same pace as the amenities */
 .hero-sticky{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--night)}
-.hero-frame{position:absolute;left:0;right:0;margin-inline:auto;bottom:0;width:72vw;height:100vh;border-radius:36vw 36vw 0 0;overflow:hidden;will-change:width,border-radius}
+/* the arch starts just under the shared header (it would otherwise run up behind the menu bar) */
+.hero-frame{position:absolute;left:0;right:0;margin-inline:auto;bottom:0;width:72vw;height:calc(100vh - var(--nav-height, 66px));border-radius:36vw 36vw 0 0;overflow:hidden;will-change:width,border-radius}
 .js-intro .hero-frame{clip-path:inset(100% 0 0 0)}
 /* Opening state: blank background with only the Avetre logo (the header's own) at the top */
 .js-intro .hero-title{visibility:hidden}
@@ -99,7 +100,7 @@ a:hover .roll span,button:hover .roll span{transform:translateY(-100%)}
 .hero-frame .ph.night{opacity:0}
 .hero.is-night .ph.night{opacity:1}
 .hero-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,16,12,.55),rgba(8,16,12,.1) 50%,rgba(8,16,12,.25))}
-.hero-content{position:absolute;inset:0;z-index:2;color:#fff;display:flex;flex-direction:column;align-items:center;padding-top:calc(var(--u)*4)}
+.hero-content{position:absolute;inset:0;z-index:2;color:#fff;display:flex;flex-direction:column;align-items:center;padding-top:calc(var(--nav-height, 66px) + var(--u)*2.5)}
 .hero-title{text-align:center;position:relative}
 .hero-title .h1{color:#fff;display:block}
 .hero-title .a2{position:absolute;left:50%;bottom:-.5em;transform:rotate(-8deg);color:#fff;white-space:nowrap}
@@ -723,7 +724,7 @@ if(!window.gsap || reduced){
   // Done with a clip-path mask so it never fights the scroll tween that resizes the frame.
   gsap.set('.rv',{opacity:0,y:40});
   const frame=document.getElementById('heroFrame');
-  const fw=frame.getBoundingClientRect().width, fh=innerHeight;
+  const fw=frame.getBoundingClientRect().width, fh=frame.getBoundingClientRect().height;
   const slim=fw*(innerWidth<900?.42:.34);
   const mask={top:fh, side:(fw-slim)/2, r:slim/2};
   const drawMask=()=>{ frame.style.clipPath=`inset(${mask.top}px ${mask.side}px 0px ${mask.side}px round ${mask.r}px ${mask.r}px 0px 0px)`; };
@@ -754,9 +755,11 @@ if(!window.gsap || reduced){
 
   // Hero arch opens to full-bleed
   const startW=()=>innerWidth*(innerWidth<900?.92:.72);
+  // it starts under the header and, as it opens, also grows to the full screen height (the header slides away on scroll)
+  const startH=()=>innerHeight-(document.getElementById('site-nav')?.querySelector('.nav-main')?.offsetHeight||0);
   gsap.fromTo('#heroFrame',
-    {width:startW,borderTopLeftRadius:()=>startW()/2,borderTopRightRadius:()=>startW()/2},
-    {width:()=>innerWidth,borderTopLeftRadius:0,borderTopRightRadius:0,ease:'none',immediateRender:true,
+    {width:startW,height:startH,borderTopLeftRadius:()=>startW()/2,borderTopRightRadius:()=>startW()/2},
+    {width:()=>innerWidth,height:()=>innerHeight,borderTopLeftRadius:0,borderTopRightRadius:0,ease:'none',immediateRender:true,
      scrollTrigger:{trigger:'#hero',start:'top top',end:'top -50%',scrub:true,invalidateOnRefresh:true}});
   // Step 2 (next half-screen): title fades; ends exactly when the hero releases
   gsap.to('.hero-content',{yPercent:-25,opacity:0,ease:'none',scrollTrigger:{trigger:'#hero',start:'top -50%',end:'top -100%',scrub:true}});
