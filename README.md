@@ -45,3 +45,13 @@ The script writes the header and footer into Home, Partners and Owners, the foot
 - `site/type.css`: the shared type layer (Cormorant Garamond for headlines, Inter for everything else), linked last on every page.
 
 When you change a stylesheet that a page links with a fixed `?v=` value, bump that value so browsers don't keep the old copy.
+
+## Publishing
+
+The live site is https://avetre.com, served by GitHub Pages from the `gh-pages` branch, which holds the contents of `site/`. After committing changes to `main`, publish them with:
+
+```bash
+git subtree push --prefix site origin gh-pages
+```
+
+GitHub Pages picks up the push within a minute or two. DNS for avetre.com is at GoDaddy: four A records for `@` (185.199.108.153, .109.153, .110.153, .111.153) and a CNAME for `www` to `wafiasgar.github.io`. Email records (Microsoft 365) live there too and must stay as they are.
