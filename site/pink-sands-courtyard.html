@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pink Sands Courtyard — Harbour Island, Bahamas | Avetre</title>
+<meta name="description" content="Pink Sands Courtyard: a whitewashed courtyard villa by the pink sand on Harbour Island, Bahamas. Managed by Avetre.">
+<link rel="icon" type="image/svg+xml" href="img/avetre-mark.svg">
+<script>
+  // Hide the hero arch until the entrance animation starts (avoids a flash of the full arch).
+  // Safety net: always reveal after 3s in case the animation scripts fail to load.
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.documentElement.classList.add('js-intro');
+    setTimeout(function(){ document.documentElement.classList.remove('js-intro'); }, 3000);
+  }
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- Design tokens: Avetre palette (green, sand, lagoon) ---------- */
+:root{
+  --ink:#202720; --paper:#fbfbf8; --night:#16241b; --lagoon:#cfe5e1; --sand:#e9d6b6; --accent:#315f3e; --accent-hover:#397049; --white:#fff;
+  --font-display:"Instrument Serif", "Bodoni 72", Didot, Georgia, serif;
+  --font-body:"Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-accent:"Pinyon Script", "Snell Roundhand", cursive;
+  --u:clamp(0.62rem, 0.833vw, 1.1rem);
+  --offset:calc(var(--u)*3);
+  --gap:var(--u);
+  --ease:cubic-bezier(.65,.05,.36,1);
+  --fg:var(--ink); --bg:var(--paper); --muted:rgba(32,39,32,.62); --line:rgba(32,39,32,.12);
+}
+.theme_color{--fg:#fff; --bg:var(--night); --muted:rgba(255,255,255,.8); --line:rgba(255,255,255,.2)}
+.theme_dark {--fg:var(--paper); --bg:var(--night); --muted:rgba(251,251,248,.6); --line:rgba(251,251,248,.15)}
+.theme_brand{--fg:var(--ink); --bg:var(--lagoon); --muted:rgba(32,39,32,.62); --line:rgba(32,39,32,.15)}
+.theme_light{--fg:var(--ink); --bg:var(--paper); --muted:rgba(32,39,32,.62); --line:rgba(32,39,32,.12)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;background:var(--night)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font-family:var(--font-body);color:var(--fg);background:var(--bg);font-size:calc(var(--u)*.875);line-height:1.5;letter-spacing:-.01em;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img,svg{display:block;max-width:100%}
+
+/* ---------- Type scale ---------- */
+.h1,.h2,.h3,.h4,.h5,.h6{font-family:var(--font-display);font-weight:400;text-transform:uppercase;letter-spacing:-.02em;color:var(--fg)}
+.h1{font-size:calc(var(--u)*12);line-height:.875}
+.h3{font-size:calc(var(--u)*6);line-height:.92}
+.h4{font-size:calc(var(--u)*3.94);line-height:.92;letter-spacing:-.016em}
+.h5{font-size:calc(var(--u)*2.5);line-height:1}
+.h6{font-size:calc(var(--u)*1.75);line-height:1.05}
+.a1,.a2{font-family:var(--font-accent);font-weight:400;text-transform:none;line-height:1;letter-spacing:0}
+.a1{font-size:calc(var(--u)*12)} .a2{font-size:calc(var(--u)*7.5)}
+.l1{font-size:calc(var(--u)*.72);letter-spacing:.08em;text-transform:uppercase;line-height:1.45;font-weight:500}
+.l2{font-size:calc(var(--u)*.62);letter-spacing:.24em;text-transform:uppercase;line-height:1.33;font-weight:500}
+.p1{font-size:calc(var(--u)*.95);line-height:1.6}
+.muted{color:var(--muted)}
+.center{text-align:center}
+
+/* ---------- Layout ---------- */
+.section{position:relative;background:var(--bg);color:var(--fg)}
+.container{padding-inline:var(--offset);position:relative}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap)}
+.clip{overflow:hidden}
+.arch{border-top-left-radius:50vw;border-top-right-radius:50vw}
+.pad{padding-block:calc(var(--u)*10)}
+.ph{width:100%;height:100%;object-fit:cover;display:block}
+.media{position:relative;overflow:hidden}
+.media .ph{position:absolute;inset:0}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:.8em;height:calc(var(--u)*3.5);padding-inline:calc(var(--u)*2);border:1px solid var(--fg);border-radius:999px;position:relative;overflow:hidden;transition:background .3s,border-color .3s}
+.btn.fill{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.fill:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.roll{display:inline-block;overflow:hidden;height:1.45em;vertical-align:top}
+.roll span{display:block;transition:transform .5s var(--ease)}
+a:hover .roll span,button:hover .roll span{transform:translateY(-100%)}
+.ulink{position:relative}
+.ulink::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.ulink:hover::after{transform:scaleX(1);transform-origin:left}
+
+/* ---------- Header ---------- */
+.header{position:fixed;top:0;left:0;right:0;z-index:50;padding:calc(var(--u)*1.5) var(--offset);display:flex;justify-content:space-between;align-items:flex-start;color:#fff;pointer-events:none;transition:color .4s,transform .6s var(--ease)}
+/* Hides while scrolling down, slides back on scroll up */
+/* Only the right-side links hide on scroll down; the logo badge always stays */
+.header-r{transition:transform .6s var(--ease),opacity .4s}
+.header.is-hidden .header-r{transform:translateY(-140%);opacity:0;pointer-events:none}
+.header > *{pointer-events:auto}
+.header.on-light{color:var(--ink)}
+.badge{width:calc(var(--u)*6.5);height:calc(var(--u)*6.5);border-radius:50%;
+  /* soft frosted backing so the badge stays readable over photos and headings */
+  background:transparent;transition:background .4s}
+/* Clean at the top of the page; a light frosted circle (no outline) once the header floats over content */
+.header.is-floating .badge{background:rgba(22,36,27,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.header.is-floating.on-light .badge{background:rgba(251,251,248,.6)}
+.badge .ring{animation:spin 28s linear infinite;transform-origin:50% 50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.header-r{display:flex;flex-direction:column;align-items:flex-end;gap:calc(var(--u)*1)}
+.header-r .cta{font-family:var(--font-display);font-size:calc(var(--u)*1.5);line-height:.95;text-transform:uppercase;text-align:right}
+.header-r .links{display:flex;gap:calc(var(--u)*1.25)}
+.burger{display:none}
+.scroll-ind{position:fixed;left:var(--offset);bottom:calc(var(--u)*2);z-index:40;color:#fff;display:flex;align-items:center;gap:.8em;mix-blend-mode:difference}
+.scroll-ind i{display:block;width:1px;height:calc(var(--u)*3);background:currentColor;transform-origin:top;animation:drip 2s var(--ease) infinite}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.progress{position:fixed;right:calc(var(--u)*1);top:50%;height:20vh;width:1px;background:rgba(255,255,255,.25);transform:translateY(-50%);z-index:40;mix-blend-mode:difference}
+.progress i{position:absolute;inset:0;background:#fff;transform-origin:top;transform:scaleY(0)}
+
+/* ---------- Hero ---------- */
+.hero{height:200vh} /* pinned for 1 screen: two half-screen steps, same pace as the amenities */
+.hero-sticky{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--night)}
+.hero-frame{position:absolute;left:0;right:0;margin-inline:auto;bottom:0;width:72vw;height:100vh;border-radius:36vw 36vw 0 0;overflow:hidden;will-change:width,border-radius}
+.js-intro .hero-frame{clip-path:inset(100% 0 0 0)}
+/* Opening state: blank background with only the Avetre logo at the top */
+.intro-mark{position:fixed;top:calc(var(--u)*3);left:50%;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:1em;color:var(--paper);white-space:nowrap;pointer-events:none;opacity:0}
+.intro-mark img{width:calc(var(--u)*2.4);min-width:28px;height:auto}
+.js-intro .intro-mark{opacity:1}
+.js-intro .hero-title{visibility:hidden}
+.js-intro .hero-script,.js-intro .hero-row,.js-intro .hero-btn,.js-intro .header-r,.js-intro .badge .ring,.js-intro .badge-mark,.js-intro .scroll-ind,.js-intro .progress{opacity:0}
+.hero-frame .ph{position:absolute;inset:0;transition:opacity 1.2s var(--ease)}
+.hero-frame .ph.night{opacity:0}
+.hero.is-night .ph.night{opacity:1}
+.hero-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,16,12,.55),rgba(8,16,12,.1) 50%,rgba(8,16,12,.25))}
+.hero-content{position:absolute;inset:0;z-index:2;color:#fff;display:flex;flex-direction:column;align-items:center;padding-top:calc(var(--u)*4)}
+.hero-title{text-align:center;position:relative}
+.hero-title .h1{color:#fff;display:block}
+.hero-title .a2{position:absolute;left:50%;bottom:-.5em;transform:rotate(-8deg);color:#fff;white-space:nowrap}
+.hero-row{width:100%;padding-inline:var(--offset);margin-top:calc(var(--u)*4.5);display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.hero-row .h6{color:#fff}
+.hero-row .h6:last-child{text-align:right}
+.toggle{display:flex;align-items:center;gap:calc(var(--u)*.75)}
+.toggle button{opacity:.55;transition:opacity .3s}
+.toggle button.on{opacity:1}
+.toggle .sw{width:calc(var(--u)*2.6);height:calc(var(--u)*1.3);border:1px solid #fff;border-radius:99px;position:relative;opacity:1}
+.toggle .sw::after{content:"";position:absolute;top:2px;left:2px;width:calc(var(--u)*1.3 - 6px);aspect-ratio:1;border-radius:50%;background:#fff;transition:transform .5s var(--ease)}
+.hero.is-night .toggle .sw::after{transform:translateX(calc(var(--u)*1.3))}
+.hero-btn{position:absolute;bottom:calc(var(--u)*3);left:50%;transform:translateX(-50%);z-index:3;color:#fff}
+.hero-btn .btn{border-color:#fff;backdrop-filter:blur(10px);background:rgba(255,255,255,.1)}
+
+/* ---------- Intro ---------- */
+.intro{margin-top:-30vh;z-index:3;padding-top:calc(var(--u)*12);padding-bottom:calc(var(--u)*10)}
+.intro .big{display:flex;justify-content:space-between;align-items:flex-end}
+.intro .big .h1{font-size:calc(var(--u)*15)}
+.intro .tag{margin-top:calc(var(--u)*4);text-align:center}
+
+/* ---------- Reasons ---------- */
+.reasons-head{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:calc(var(--u)*1.5);margin-bottom:calc(var(--u)*4)}
+.reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.card{background:var(--paper);border-radius:calc(var(--u)*1);overflow:hidden;display:flex;flex-direction:column}
+.card .img{aspect-ratio:4/5}
+.card .img .ph{transition:transform 1.2s var(--ease)}
+.card:hover .img .ph{transform:scale(1.06)}
+.card .body{padding:calc(var(--u)*1.5);display:flex;flex-direction:column;gap:calc(var(--u)*1.25);flex:1}
+.card .num{font-family:var(--font-display);font-size:calc(var(--u)*3)}
+
+/* ---------- Concept ---------- */
+.concept .grid{align-items:start}
+.concept .label{grid-column:1/4}
+.concept .statement{grid-column:4/12}
+.concept .sub{grid-column:7/11;margin-top:calc(var(--u)*3)}
+.concept .wide{margin-top:calc(var(--u)*6);aspect-ratio:21/9;border-radius:calc(var(--u)*1)}
+
+/* ---------- Location ---------- */
+.loc .grid{align-items:end}
+.loc .words{grid-column:1/8}
+.loc .words .h1{font-size:calc(var(--u)*13)}
+.loc .side{grid-column:9/13;display:flex;flex-direction:column;gap:calc(var(--u)*2)}
+.loc .map{margin-top:calc(var(--u)*5);border-top:1px solid var(--line);padding-top:calc(var(--u)*2);overflow-x:auto}
+.loc .map svg{width:100%;min-width:640px;height:auto}
+.pin circle.p{animation:pulse 2.4s ease-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(3.2);opacity:0}}
+
+/* ---------- Yours ---------- */
+.yours{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center}
+.yours .stack{position:relative;z-index:2}
+.yours .a1{color:var(--sand);margin-block:-.2em -.1em}
+.yours .bgimg{position:absolute;inset:0}
+.yours .bgimg::after{content:"";position:absolute;inset:0;background:rgba(10,20,14,.45)}
+
+/* ---------- Floors ---------- */
+.apts-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:calc(var(--u)*3)}
+.tabs{display:flex;gap:calc(var(--u)*.5);flex-wrap:wrap}
+.tabs button{height:calc(var(--u)*2.6);padding-inline:calc(var(--u)*1.25);border:1px solid var(--line);border-radius:99px;transition:background .3s,color .3s,border-color .3s}
+.tabs button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.apt{display:grid;grid-template-columns:5fr 7fr;gap:calc(var(--u)*3);align-items:stretch}
+.apt-info{display:flex;flex-direction:column;gap:calc(var(--u)*2.5)}
+.facts{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.facts div{padding:calc(var(--u)*1.25) 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:.5em}
+.facts div:nth-child(odd){padding-right:var(--u)}
+.plan{background:var(--paper);border-radius:calc(var(--u)*1);overflow:hidden;min-height:60vh;display:grid;grid-template-rows:1fr auto}
+.plan .media{min-height:34vh}
+.plan .svgwrap{padding:calc(var(--u)*1.5)}
+.plan svg{width:100%;height:auto}
+.plan .room{transition:fill .3s}
+.plan .room:hover{fill:var(--sand)}
+.fade-swap{transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.fade-swap.out{opacity:0;transform:translateY(12px)}
+
+/* ---------- Amenities (pinned) ---------- */
+.amen{height:350vh} /* ~half a screen of scrolling per amenity */
+.amen-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
+.amen-media{position:relative;overflow:hidden}
+.amen-media .ph{position:absolute;inset:0;clip-path:inset(100% 0 0 0);transition:clip-path .6s cubic-bezier(.22,1,.36,1)}
+.amen-media .ph.on,.amen-media .ph.past{clip-path:inset(0 0 0 0)}
+.amen-list{display:flex;flex-direction:column;justify-content:center;padding:var(--offset);gap:calc(var(--u)*.5)}
+.amen-list li{list-style:none;opacity:.25;transition:opacity .5s}
+.amen-list li.on{opacity:1}
+.amen-list li button{display:flex;align-items:baseline;gap:calc(var(--u)*1.5);text-align:left;width:100%;cursor:pointer}
+.amen-list li button .h4{transition:transform .5s var(--ease)}
+.amen-list li:not(.on):hover,.amen-list li:not(.on):focus-within{opacity:.6}
+.amen-list li:not(.on) button:hover .h4{transform:translateX(calc(var(--u)*.6))}
+.amen-list li button:focus-visible{outline:1px solid currentColor;outline-offset:6px}
+.amen-list .desc{max-width:32em;margin-top:calc(var(--u)*2);min-height:5em}
+
+/* ---------- Stay / services ---------- */
+.space-title{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap)}
+.space-title .h1{grid-column:span 12}
+.space-title .t2{grid-column:4/13}
+.space-title .t3{grid-column:2/13}
+.space-title .a1{grid-column:6/13;margin-top:-.35em;color:var(--accent)}
+.specs{margin-top:calc(var(--u)*6);display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap)}
+.specs .lead{grid-column:1/6}
+.specs ul{grid-column:7/13;list-style:none;border-top:1px solid var(--line)}
+.specs li{display:flex;justify-content:space-between;gap:var(--u);padding:calc(var(--u)*1) 0;border-bottom:1px solid var(--line)}
+.specs li .p1{text-align:right}
+.upgrades{margin-top:calc(var(--u)*2);display:flex;gap:calc(var(--u)*.6);flex-wrap:wrap}
+.chip{border:1px solid var(--line);border-radius:99px;padding:.6em 1.2em}
+
+/* ---------- Architecture ---------- */
+.archi .frame{width:min(60vw,900px);margin-inline:auto;aspect-ratio:3/4}
+.archi .frame .ph{transform:scale(1.2)}
+.archi .cap{display:grid;grid-template-columns:1fr 2fr 1fr;align-items:end;margin-top:calc(var(--u)*3);gap:var(--gap)}
+
+/* ---------- Details ---------- */
+.info{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);border-top:1px solid var(--line)}
+.info > div{padding-top:calc(var(--u)*1.5);display:flex;flex-direction:column;gap:calc(var(--u)*1)}
+.convo{margin-top:calc(var(--u)*8);max-width:60em;margin-inline:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*2.5)}
+
+/* ---------- Final CTA + footer ---------- */
+.final{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.final .bgimg{position:absolute;inset:0}
+.final .bgimg::after{content:"";position:absolute;inset:0;background:rgba(14,24,18,.4)}
+.final .stack{position:relative;z-index:2;color:#fff;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*2);padding-inline:16px}
+.final .h1,.final .h4{color:#fff}
+.final .btn{border-color:#fff;color:#fff}
+.footer{padding-block:calc(var(--u)*5) calc(var(--u)*2)}
+.footer .top{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--gap);flex-wrap:wrap}
+.footer .logo{width:calc(var(--u)*12);min-width:140px;height:auto}
+.footer .wordmark{font-family:var(--font-display);font-size:calc(var(--u)*13);line-height:.85;text-align:center;margin-block:calc(var(--u)*5) calc(var(--u)*3);letter-spacing:-.03em;text-transform:uppercase}
+.footer .bottom{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:calc(var(--u)*1.25);gap:var(--gap);flex-wrap:wrap}
+
+/* ---------- Menu ---------- */
+.menu{position:fixed;inset:0;z-index:80;visibility:hidden}
+.menu .over{position:absolute;inset:0;background:rgba(5,10,7,.45);opacity:0;transition:opacity .6s}
+.menu .panel{position:absolute;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--night);color:var(--paper);padding:calc(var(--u)*3);display:flex;flex-direction:column;justify-content:space-between;transform:translateX(100%);transition:transform .8s var(--ease)}
+.menu.open{visibility:visible}
+.menu.open .over{opacity:1}
+.menu.open .panel{transform:none}
+.menu nav a{display:block;font-family:var(--font-display);font-size:calc(var(--u)*4);text-transform:uppercase;line-height:1.05;color:var(--paper)}
+.menu nav a:hover{color:var(--sand)}
+.menu .close{align-self:flex-end}
+
+/* ---------- Reveal helpers ---------- */
+.line-mask{display:block;overflow:hidden}
+.line-mask > span{display:block}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px){
+  :root{--u:clamp(0.62rem, 2.6vw, 1rem);--offset:16px}
+  .h1{font-size:calc(var(--u)*6)} .h3{font-size:calc(var(--u)*3.5)} .h4{font-size:calc(var(--u)*2.5)}
+  .a1{font-size:calc(var(--u)*6)} .a2{font-size:calc(var(--u)*4)}
+  .header-r .links,.header-r .cta{display:none}
+  .burger{display:inline-flex}
+  .badge{width:calc(var(--u)*4.5);height:calc(var(--u)*4.5)}
+  .hero-frame{width:92vw;border-radius:46vw 46vw 0 0}
+  .hero-title .a2{left:50%;bottom:-.95em;transform:translateX(-50%) rotate(-6deg)}
+  .hero-row{grid-template-columns:1fr;gap:var(--u);text-align:center;margin-top:calc(var(--u)*6)}
+  .hero-row .h6:last-child{text-align:center}
+  .toggle{justify-content:center}
+  .intro .big .h1,.loc .words .h1{font-size:calc(var(--u)*6.5)}
+  .reasons{grid-template-columns:1fr}
+  .concept .label,.concept .statement,.concept .sub,.loc .words,.loc .side{grid-column:1/-1}
+  .loc .side{margin-top:calc(var(--u)*2)}
+  .apt{grid-template-columns:1fr}
+  .apts-top{flex-direction:column;align-items:flex-start;gap:var(--u)}
+  .plan{min-height:auto}
+  .amen-pin{grid-template-columns:1fr;grid-template-rows:45vh 1fr}
+  .space-title .t2,.space-title .t3,.space-title .a1{grid-column:1/-1}
+  .specs .lead,.specs ul{grid-column:1/-1}
+  .archi .frame{width:100%}
+  .archi .cap{grid-template-columns:1fr}
+  .archi .cap > *{text-align:center!important}
+  .info{grid-template-columns:1fr 1fr}
+  .footer .wordmark{font-size:calc(var(--u)*5)}
+  .progress{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="type.css?v=10">
+</head>
+<body>
+<div class="intro-mark l2" id="introMark" aria-hidden="true"><img src="img/avetre-mark-white.svg" alt="">Avetre · Pink Sands Courtyard</div>
+
+<!-- Header -->
+<header class="header" id="header">
+  <a href="index.html" aria-label="Avetre home">
+    <svg class="badge" viewBox="0 0 120 120" aria-hidden="true">
+      <defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+      <g class="ring"><text font-size="8" letter-spacing="3.6" fill="currentColor" font-family="Inter, sans-serif" font-weight="500"><textPath href="#circ" textLength="286" lengthAdjust="spacing">PINK SANDS COURTYARD · AVETRE · BAHAMAS ·</textPath></text></g>
+      <svg class="badge-mark" x="41" y="45.5" width="38" height="28.2" viewBox="226 217 779 578" overflow="visible"><path d="M 238 743 L 239 747 L 241 751 L 245 755 L 250 757 L 258 757 L 261 756 L 264 754 L 266 752 L 276 736 L 279 733 L 312 684 L 323 666 L 343 637 L 352 626 L 374 604 L 387 594 L 403 584 L 417 577 L 436 570 L 448 567 L 459 565 L 468 564 L 488 564 L 502 566 L 510 568 L 521 572 L 532 577 L 548 587 L 564 600 L 588 624 L 606 645 L 610 651 L 618 660 L 643 686 L 663 704 L 684 721 L 704 735 L 731 751 L 757 763 L 783 772 L 807 778 L 834 782 L 845 783 L 968 783 L 972 782 L 980 778 L 983 775 L 984 775 L 986 773 L 986 772 L 989 769 L 992 763 L 993 759 L 993 748 L 991 741 L 960 684 L 954 675 L 944 655 L 932 635 L 928 626 L 921 613 L 917 608 L 912 597 L 895 568 L 890 557 L 833 456 L 828 449 L 816 428 L 808 412 L 788 379 L 785 372 L 780 365 L 777 358 L 735 286 L 724 271 L 708 255 L 700 249 L 692 244 L 678 237 L 666 233 L 658 231 L 644 229 L 628 229 L 613 231 L 602 234 L 589 239 L 581 243 L 573 248 L 562 256 L 543 275 L 524 302 L 483 363 L 425 452 L 418 461 L 378 523 L 375 526 L 356 555 L 344 575 L 341 578 L 329 598 L 302 638 L 290 658 L 276 678 L 240 734 Z M 582 294 L 588 290 L 602 283 L 608 281 L 622 278 L 639 278 L 650 280 L 656 282 L 665 286 L 675 293 L 685 303 L 692 312 L 698 322 L 731 386 L 766 457 L 791 506 L 814 549 L 840 602 L 874 666 L 889 692 L 900 709 L 912 725 L 918 732 L 926 740 L 926 742 L 919 748 L 908 754 L 896 758 L 888 760 L 873 762 L 853 762 L 843 761 L 831 759 L 816 755 L 797 748 L 776 737 L 771 734 L 753 721 L 738 708 L 724 694 L 716 685 L 699 664 L 697 660 L 693 656 L 688 648 L 679 636 L 672 628 L 669 624 L 667 620 L 654 603 L 648 596 L 630 578 L 617 567 L 607 560 L 597 554 L 575 543 L 555 536 L 547 534 L 528 531 L 495 531 L 486 532 L 469 535 L 457 538 L 430 547 L 410 556 L 390 568 L 385 570 L 386 568 L 389 565 L 411 533 L 423 514 L 444 485 L 513 383 L 514 380 L 548 331 L 560 315 L 577 298 Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" stroke="currentColor" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    </svg>
+  </a>
+  <div class="header-r">
+    <a href="#stay" class="cta ulink">Check<br>availability</a>
+    <div class="links l1">
+      <a href="index.html#our-homes" class="ulink">All homes</a>
+      <span>·</span>
+      <a href="#stay" class="ulink">Contact</a>
+      <button class="ulink js-menu">Menu</button>
+    </div>
+    <button class="burger btn l1 js-menu" style="border-color:currentColor">Menu</button>
+  </div>
+</header>
+<div class="scroll-ind l2"><i></i>Scroll</div>
+<div class="progress"><i id="prog"></i></div>
+
+<main id="top">
+
+<!-- 1. HERO -->
+<section class="section hero theme_color" id="hero">
+  <div class="hero-sticky">
+    <div class="hero-frame" id="heroFrame">
+      <img class="ph day" src="img/pink-sands/hero-day.jpg" srcset="img/pink-sands/hero-day-sm.jpg 1200w, img/pink-sands/hero-day.jpg 2752w, img/pink-sands/hero-day-4k.jpg 4096w" sizes="(max-aspect-ratio: 179/100) 206vh, 115vw" alt="Pink Sands Courtyard entrance by day">
+      <img class="ph night" src="img/pink-sands/hero-night.jpg" srcset="img/pink-sands/hero-night-sm.jpg 1200w, img/pink-sands/hero-night.jpg 2752w, img/pink-sands/hero-night-4k.jpg 4096w" sizes="(max-aspect-ratio: 179/100) 206vh, 115vw" alt="Pink Sands Courtyard entrance lit at night">
+    </div>
+    <div class="hero-content">
+      <div class="hero-title">
+        <span class="line-mask"><span class="h1 hero-line">Pink Sands</span></span>
+        <span class="line-mask"><span class="h1 hero-line">Courtyard</span></span>
+        <span class="a2 hero-script">Bahamas</span>
+      </div>
+      <div class="hero-row">
+        <div class="h6">Pink-sand mornings</div>
+        <div class="toggle l2">
+          <button class="on" data-mode="day">By day</button>
+          <button class="sw" aria-label="Toggle day and night view"></button>
+          <button data-mode="night">By night</button>
+        </div>
+        <div class="h6">lantern-lit nights</div>
+      </div>
+    </div>
+    <div class="hero-btn"><a class="btn l1" href="#stay"><span class="roll"><span>Check availability</span><span>Check availability</span></span></a></div>
+  </div>
+</section>
+
+<!-- 2. INTRO -->
+<section class="section arch clip theme_brand intro">
+  <div class="container">
+    <div class="big rv"><span class="h1">Harbour</span><span class="h1">Island</span></div>
+    <p class="h6 tag rv">A whitewashed courtyard villa by the pink sand, made for slow, salt-air days</p>
+  </div>
+</section>
+
+<!-- 3. REASONS -->
+<section class="section theme_brand pad" style="padding-top:0">
+  <div class="container">
+    <div class="reasons-head rv"><span class="l1">Why guests return</span><span class="l1 muted">01 — 03</span></div>
+    <div class="reasons">
+      <article class="card rv">
+        <div class="img media"><img class="ph" src="img/pink-sands/beach.jpg" srcset="img/pink-sands/beach-sm.jpg 1200w, img/pink-sands/beach.jpg 1856w" sizes="(max-width: 900px) 113vw, 35vw" alt="Pink sand beach on Harbour Island" loading="lazy"></div>
+        <div class="body"><span class="num">01</span><h3 class="h6">Pink sand past the pool</h3><p class="p1 muted">Soft blush-pink sand and calm, clear water just beyond the pool terrace.</p></div>
+      </article>
+      <article class="card rv">
+        <div class="img media"><img class="ph" src="img/pink-sands/courtyard.jpg" srcset="img/pink-sands/courtyard-sm.jpg 1200w, img/pink-sands/courtyard.jpg 1856w" sizes="(max-width: 900px) 113vw, 35vw" alt="The walled courtyard" loading="lazy"></div>
+        <div class="body"><span class="num">02</span><h3 class="h6">A private walled courtyard</h3><p class="p1 muted">Whitewashed walls, olive trees and bougainvillea make an outdoor room of your own.</p></div>
+      </article>
+      <article class="card rv">
+        <div class="img media"><img class="ph" src="img/pink-sands/pinksands-3.jpg" srcset="img/pink-sands/pinksands-3-sm.jpg 1200w, img/pink-sands/pinksands-3.jpg 2400w, img/pink-sands/pinksands-3-4k.jpg 4096w" sizes="(max-width: 900px) 209vw, 65vw" alt="Living room opening to the terrace" loading="lazy"></div>
+        <div class="body"><span class="num">03</span><h3 class="h6">Hosted by Avetre</h3><p class="p1 muted">A local team handles arrival, housekeeping and anything you need during your stay.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. CONCEPT -->
+<section class="section theme_light pad concept" id="villa">
+  <div class="container">
+    <div class="grid">
+      <div class="label l1 rv">The villa</div>
+      <h2 class="statement h4 rv">A single-storey whitewashed house built around a walled courtyard, with the pool terrace opening straight to the beach</h2>
+      <p class="sub p1 muted rv">Thick white walls and louvred shutters keep the rooms cool, while timber beams and pale stone floors run from the courtyard through the house to the sea. Agaves, olives and bougainvillea frame every view.</p>
+    </div>
+    <div class="wide media rv"><img class="ph" src="img/pink-sands/aerial.jpg" srcset="img/pink-sands/aerial-sm.jpg 1200w, img/pink-sands/aerial.jpg 3168w" sizes="(max-width: 900px) 113vw, 106vw" alt="Aerial view of the villa behind the pink sand beach" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- 5. LOCATION -->
+<section class="section clip theme_light pad loc" id="location" style="padding-top:0">
+  <div class="container">
+    <div class="grid">
+      <div class="words">
+        <span class="l1 muted rv">Harbour Island · Bahamas</span>
+        <span class="line-mask"><span class="h1 split-up">Pink</span></span>
+        <span class="line-mask"><span class="h1 split-up">Sands</span></span>
+        <span class="line-mask"><span class="h1 split-up">Beach</span></span>
+      </div>
+      <div class="side">
+        <span class="l1 rv">On the island's famous pink-sand shore</span>
+        <p class="p1 muted rv">The pastel cottages, cafés and docks of Dunmore Town are a short golf-cart ride away, with water taxis across to the North Eleuthera airport. Close enough to everything, quiet enough to forget it.</p>
+        <a class="btn l1 rv" href="#stay" style="align-self:flex-start"><span class="roll"><span>Check availability</span><span>Check availability</span></span></a>
+      </div>
+    </div>
+    <div class="map rv">
+      <svg viewBox="0 0 1200 260" fill="none" aria-label="Stylised map of Harbour Island">
+        <path d="M0 170 C120 150 200 190 320 160 S520 120 640 150 S860 200 980 150 S1140 120 1200 140" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M0 200 C150 185 260 215 380 195 S600 165 720 185 S920 225 1040 190 S1160 170 1200 180" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="4 6"/>
+        <g font-family="Inter, sans-serif" font-size="11" letter-spacing="2" fill="currentColor" font-weight="500">
+          <g><circle cx="180" cy="168" r="3" fill="currentColor"/><text x="140" y="145">DUNMORE TOWN</text></g>
+          <g><circle cx="420" cy="140" r="3" fill="currentColor"/><text x="365" y="118">GOVERNMENT DOCK</text></g>
+          <g class="pin"><circle class="p" cx="640" cy="150" r="6" fill="#e9d6b6"/><circle cx="640" cy="150" r="6" fill="#315f3e"/><text x="560" y="110" font-size="13" fill="#315f3e">PINK SANDS COURTYARD</text></g>
+          <g><circle cx="860" cy="190" r="3" fill="currentColor"/><text x="800" y="225">PINK SANDS BEACH</text></g>
+          <g><circle cx="1080" cy="145" r="3" fill="currentColor"/><text x="985" y="120">N. ELEUTHERA (ELH)</text></g>
+          <text x="20" y="250" fill-opacity=".5">ATLANTIC OCEAN</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 6. YOURS -->
+<section class="section theme_color yours clip">
+  <div class="bgimg media"><img class="ph" src="img/pink-sands/moonlit.jpg" srcset="img/pink-sands/moonlit-sm.jpg 1200w, img/pink-sands/moonlit.jpg 2752w, img/pink-sands/moonlit-4k.jpg 4096w" sizes="(max-aspect-ratio: 179/100) 201vh, 112vw" alt="" loading="lazy"></div>
+  <div class="stack">
+    <div class="h3 rv">The island you pictured</div>
+    <div class="a1 rv">yours</div>
+    <div class="h3 rv">this season</div>
+  </div>
+</section>
+
+<!-- 7. FLOORS -->
+<section class="section theme_brand pad" id="floors">
+  <div class="container">
+    <div class="apts-top">
+      <div><span class="l1 muted">Pink Sands Courtyard · Harbour Island</span><h2 class="h3 rv" style="margin-top:.3em">The house</h2></div>
+      <div class="tabs l1" role="tablist">
+        <button class="on" data-apt="0">Living &amp; kitchen</button>
+        <button data-apt="1">Bedroom wing</button>
+        <button data-apt="2">Pool terrace</button>
+      </div>
+    </div>
+    <div class="apt">
+      <div class="apt-info fade-swap" id="aptInfo">
+        <div class="facts">
+          <div><span class="l2 muted" data-k="l1">Living</span><span class="h5" data-k="v1"></span></div>
+          <div><span class="l2 muted" data-k="l2">Bedrooms</span><span class="h5" data-k="v2"></span></div>
+          <div><span class="l2 muted" data-k="l3">Baths</span><span class="h5" data-k="v3"></span></div>
+          <div><span class="l2 muted" data-k="l4">Opens to</span><span class="h5" data-k="v4"></span></div>
+        </div>
+        <p class="p1 muted" data-k="desc"></p>
+        <a class="btn fill l1" href="#stay" style="align-self:flex-start"><span class="roll"><span>Check availability</span><span>Check availability</span></span></a>
+      </div>
+      <div class="plan fade-swap" id="aptPlan">
+        <div class="media"><img class="ph" id="aptImg" src="" alt=""></div>
+        <div class="svgwrap" id="aptSvg"></div>
+      </div>
+    </div>
+    <p class="h6 center rv" style="margin-top:calc(var(--u)*6);max-width:40em;margin-inline:auto">All on one level around the courtyard: every bedroom has its own bath and opens to the garden or the sea</p>
+  </div>
+</section>
+
+<!-- 8. AMENITIES -->
+<section class="section theme_color amen" id="amenities">
+  <div class="amen-pin">
+    <div class="amen-media" id="amenMedia">
+      <img class="ph on" src="img/pink-sands/pinksands-2.jpg" srcset="img/pink-sands/pinksands-2-sm.jpg 1200w, img/pink-sands/pinksands-2.jpg 2400w, img/pink-sands/pinksands-2-4k.jpg 5715w" sizes="(max-width: 900px) max(100vw, 119vh), max(50vw, 265vh)" alt="Pool terrace with the beach beyond" loading="lazy">
+      <img class="ph" src="img/pink-sands/kitchen.jpg" srcset="img/pink-sands/kitchen-sm.jpg 1200w, img/pink-sands/kitchen.jpg 1792w" sizes="(max-width: 900px) max(100vw, 34vh), max(50vw, 75vh)" alt="Kitchen" loading="lazy">
+      <img class="ph" src="img/pink-sands/suite.jpg" srcset="img/pink-sands/suite-sm.jpg 1200w, img/pink-sands/suite.jpg 1792w" sizes="(max-width: 900px) max(100vw, 34vh), max(50vw, 75vh)" alt="Primary bedroom suite" loading="lazy">
+      <img class="ph" src="img/pink-sands/pinksands-4.jpg" srcset="img/pink-sands/pinksands-4-sm.jpg 1200w, img/pink-sands/pinksands-4.jpg 2400w, img/pink-sands/pinksands-4-4k.jpg 3944w" sizes="(max-width: 900px) max(100vw, 43vh), max(50vw, 96vh)" alt="Outdoor dining on the covered terrace" loading="lazy">
+      <img class="ph" src="img/pink-sands/beach.jpg" srcset="img/pink-sands/beach-sm.jpg 1200w, img/pink-sands/beach.jpg 1856w" sizes="(max-width: 900px) max(100vw, 36vh), max(50vw, 81vh)" alt="Pink sand beach" loading="lazy">
+    </div>
+    <div class="amen-list">
+      <span class="l1 muted" style="margin-bottom:calc(var(--u)*2)">At the villa</span>
+      <ul id="amenList">
+        <li class="on"><button type="button" data-amen="0"><span class="l2">01</span><span class="h4">Private pool</span></button></li>
+        <li><button type="button" data-amen="1"><span class="l2">02</span><span class="h4">Chef's kitchen</span></button></li>
+        <li><button type="button" data-amen="2"><span class="l2">03</span><span class="h4">Primary suite</span></button></li>
+        <li><button type="button" data-amen="3"><span class="l2">04</span><span class="h4">Outdoor dining</span></button></li>
+        <li><button type="button" data-amen="4"><span class="l2">05</span><span class="h4">The beach</span></button></li>
+      </ul>
+      <p class="p1 muted desc" id="amenDesc"></p>
+      <a class="btn l1" href="#stay" style="align-self:flex-start;border-color:#fff"><span class="roll"><span>Check availability</span><span>Check availability</span></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 9. YOUR STAY -->
+<section class="section theme_light pad clip" id="services">
+  <div class="container">
+    <div class="space-title">
+      <span class="line-mask h1"><span class="split-up">The</span></span>
+      <span class="line-mask h1 t2"><span class="split-up">Island</span></span>
+      <span class="line-mask h1 t3"><span class="split-up">to</span></span>
+      <span class="a1 rv">slow down</span>
+    </div>
+    <div class="specs">
+      <div class="lead">
+        <h3 class="h6 rv">Everything handled by Avetre's local team, so the only plan is the beach</h3>
+        <div class="upgrades rv"><span class="l2 muted" style="width:100%">On request</span><span class="chip l1">Private chef</span><span class="chip l1">Boat day to Spanish Wells</span><span class="chip l1">In-villa massage</span><span class="chip l1">Pre-stocked pantry</span></div>
+      </div>
+      <ul class="rv">
+        <li><span class="l1">Arrival</span><span class="p1 muted">Personal greeting and villa walk-through</span></li>
+        <li><span class="l1">Housekeeping</span><span class="p1 muted">Regular service during your stay</span></li>
+        <li><span class="l1">Concierge</span><span class="p1 muted">Dinner bookings, cars and excursions</span></li>
+        <li><span class="l1">Support</span><span class="p1 muted">A local team on call around the clock</span></li>
+        <li><span class="l1">Connectivity</span><span class="p1 muted">Fast Wi-Fi throughout</span></li>
+        <li><span class="l1">Comfort</span><span class="p1 muted">Air conditioning in every room</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 10. ARCHITECTURE -->
+<section class="section theme_brand pad archi clip">
+  <div class="container">
+    <p class="l1 center rv" style="margin-bottom:calc(var(--u)*3)">Architecture</p>
+    <div class="frame arch media rv"><img class="ph" src="img/pink-sands/facade.jpg" srcset="img/pink-sands/facade-sm.jpg 1200w, img/pink-sands/facade.jpg 1792w" sizes="(max-width: 900px) 125vw, min(75vw, 1125px)" alt="Whitewashed wall, shutter and lantern detail" loading="lazy"></div>
+    <div class="cap">
+      <span class="l1 muted rv">Whitewash · Shutters · Timber</span>
+      <h3 class="h5 center rv">Bahamian simplicity, built around a private courtyard</h3>
+      <span class="l1 muted rv" style="text-align:right">Cool walls for the island sun</span>
+    </div>
+  </div>
+</section>
+
+<!-- 11. STAY DETAILS -->
+<section class="section theme_light pad" id="stay">
+  <div class="container">
+    <div class="info">
+      <div class="rv"><span class="l2 muted">Managed by</span><span class="h6">Avetre</span></div>
+      <div class="rv"><span class="l2 muted">Location</span><span class="h6">Harbour Island, Bahamas</span></div>
+      <div class="rv"><span class="l2 muted">Book on</span><span class="h6">Airbnb · Vrbo</span></div>
+      <div class="rv"><span class="l2 muted">Arrival</span><p class="p1 muted">Check-in from 4pm, check-out by 11am. Early arrival on request.</p></div>
+    </div>
+    <div class="convo">
+      <p class="h5 rv">Tell us your dates and who's coming. We'll confirm availability and help shape the stay around you</p>
+      <a class="btn fill l1 rv" href="index.html#property-review"><span class="roll"><span>Check availability</span><span>Check availability</span></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 12. FINAL CTA -->
+<section class="section final theme_color">
+  <div class="bgimg media"><img class="ph" src="img/pink-sands/pinksands-2.jpg" srcset="img/pink-sands/pinksands-2-sm.jpg 1200w, img/pink-sands/pinksands-2.jpg 2400w, img/pink-sands/pinksands-2-4k.jpg 5715w" sizes="(max-aspect-ratio: 265/100) 296vh, 112vw" alt="" loading="lazy"></div>
+  <div class="stack">
+    <span class="h1 rv">Pink sand</span>
+    <span class="h4 rv">past the pool terrace</span>
+    <a class="btn l1 rv" href="#stay"><span class="roll"><span>Check availability</span><span>Check availability</span></span></a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="section theme_dark footer">
+  <div class="container">
+    <div class="top">
+      <a href="index.html" aria-label="Avetre home"><img class="logo" src="img/avetre-logo-horizontal-white.svg" alt="Avetre"></a>
+      <div style="display:flex;flex-direction:column;gap:.6em;align-items:flex-end">
+        <span class="l2 muted">Pink Sands Courtyard</span>
+        <span class="l1">Harbour Island, Bahamas</span>
+        <a href="index.html#our-homes" class="l1 ulink" style="margin-top:1em">← All Avetre homes</a>
+        <a href="#top" class="l1 ulink">To top ↑</a>
+      </div>
+    </div>
+    <div class="wordmark">Pink Sands Courtyard</div>
+    <div class="bottom l2 muted">
+      <span>© 2026 Avetre. All rights reserved</span>
+      <span>Managed and hosted by Avetre</span>
+    </div>
+  </div>
+</footer>
+</main>
+
+<!-- Menu -->
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="over js-close"></div>
+  <div class="panel">
+    <button class="close l1 ulink js-close">Close ✕</button>
+    <nav>
+      <a href="#villa" class="js-close">The villa</a>
+      <a href="#location" class="js-close">Location</a>
+      <a href="#floors" class="js-close">The house</a>
+      <a href="#amenities" class="js-close">Amenities</a>
+      <a href="#services" class="js-close">Your stay</a>
+      <a href="#stay" class="js-close">Availability</a>
+      <a href="index.html#our-homes">All homes</a>
+    </nav>
+    <img src="img/avetre-logo-horizontal-white.svg" alt="Avetre" style="width:140px">
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+/* ================= Villa content (edit facts here) ================= */
+const FLOORS = [
+  {img:'img/pink-sands/pinksands-3.jpg', alt:'Living room opening to the terrace',
+   l:['Living','Kitchen','Dining','Opens to'], v:['Open plan','Island','10 seats','Terrace'],
+   desc:'A beamed great room with living, dining and kitchen together, opening wide onto the covered terrace and the sea.',
+   rooms:[[40,40,380,240,'Living'],[420,40,220,140,'Kitchen'],[420,180,220,100,'Pantry'],[40,280,600,200,'Covered terrace'],[640,40,220,440,'Pool terrace']]},
+  {img:'img/pink-sands/suite.jpg', alt:'Primary bedroom suite',
+   l:['Suites','Bedrooms','Baths','Opens to'], v:['Primary + 2','3','3','Courtyard'],
+   desc:'Three bedroom suites around the walled courtyard, each with its own bath. The primary suite opens toward the sea.',
+   rooms:[[40,40,360,240,'Primary suite'],[400,40,240,120,'Bath'],[400,160,240,120,'Dressing'],[40,280,300,200,'Suite 2'],[340,280,300,200,'Suite 3'],[640,40,220,440,'Courtyard']]},
+  {img:'img/pink-sands/pinksands-4.jpg', alt:'Outdoor dining on the covered terrace',
+   l:['Pool','Loungers','Outdoor dining','Beach'], v:['Heated','6','10 seats','Past the wall'],
+   desc:'A pool with wide entry steps, loungers under linen umbrellas, and a long table on the covered terrace looking out to the sea.',
+   rooms:[[40,40,520,200,'Pool'],[40,240,260,240,'Sun deck'],[300,240,260,240,'Garden'],[560,40,300,440,'Outdoor dining']]}
+];
+const AMEN=[
+  'A heated pool with wide entry steps and loungers under linen umbrellas, the sea just beyond the wall.',
+  'A bright island kitchen under white beams — ready for a private chef, or just a long breakfast.',
+  'Crisp linen, a slow ceiling fan and shutters that open to the palms and the sea.',
+  'A long table on the covered terrace beside the outdoor kitchen, for lunches that run into sunset.',
+  "Harbour Island's soft pink sand and calm, clear water, right past the pool terrace."
+];
+
+/* ================= Floor tabs ================= */
+function planSVG(f){
+  let s=`<svg viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">`;
+  f.rooms.forEach(([x,y,w,h,n])=>{
+    const ext=/deck|terrace|pool|lawn|pavilion|kitchen/i.test(n) && !/^kitchen$/i.test(n);
+    s+=`<rect class="room" x="${x}" y="${y}" width="${w}" height="${h}" fill="${ext?'#dcebe8':'#fff'}" stroke="#202720" stroke-width="${ext?1:3}" ${ext?'stroke-dasharray="6 6"':''}/>`;
+    s+=`<text x="${x+w/2}" y="${y+h/2}" text-anchor="middle" font-size="13" letter-spacing="2" font-weight="500" fill="#202720">${n.toUpperCase()}</text>`;
+  });
+  return s+`</svg>`;
+}
+const aptInfo=document.getElementById('aptInfo'), aptPlan=document.getElementById('aptPlan');
+function setFloor(i){
+  const f=FLOORS[i];
+  aptInfo.querySelectorAll('[data-k]').forEach(el=>{
+    const k=el.dataset.k;
+    if(k==='desc') el.textContent=f.desc;
+    else el.textContent=(k[0]==='l'?f.l:f.v)[+k[1]-1];
+  });
+  const img=document.getElementById('aptImg'); img.src=f.img; img.alt=f.alt;
+  document.getElementById('aptSvg').innerHTML=planSVG(f);
+}
+setFloor(0);
+document.querySelectorAll('[data-apt]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-apt]').forEach(x=>x.classList.toggle('on',x===b));
+  [aptInfo,aptPlan].forEach(e=>e.classList.add('out'));
+  setTimeout(()=>{ setFloor(+b.dataset.apt); [aptInfo,aptPlan].forEach(e=>e.classList.remove('out')); },380);
+}));
+
+/* ================= Day / night ================= */
+const hero=document.getElementById('hero');
+function setMode(m){ hero.classList.toggle('is-night',m==='night'); hero.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===m)); }
+hero.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+hero.querySelector('.sw').addEventListener('click',()=>setMode(hero.classList.contains('is-night')?'day':'night'));
+
+/* ================= Menu ================= */
+const menu=document.getElementById('menu');
+document.querySelectorAll('.js-menu').forEach(b=>b.addEventListener('click',()=>{menu.classList.add('open');menu.setAttribute('aria-hidden','false')}));
+document.querySelectorAll('.js-close').forEach(b=>b.addEventListener('click',()=>{menu.classList.remove('open');menu.setAttribute('aria-hidden','true')}));
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') menu.classList.remove('open'); });
+
+/* ================= Amenities ================= */
+const amenItems=[...document.querySelectorAll('#amenList li')], amenImgs=[...document.querySelectorAll('#amenMedia .ph')], amenDesc=document.getElementById('amenDesc');
+let amenIdx=-1;
+function setAmen(i){
+  if(i===amenIdx) return; amenIdx=i;
+  amenItems.forEach((li,j)=>{ li.classList.toggle('on',j===i); li.querySelector('button').setAttribute('aria-current',String(j===i)); });
+  amenImgs.forEach((s,j)=>{ s.classList.toggle('on',j===i); s.classList.toggle('past',j<i); });
+  amenDesc.textContent=AMEN[i];
+}
+setAmen(0);
+
+// Clicking an amenity scrolls to the middle of its slice of the pinned section,
+// so clicking and scrolling always agree on which item is showing
+let scroller=null; // set to Lenis when smooth scrolling is active
+let amenLock=false, amenUnlockTimer=0; // while a click-scroll runs, scroll position doesn't drive the list
+
+// Which amenity the scroll points at. With smooth scrolling, use where the scroll is
+// heading (Lenis target) rather than where the glide currently is, so the photo
+// switches as soon as the wheel crosses into the next item.
+function syncAmen(){
+  const a=document.getElementById('amenities');
+  const top=a.getBoundingClientRect().top+scrollY;
+  const y=scroller?scroller.targetScroll:scrollY;
+  const p=Math.min(.999,Math.max(0,(y-top)/(a.offsetHeight-innerHeight)));
+  setAmen(Math.floor(p*amenItems.length));
+}
+function unlockAmen(){ clearTimeout(amenUnlockTimer); amenLock=false; syncAmen(); }
+
+document.querySelectorAll('[data-amen]').forEach(btn=>btn.addEventListener('click',()=>{
+  const i=+btn.dataset.amen, a=document.getElementById('amenities');
+  const top=a.getBoundingClientRect().top+scrollY;
+  const y=top+((i+.5)/amenItems.length)*(a.offsetHeight-innerHeight);
+  setAmen(i);                       // switch photo, name and text right away
+  amenLock=true;                    // ignore the items we pass on the way
+  clearTimeout(amenUnlockTimer);
+  amenUnlockTimer=setTimeout(unlockAmen,1100); // safety net if the scroll gets interrupted
+  if(scroller) scroller.scrollTo(y,{duration:.9,onComplete:unlockAmen});
+  else scrollTo({top:y,behavior:reduced?'auto':'smooth'});
+}));
+
+/* ================= Motion ================= */
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const header=document.getElementById('header');
+const lightSecs=[...document.querySelectorAll('.theme_light,.theme_brand')];
+const checkHeader=()=>header.classList.toggle('on-light',lightSecs.some(s=>{const r=s.getBoundingClientRect();return r.top<=60&&r.bottom>60;}));
+
+// Header state: clean at the top, floating (badge backing on) once scrolled,
+// hidden while scrolling down past the first part of the hero, back on any scroll up
+let lastHeaderY=0;
+function updateHeaderState(y){
+  const dir=y>lastHeaderY+2?1:(y<lastHeaderY-2?-1:0);
+  header.classList.toggle('is-floating',y>80);
+  if(dir===1 && y>innerHeight*.6 && !menu.classList.contains('open')) header.classList.add('is-hidden');
+  else if(dir===-1 || y<=80) header.classList.remove('is-hidden');
+  if(dir!==0) lastHeaderY=y;
+}
+
+if(!window.gsap || reduced){
+  document.documentElement.classList.remove('js-intro');
+  addEventListener('scroll',()=>{
+    checkHeader(); updateHeaderState(scrollY);
+    if(!amenLock) syncAmen();
+  },{passive:true});
+} else {
+  gsap.registerPlugin(ScrollTrigger);
+
+  let lenis;
+  if(window.Lenis){
+    lenis=new Lenis({lerp:.09});
+    scroller=lenis;
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(t=>lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+      const id=a.getAttribute('href');
+      const t=id==='#top'||id==='#'?0:document.querySelector(id); if(t===null) return;
+      e.preventDefault(); lenis.scrollTo(t,{duration:1.6});
+    }));
+  }
+
+  // Hero entrance (no scroll lock): a slim arch rises from the bottom, then widens to the full arch.
+  // Done with a clip-path mask so it never fights the scroll tween that resizes the frame.
+  gsap.set('.rv',{opacity:0,y:40});
+  const frame=document.getElementById('heroFrame');
+  const fw=frame.getBoundingClientRect().width, fh=innerHeight;
+  const slim=fw*(innerWidth<900?.42:.34);
+  const mask={top:fh, side:(fw-slim)/2, r:slim/2};
+  const drawMask=()=>{ frame.style.clipPath=`inset(${mask.top}px ${mask.side}px 0px ${mask.side}px round ${mask.r}px ${mask.r}px 0px 0px)`; };
+  drawMask();
+  // Hold the opening state (blank background + logo) now that GSAP controls it
+  const chrome='.scroll-ind,.progress,.hero-row,.hero-btn';
+  gsap.set(chrome,{opacity:0});
+  gsap.set('.header-r,.badge .ring,.badge-mark',{opacity:0});
+  gsap.set('.hero-line',{y:0,yPercent:110});
+  gsap.set('.hero-script',{opacity:0});
+  gsap.set('#introMark',{opacity:0,y:8});
+  document.documentElement.classList.remove('js-intro');
+
+  const badgeMark=document.querySelector('.badge-mark');
+
+  // 0s logo in → .45s slim arch rises (1.1s) → 1.45s centred logo fades out in place while the
+  // badge logo fades in (no gap, no movement) → 1.55s arch widens (0.9s) → 1.8s title, links
+  // and controls in → all settled by ~3s
+  const intro=gsap.timeline({onComplete:()=>{ frame.style.clipPath=''; }})
+    .to('#introMark',{opacity:1,y:0,duration:.5,ease:'power2.out'},0)
+    .to(mask,{top:0,duration:1.1,ease:'power3.inOut',onUpdate:drawMask},.45)
+    .to(mask,{side:0,r:fw/2,duration:.9,ease:'power3.inOut',onUpdate:drawMask},1.55)
+    .fromTo('#heroFrame .ph',{scale:1.15},{scale:1,duration:2.4,ease:'power3.out'},.45)
+    .to('#introMark',{opacity:0,duration:.6,ease:'power2.inOut'},1.45)   // fades where it is
+    .to(badgeMark,{opacity:1,duration:.6,ease:'power2.inOut'},1.45)      // at the same time, so one logo is always showing
+    .to('.badge .ring',{opacity:1,duration:.6,ease:'power2.out'},1.75)
+    .fromTo('.hero-line',{yPercent:110},{yPercent:0,duration:1,stagger:.1,ease:'expo.out'},1.8)
+    .fromTo('.hero-script',{opacity:0,y:20},{opacity:1,y:0,duration:.9,ease:'power3.out'},2.1)
+    .to('.header-r',{opacity:1,duration:.6,ease:'power2.out',clearProps:'opacity'},2.0)  // cleared so scroll-hide CSS works
+    .to(chrome,{opacity:1,duration:.6,ease:'power2.out'},2.0);
+
+  // If the visitor starts scrolling during the entrance, jump to its end state
+  const skipIntro=()=>{ if(intro.progress()<1) intro.progress(1); ['wheel','touchstart','keydown'].forEach(e=>removeEventListener(e,skipIntro)); };
+  ['wheel','touchstart','keydown'].forEach(e=>addEventListener(e,skipIntro,{passive:true}));
+
+  // Hero arch opens to full-bleed
+  const startW=()=>innerWidth*(innerWidth<900?.92:.72);
+  gsap.fromTo('#heroFrame',
+    {width:startW,borderTopLeftRadius:()=>startW()/2,borderTopRightRadius:()=>startW()/2},
+    {width:()=>innerWidth,borderTopLeftRadius:0,borderTopRightRadius:0,ease:'none',immediateRender:true,
+     scrollTrigger:{trigger:'#hero',start:'top top',end:'top -50%',scrub:true,invalidateOnRefresh:true}});
+  // Step 2 (next half-screen): title fades; ends exactly when the hero releases
+  gsap.to('.hero-content',{yPercent:-25,opacity:0,ease:'none',scrollTrigger:{trigger:'#hero',start:'top -50%',end:'top -100%',scrub:true}});
+
+  ScrollTrigger.batch('.rv',{start:'top 88%',onEnter:els=>gsap.to(els,{opacity:1,y:0,duration:1.1,stagger:.08,ease:'power3.out'})});
+  document.querySelectorAll('.split-up').forEach(el=>{
+    gsap.from(el,{yPercent:110,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:el.parentElement,start:'top 90%'}});
+  });
+
+  // Gentle parallax on photos
+  document.querySelectorAll('.card .img .ph,.concept .wide .ph,.final .bgimg .ph,.yours .bgimg .ph').forEach(el=>{
+    gsap.set(el,{scale:1.12});
+    gsap.fromTo(el,{yPercent:-5},{yPercent:5,ease:'none',scrollTrigger:{trigger:el.parentElement,start:'top bottom',end:'bottom top',scrub:true}});
+  });
+  gsap.fromTo('.archi .frame .ph',{scale:1.25},{scale:1,ease:'none',scrollTrigger:{trigger:'.archi .frame',start:'top bottom',end:'bottom center',scrub:true}});
+
+  ScrollTrigger.create({trigger:'#amenities',start:'top top',end:'bottom bottom',
+    onUpdate:()=>{ if(!amenLock) syncAmen(); }});
+
+  ScrollTrigger.create({start:0,end:'max',onUpdate:s=>{gsap.set('#prog',{scaleY:s.progress});checkHeader();updateHeaderState(scrollY);}});
+  checkHeader();
+  addEventListener('load',()=>ScrollTrigger.refresh());
+}
+</script>
+</body>
+</html>

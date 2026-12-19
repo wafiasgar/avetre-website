@@ -1,0 +1,40 @@
+/* Avetre shared footer: Home, Partners and Buy & sell.
+   Markup is written into each page by tools/build_nav.py from partials/footer.html. Self-contained. */
+.site-footer {
+  --footer-bg: #111412; --footer-gutter: clamp(24px, 5vw, 56px);
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased;
+}
+.site-footer *, .site-footer *::before, .site-footer *::after { box-sizing: border-box; }
+.site-footer .brand-mark { display: block; width: auto; aspect-ratio: 779 / 578; }
+.site-footer .brand-word { display: block; width: auto; aspect-ratio: 1183 / 134; }
+.site-footer { color: #f3f0ea; background: var(--footer-bg); }
+.footer-main { display: grid; grid-template-columns: minmax(240px, 1.5fr) repeat(4, minmax(130px, 1fr)); gap: clamp(32px, 4vw, 64px); padding: 96px var(--footer-gutter) 82px; }
+.footer-logo { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 28px; color: #f3f0ea; text-decoration: none; }
+.footer-logo .brand-mark { height: 24px; }
+.footer-logo .brand-word { height: 15px; }
+.footer-brand p { max-width: 320px; margin: 0; color: rgba(243,240,234,0.66); font-size: 16px; line-height: 1.5; }
+.footer-column h3 { margin: 2px 0 24px; color: rgba(243,240,234,0.92); font-size: 12px; font-weight: 760; letter-spacing: 0.24em; line-height: 1; text-transform: uppercase; }
+.footer-column a, .footer-column button {
+  display: block; margin-top: 18px; padding: 0; border: 0; color: rgba(243,240,234,0.62); background: transparent; cursor: pointer;
+  font-size: 15px; line-height: 1.35; text-align: left; text-decoration: none; transition: color 0.22s ease, transform 0.22s ease;
+}
+.footer-column a:hover, .footer-column button:hover { color: #f3f0ea; transform: translateX(2px); }
+.footer-legal {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; padding: 28px var(--footer-gutter) 98px;
+  border-top: 1px solid rgba(243,240,234,0.1); color: rgba(243,240,234,0.46); font-size: 13px; line-height: 1.4;
+}
+.footer-legal a { color: rgba(243,240,234,0.62); text-decoration: none; transition: color 0.22s ease; }
+.footer-legal a:hover { color: #f3f0ea; }
+
+@media (max-width: 1040px) {
+  .footer-main { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 860px) {
+  .footer-main { grid-template-columns: 1fr 1fr; gap: 34px; padding: 66px 24px 58px; }
+  .footer-legal { padding: 24px 24px 56px; }
+}
+@media (max-width: 640px) {
+  .footer-main { grid-template-columns: 1fr; gap: 34px; padding: 58px 18px 48px; }
+  .footer-legal { padding: 22px 18px 44px; }
+}

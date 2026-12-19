@@ -1,0 +1,96 @@
+/* Avetre type: two families on every page.
+   - Cormorant Garamond for headlines: a light display serif, in capitals for page headlines and in
+     sentence case with italic turns for section headlines (in the manner of Four Seasons' Saol Display).
+   - Inter for everything else: reading text, labels, nav, buttons, forms and figures. Labels, nav and
+     buttons are small, wide-spaced capitals.
+   Linked last on Home, Partners, Buy & sell, Charter and the three property pages, so it wins over each page's own CSS.
+   The pages' own serif variables are pointed at Cormorant here, so every serif detail follows. */
+
+:root {
+  --t-display: "Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;
+  --t-sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* the pages' own font variables */
+  --serif: var(--t-display);          /* Partners, Buy & sell, Charter */
+  --font-serif: var(--t-display);     /* Home */
+  --font-display: var(--t-display);   /* property pages */
+  --font-accent: var(--t-display);    /* property pages (was a script face) */
+}
+
+/* ---------- 1. Page headlines: light display capitals ---------- */
+.hero-copy h1, .h-xl {
+  font-family: var(--t-display); font-weight: 300; font-size: clamp(40px, 4.6vw, 68px);
+  line-height: 0.98; letter-spacing: 0.035em; text-transform: uppercase;
+}
+.hero-copy h1 em, .h-xl em { font-style: italic; font-weight: 300; letter-spacing: 0.02em; }
+/* Charter's first panel keeps its own size */
+.caption h1 { font-weight: 300; line-height: 1.02; letter-spacing: 0.035em; text-transform: uppercase; }
+/* property pages: their headlines were already capitals, set for a condensed face */
+.h1, .h2 { font-weight: 300; letter-spacing: 0.02em; }
+.h3, .h4, .h5, .h6 { letter-spacing: 0.02em; }
+/* property pages: the accent words, once in a script face, are now the display italic */
+.a1, .a2 { font-style: italic; font-weight: 300; letter-spacing: 0; }
+/* property pages: Cormorant is wider than the condensed face their display type was drawn for,
+   so the big sizes scale to about 80% (same breakpoint as the pages' own CSS) */
+.hero-title .h1, .h1 { font-size: calc(var(--u) * 9.6); line-height: 0.92; }
+.hero-title .a2 { font-size: calc(var(--u) * 6.4); bottom: -0.72em; }
+.intro .big .h1 { font-size: calc(var(--u) * 11); }
+.loc .words .h1 { font-size: calc(var(--u) * 10.4); }
+.h3 { font-size: calc(var(--u) * 4.9); }
+.h4 { font-size: calc(var(--u) * 3.3); letter-spacing: 0.01em; }
+.footer .wordmark { font-size: calc(var(--u) * 10.4); letter-spacing: 0.02em; font-weight: 300; }
+.menu nav a { font-size: calc(var(--u) * 3.4); font-weight: 300; letter-spacing: 0.02em; }
+@media (max-width: 900px) {
+  .hero-title .h1, .h1 { font-size: calc(var(--u) * 4.9); }
+  .hero-title .a2 { font-size: calc(var(--u) * 4); }
+  .intro .big .h1, .loc .words .h1 { font-size: calc(var(--u) * 5.3); }
+  /* two-word place names (e.g. HARBOUR ISLAND) stack on phones instead of running off the edge */
+  .intro .big { flex-wrap: wrap; justify-content: center; column-gap: 0.3em; }
+  .h3 { font-size: calc(var(--u) * 2.9); }
+  .h4 { font-size: calc(var(--u) * 2.1); }
+  .footer .wordmark { font-size: calc(var(--u) * 4.1); }
+}
+
+/* ---------- 2. Section headlines: display serif, sentence case, italic turns ---------- */
+.page-section h2, .closing-copy h2, .h-l {
+  font-family: var(--t-display); font-weight: 400; font-size: clamp(34px, 3.8vw, 56px);
+  line-height: 1.04; letter-spacing: 0;
+}
+.product-section h2, .operations-heading h3, .h-m {
+  font-family: var(--t-display); font-weight: 400; font-size: clamp(28px, 2.9vw, 42px);
+  line-height: 1.08; letter-spacing: 0;
+}
+.graph-info-title, .graph-core-label, .apply-done b, .review-success h3 { font-family: var(--t-display); font-weight: 400; letter-spacing: 0; }
+.h-l em, .h-m em { font-style: italic; }
+
+/* ---------- 3. Labels: small wide-spaced capitals ---------- */
+.eyebrow, .hero-label, .hero-tag, .home-card-info > p, .home-card > small, .home > small, .graph-info-eyebrow, .roles-grid h3 {
+  font-family: var(--t-sans); font-size: 11px; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase;
+}
+.footer-column h3 { font-weight: 700; letter-spacing: 0.25em; }
+/* Charter: its caption paragraphs are 14px, which used to blow the label up too */
+.caption .eyebrow { font-size: 11px; line-height: 1.4; margin: 0 0 14px; }
+/* Charter's "why" label is a deliberate italic serif line, so it keeps a regular weight (no faux bold) */
+.why-copy .eyebrow { font-weight: 400; }
+
+/* card and step titles: sans capitals */
+.home-card-info h3, .home-card-info h3 a, .home-card > b, .home > b, .benefit-copy h3, .step > b, .icon-tile > b, .terms-grid b {
+  font-family: var(--t-sans); font-size: 14px; font-weight: 700; line-height: 1.35; letter-spacing: 0.2em; text-transform: uppercase;
+}
+
+/* ---------- 4. Nav and buttons ---------- */
+.site-nav .nav-links a, .site-nav .nav-secondary {
+  font-family: var(--t-sans); font-size: 12px; font-weight: 600; letter-spacing: 0.17em; text-transform: uppercase;
+}
+.nav-cta, .cta-button, .review-submit, .form-submit {
+  font-family: var(--t-sans); font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+}
+.cta-button--hero { font-size: 11.5px; }
+.home-card-link, .homes-review-link, .link {
+  font-family: var(--t-sans); font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+}
+
+@media (max-width: 640px) {
+  /* the nav button: small capitals so the menu icon keeps its room */
+  .nav-actions .nav-cta { font-size: 10px; letter-spacing: 0.08em; padding: 0 13px; }
+  .nav-actions .nav-cta .cta-arrow { display: none; }
+}

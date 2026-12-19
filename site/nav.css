@@ -1,0 +1,201 @@
+/* Avetre shared navigation: one nav for Home, Partners and Buy & sell.
+   Markup is written into each page by tools/build_nav.py from partials/nav.html.
+   Self-contained: its own tokens, so it renders the same on every page. */
+:root { --nav-height: 66px; }
+.site-nav {
+  --nav-accent: #315f3e; --nav-accent-hover: #397049; --nav-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --nav-gutter: clamp(24px, 5vw, 56px); --nav-sage: #f4f6ef; --nav-mist: #f1f3ed; --nav-muted: #666f69; --nav-faint: #7a817c;
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; line-height: normal; -webkit-font-smoothing: antialiased;
+}
+.site-nav *, .site-nav *::before, .site-nav *::after { box-sizing: border-box; }
+.site-nav p { margin: 0; }
+/* hidden parts stay hidden whatever the page's own stylesheet does */
+.site-nav [hidden] { display: none !important; }
+.site-nav { position: fixed; inset: 0 0 auto; z-index: 50; color: #fff; }
+.announcement {
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  height: var(--announcement-height); padding: 0 18px;
+  color: #fff; background: var(--nav-accent);
+  font-size: 12px; font-weight: 650; letter-spacing: 0.01em; line-height: 1; text-decoration: none;
+  transition: background-color 0.22s ease, box-shadow 0.22s ease;
+}
+.announcement:hover { background: var(--nav-accent-hover); box-shadow: inset 0 -2px rgba(255,255,255,0.22); }
+.announcement-badge {
+  display: grid; place-items: center; width: 18px; height: 18px; flex: none;
+  color: var(--nav-accent); background: #fff; font-size: 12px; font-weight: 500;
+}
+.announcement-cta {
+  display: inline-flex; align-items: center; gap: 4px; padding-left: 9px;
+  border-left: 1px solid rgba(255,255,255,0.42); color: rgba(255,255,255,0.88);
+  font-size: 11px; white-space: nowrap;
+}
+.announcement-cta span { transition: transform 0.22s ease; }
+.announcement:hover .announcement-cta span { transform: translate(1px, -1px); }
+
+.nav-main {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 32px;
+  height: var(--nav-height); padding: 0 var(--nav-gutter);
+  background: transparent; border-bottom: 1px solid transparent;
+  transition: background-color 0.36s var(--nav-ease), border-color 0.36s var(--nav-ease), color 0.36s var(--nav-ease);
+}
+.site-nav--scrolled .nav-main {
+  color: #0d120f; background: rgba(255,255,255,0.98); border-color: rgba(16,24,18,0.1);
+  box-shadow: 0 12px 32px rgba(13,18,15,0.06);
+}
+.nav-links, .nav-actions { display: flex; align-items: center; gap: 24px; }
+/* the islands left · logo in the true centre · Charter, Ownership, Partners, Contact (and the menu icon) right */
+.nav-links { grid-column: 1; justify-self: start; justify-content: flex-start; }
+.brand-link { grid-column: 2; justify-self: center; }
+.nav-actions { grid-column: 3; justify-self: end; justify-content: flex-end; gap: 24px; }
+.nav-links a, .nav-secondary {
+  position: relative; color: rgba(255,255,255,0.9); font-size: 16px; white-space: nowrap; text-decoration: none;
+  transition: color 0.36s var(--nav-ease), transform 0.36s var(--nav-ease);
+}
+.site-nav--scrolled .nav-links a, .site-nav--scrolled .nav-secondary { color: rgba(13,18,15,0.78); }
+.nav-links a::after, .nav-secondary::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 1px;
+  background: currentColor; opacity: 0; transform: scaleX(0.3);
+  transition: opacity 0.36s var(--nav-ease), transform 0.36s var(--nav-ease);
+}
+.nav-links a:hover, .nav-secondary:hover { color: #fff; transform: translateY(-1px); }
+.site-nav--scrolled .nav-links a:hover, .site-nav--scrolled .nav-secondary:hover { color: #0d120f; }
+.nav-links a:hover::after, .nav-secondary:hover::after { opacity: 0.65; transform: scaleX(1); }
+/* the section you are reading stays underlined */
+.nav-links > a[aria-current]::after, .nav-secondary[aria-current]::after, .nav-group--current .nav-group-toggle::after { opacity: 0.9; transform: scaleX(1); }
+
+/* Homes dropdown: the three homes */
+.nav-group { position: relative; }
+.nav-group-toggle {
+  position: relative; display: inline-flex; align-items: center; gap: 7px; padding: 0; border: 0; background: none; cursor: pointer;
+  color: rgba(255,255,255,0.9); font: inherit; font-size: 16px; white-space: nowrap;
+  transition: color 0.36s var(--nav-ease), transform 0.36s var(--nav-ease);
+}
+.nav-group-toggle::after {
+  content: ""; position: absolute; left: 0; right: 17px; bottom: -5px; height: 1px;
+  background: currentColor; opacity: 0; transform: scaleX(0.3);
+  transition: opacity 0.36s var(--nav-ease), transform 0.36s var(--nav-ease);
+}
+.nav-group-toggle:hover, .nav-group-toggle[aria-expanded="true"] { color: #fff; }
+.nav-group-toggle:hover::after { opacity: 0.65; transform: scaleX(1); }
+.site-nav--scrolled .nav-group-toggle { color: rgba(13,18,15,0.78); }
+.site-nav--scrolled .nav-group-toggle:hover, .site-nav--scrolled .nav-group-toggle[aria-expanded="true"] { color: #0d120f; }
+.nav-group-toggle:focus-visible { outline: 1px solid currentColor; outline-offset: 6px; border-radius: 4px; }
+.nav-chevron { transition: transform 0.3s var(--nav-ease); }
+.nav-group-toggle[aria-expanded="true"] .nav-chevron { transform: rotate(180deg); }
+.nav-dropdown {
+  position: absolute; left: -18px; top: calc(100% + 18px); z-index: 2; display: grid; gap: 2px; width: 300px; padding: 8px;
+  border: 1px solid rgba(16,24,18,0.08); border-radius: 12px; background: #fff;
+  box-shadow: 0 24px 60px rgba(13,18,15,0.16), 0 2px 6px rgba(13,18,15,0.05);
+  animation: nav-dropdown-in 0.24s var(--nav-ease);
+}
+.nav-dropdown[hidden] { display: none; }
+.nav-dropdown::before { content: ""; position: absolute; left: 0; right: 0; top: -18px; height: 18px; }
+@keyframes nav-dropdown-in { from { opacity: 0; transform: translateY(-6px); } }
+.nav-links .nav-dropdown a {
+  display: grid; gap: 3px; padding: 11px 12px; border-radius: 8px; color: #0d120f; white-space: normal;
+  transition: background-color 0.2s ease;
+}
+.nav-links .nav-dropdown a::after { display: none; }
+.nav-links .nav-dropdown a:hover, .nav-links .nav-dropdown a:focus-visible { background: var(--nav-sage); color: #0d120f; transform: none; }
+.nav-links .nav-dropdown a[aria-current] { background: var(--nav-mist); }
+.nav-dropdown b { font-size: 15px; font-weight: 550; }
+.nav-dropdown span { font-size: 13px; line-height: 1.4; color: var(--nav-muted); }
+
+.brand-link { display: inline-flex; align-items: center; gap: 16px; color: #fff; text-decoration: none; }
+.site-nav--scrolled .brand-link { color: #0d120f; }
+.site-nav .brand-mark { display: block; height: 23px; width: auto; aspect-ratio: 779 / 578; }
+.site-nav .brand-word { display: block; height: 14px; width: auto; aspect-ratio: 1183 / 134; }
+
+/* Hamburger menu (below laptop width) */
+.nav-toggle {
+  display: none; align-items: center; justify-content: center;
+  width: 40px; height: 40px; margin-right: -8px; padding: 0; border: 0; border-radius: 8px;
+  background: transparent; color: inherit; cursor: pointer;
+}
+.nav-toggle span { position: relative; display: block; width: 20px; height: 2px; border-radius: 2px; background: currentColor; transition: background-color 0.2s ease; }
+.nav-toggle span::before, .nav-toggle span::after {
+  content: ""; position: absolute; left: 0; width: 20px; height: 2px; border-radius: 2px; background: currentColor;
+  transition: transform 0.25s var(--nav-ease), top 0.25s var(--nav-ease);
+}
+.nav-toggle span::before { top: -6px; }
+.nav-toggle span::after { top: 6px; }
+.site-nav--open .nav-toggle span { background: transparent; }
+.site-nav--open .nav-toggle span::before { top: 0; transform: rotate(45deg); }
+.site-nav--open .nav-toggle span::after { top: 0; transform: rotate(-45deg); }
+.site-nav--open .nav-main { color: #0d120f; background: rgba(255,255,255,0.98); border-color: rgba(16,24,18,0.1); }
+.nav-menu {
+  position: absolute; left: 0; right: 0; top: 100%; display: grid;
+  padding: 8px var(--nav-gutter) 20px; background: rgba(255,255,255,0.98);
+  border-bottom: 1px solid rgba(16,24,18,0.1); box-shadow: 0 24px 48px rgba(13,18,15,0.12);
+}
+.nav-menu a { padding: 14px 0; border-bottom: 1px solid rgba(16,24,18,0.08); color: rgba(13,18,15,0.85); font-size: 17px; text-decoration: none; }
+.nav-menu a:last-child { border-bottom: 0; }
+.nav-menu-heading {
+  margin: 18px 0 2px; color: var(--nav-faint); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+}
+.nav-menu-heading:first-child { margin-top: 8px; }
+.nav-menu a:has(+ .nav-menu-heading) { border-bottom: 0; }
+.nav-menu a:hover { color: #0d120f; }
+/* the islands, and the three links plus Contact, fit beside the centred logo from 1280px; below that the links fold into the menu (Contact stays) */
+@media (max-width: 1279px) {
+  .nav-links, .nav-secondary { display: none; }
+  /* links fold into the menu, so the logo returns to the left beside the menu button */
+  .brand-link { grid-column: 1; justify-self: start; }
+  .nav-toggle { display: inline-flex; }
+}
+
+/* Button on the right: same place and style on every page, the label is the page's own action */
+.nav-cta {
+  position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: 32px; padding: 0 10px 0 16px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.18); border-radius: 999px;
+  color: #fff; background: rgba(54,113,73,0.9);
+  box-shadow: inset 0 1px rgba(255,255,255,0.16), 0 10px 28px rgba(0,0,0,0.18);
+  font-size: 14px; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer;
+  transition: background-color 0.48s var(--nav-ease), box-shadow 0.48s var(--nav-ease), transform 0.48s var(--nav-ease), border-color 0.48s var(--nav-ease);
+}
+.nav-cta::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(110deg, transparent 0%, rgba(255,255,255,0.18) 45%, transparent 62%);
+  opacity: 0; transform: translateX(-80%);
+  transition: opacity 0.48s var(--nav-ease), transform 0.72s var(--nav-ease);
+}
+.nav-cta:hover { border-color: rgba(255,255,255,0.36); background: #418356; transform: translateY(-1px); box-shadow: inset 0 1px rgba(255,255,255,0.22), 0 16px 36px rgba(0,0,0,0.28); }
+.nav-cta:hover::before { opacity: 1; transform: translateX(80%); }
+.nav-cta:active { transform: translateY(0) scale(0.98); }
+.nav-cta .cta-arrow {
+  display: grid; place-items: center; width: 22px; height: 22px; border-radius: 999px; background: rgba(255,255,255,0.14);
+  transition: background-color 0.48s var(--nav-ease), transform 0.48s var(--nav-ease);
+}
+.nav-cta:hover .cta-arrow { background: rgba(255,255,255,0.24); transform: translateX(2px); }
+.nav-cta { font-family: inherit; }
+
+.nav-menu a[aria-current] { color: var(--nav-accent); }
+
+/* Logo stays visible on the white bar when the phone menu is open */
+.site-nav--open .brand-link { color: #0d120f; }
+
+@media (max-width: 860px) {
+  :root { --nav-height: 62px; }
+  .nav-main { padding: 0 22px; column-gap: 16px; }
+  .nav-toggle { margin-right: -6px; }
+  .site-nav .brand-mark { height: 19px; }
+  .site-nav .brand-word { height: 12px; }
+  .nav-actions { gap: 12px; }
+}
+@media (max-width: 640px) {
+  .announcement { gap: 7px; padding: 0 12px; font-size: 11px; }
+  .announcement-text { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .announcement-cta { gap: 0; padding-left: 0; border-left: 0; font-size: 0; }
+  .announcement-cta span { font-size: 12px; }
+  .nav-main { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 10px; padding: 0 16px; }
+  .brand-link { gap: 12px; }
+  .site-nav .brand-mark { height: 17px; }
+  .site-nav .brand-word { height: 11px; }
+  .nav-actions .nav-cta { height: 32px; gap: 8px; padding: 0 8px 0 12px; font-size: 13px; }
+  .nav-actions .cta-long { display: none; }
+  .nav-menu { padding-left: 16px; padding-right: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-nav *, .site-nav *::before, .site-nav *::after { transition: none !important; animation: none !important; }
+}

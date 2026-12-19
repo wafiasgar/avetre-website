@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+
+# Local-only working folders (not part of the website)
+renders/
+webflow/
+.claude/
+
+# Old layout template from before the Avetre site, kept locally only
+/index.html
