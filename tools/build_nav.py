@@ -1,4 +1,4 @@
-"""Write the shared Avetre nav and footer into Home, Partners and Buy & sell, and the shared footer into Charter.
+"""Write the shared Avetre nav and footer into Home, Partners, Owners and Stays, and the shared footer into Charter.
 (Charter keeps its own header; the property pages keep their own navs and footers and are never touched.)
 
     python3 tools/build_nav.py
@@ -40,6 +40,9 @@ PAGES = {
     "owners.html": dict(
         current="owners", home=False, solid=False, sub="", announcement="",
         cta=f'<a class="nav-cta" href="#introduce"><span>Contact</span>{ARROW}</a>'),
+    "stays.html": dict(
+        current="stays", home=False, solid=False, sub="", announcement="",
+        cta=f'<a class="nav-cta" href="#enquire"><span>Contact</span>{ARROW}</a>'),
     # footer only: Charter's header is its own (it changes colour with the panels)
     "charter.html": dict(nav=False, home=False),
 }

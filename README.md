@@ -13,6 +13,7 @@ All pages live in `site/`:
 | Home | `index.html` |
 | Partners | `partners.html` |
 | Owners | `owners.html` |
+| Stays (guests) | `stays.html` |
 | Charter | `charter.html` |
 | Grace Bay Pavilion (Turks & Caicos) | `grace-bay-pavilion.html` |
 | Colombier House (St. Barts) | `colombier-house.html` |
