@@ -51,7 +51,9 @@ When you change a stylesheet that a page links with a fixed `?v=` value, bump th
 The live site is https://avetre.com, served by GitHub Pages from the `gh-pages` branch, which holds the contents of `site/`. After committing changes to `main`, publish them with:
 
 ```bash
-git subtree push --prefix site origin gh-pages
+git fetch origin gh-pages
+SPLIT=$(git subtree split --prefix site main)
+git push origin "$(git commit-tree "$SPLIT^{tree}" -p origin/gh-pages -p "$SPLIT" -m 'Publish site')":refs/heads/gh-pages
 ```
 
-GitHub Pages picks up the push within a minute or two. DNS for avetre.com is at GoDaddy: four A records for `@` (185.199.108.153, .109.153, .110.153, .111.153) and a CNAME for `www` to `wafiasgar.github.io`. Email records (Microsoft 365) live there too and must stay as they are.
+This adds a commit on top of whatever `gh-pages` holds, so it never needs a force push. That matters because GitHub writes its own commits to `gh-pages` whenever the custom domain is changed in the repo's Pages settings. GitHub Pages picks up the push within a minute or two. HTTPS is enforced; the certificate covers avetre.com and www.avetre.com and GitHub renews it automatically. DNS for avetre.com is at GoDaddy: four A records for `@` (185.199.108.153, .109.153, .110.153, .111.153) and a CNAME for `www` to `wafiasgar.github.io`. Email records (Microsoft 365) live there too and must stay as they are.
