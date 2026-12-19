@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Avetre Access — Membership | Avetre</title>
+<link rel="icon" type="image/svg+xml" href="img/avetre-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Avetre Access: a membership concept for guests who return to the islands.
+   Dark and quiet like a private card programme, in Avetre's own green-black, sand and serif. */
+:root {
+  --night: #0b0f0c;
+  --night-2: #121915;
+  --night-3: #1a231d;
+  --line: rgba(233, 214, 182, 0.14);
+  --text: #ece6da;
+  --muted: rgba(236, 230, 218, 0.62);
+  --faint: rgba(236, 230, 218, 0.4);
+  --sand: #e9d6b6;
+  --green: #315f3e;
+  --serif: "Cormorant Garamond", Garamond, "Times New Roman", serif;
+  --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --gutter: clamp(20px, 4vw, 56px);
+  /* Type scale, linear method: each size grows in a straight line from the phone width (375px) to the
+     desktop width (1440px), then holds. size = intercept + slope × 100vw, clamped to the two ends. */
+  --fs-hero: clamp(3.25rem, 1.9296rem + 5.6338vw, 7rem);  /* 52px at 375 → 112px at 1440 */
+  --fs-display-xl: clamp(2.75rem, 1.3415rem + 6.0094vw, 6.75rem);  /* 44px at 375 → 108px at 1440 */
+  --fs-display-l: clamp(2.5rem, 1.5757rem + 3.9437vw, 5.125rem);  /* 40px at 375 → 82px at 1440 */
+  --fs-display-m: clamp(2.125rem, 1.3768rem + 3.1925vw, 4.25rem);  /* 34px at 375 → 68px at 1440 */
+  --fs-number: clamp(3rem, 2.6479rem + 1.5023vw, 4rem);  /* 48px at 375 → 64px at 1440 */
+  --fs-title: clamp(1.625rem, 1.3169rem + 1.3146vw, 2.5rem);  /* 26px at 375 → 40px at 1440 */
+  --fs-card: clamp(1.125rem, 1.037rem + 0.3756vw, 1.375rem);  /* 18px at 375 → 22px at 1440 */
+  --fs-lede: clamp(1rem, 0.956rem + 0.1878vw, 1.125rem);  /* 16px at 375 → 18px at 1440 */
+  --fs-body: clamp(0.9375rem, 0.8935rem + 0.1878vw, 1.0625rem);  /* 15px at 375 → 17px at 1440 */
+  --fs-small: clamp(0.875rem, 0.853rem + 0.0939vw, 0.9375rem);  /* 14px at 375 → 15px at 1440 */
+  --fs-ui: clamp(0.7812rem, 0.7702rem + 0.0469vw, 0.8125rem);  /* 12.5px at 375 → 13px at 1440 */
+  --fs-label: clamp(0.6562rem, 0.6342rem + 0.0939vw, 0.7188rem);  /* 10.5px at 375 → 11.5px at 1440 */
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--night); -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--night); color: var(--text); font-family: var(--sans); }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+.wrap { width: min(1240px, 100% - var(--gutter) * 2); margin-inline: auto; }
+.label { margin: 0; color: var(--faint); font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
+.display { margin: 0; font-family: var(--serif); font-weight: 300; text-transform: uppercase; letter-spacing: 0.03em; line-height: 0.95; text-wrap: balance; }
+.display em { font-style: italic; }
+.lede { margin: 0; color: var(--muted); font-size: var(--fs-lede); line-height: 1.6; }
+.btn {
+  display: inline-flex; align-items: center; gap: 12px; height: 46px; padding: 0 8px 0 22px; border: 1px solid rgba(233,214,182,0.4);
+  border-radius: 999px; background: var(--sand); color: var(--night); font-size: var(--fs-ui); font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; text-decoration: none; cursor: pointer; transition: transform 0.4s var(--ease), background 0.3s;
+}
+.btn i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--night); color: var(--sand); font-style: normal; }
+.btn:hover { transform: translateY(-2px); background: #f3e5cb; }
+.btn--ghost { background: transparent; color: var(--text); }
+.btn--ghost i { background: var(--sand); color: var(--night); }
+.btn--ghost:hover { background: rgba(233,214,182,0.08); }
+:focus-visible { outline: 2px solid var(--sand); outline-offset: 3px; }
+
+
+/* ---------- Below the shared header (its section row carries the local times) ---------- */
+body { padding-top: calc(var(--nav-height, 66px) + var(--nav-sub-height, 44px)); }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); align-items: center; gap: clamp(32px, 6vw, 96px); min-height: min(88vh, 860px); padding: clamp(64px, 8vw, 120px) 0; }
+.hero .display { font-size: var(--fs-hero); }
+.hero .lede { max-width: 460px; margin-top: 28px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+.card-stage { position: relative; perspective: 1400px; display: grid; place-items: center; }
+.card-stage::before { content: ""; position: absolute; width: 90%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(49,95,62,0.45), transparent 65%); filter: blur(10px); }
+.card {
+  position: relative; width: min(440px, 100%); aspect-ratio: 1.586; padding: 26px 28px; border-radius: 18px; overflow: hidden;
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(233,214,182,0.22), transparent 55%),
+    linear-gradient(135deg, #1f3527 0%, #0f1a13 55%, #0a110c 100%);
+  border: 1px solid rgba(233,214,182,0.28);
+  box-shadow: 0 50px 90px rgba(0,0,0,0.55), inset 0 1px rgba(255,255,255,0.12);
+  transform: rotateX(10deg) rotateY(-16deg) rotateZ(2deg); transition: transform 1.2s var(--ease);
+  display: grid; grid-template-rows: auto 1fr auto;
+}
+.card:hover { transform: rotateX(0) rotateY(0) rotateZ(0); }
+.card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.1) 45%, transparent 60%); transform: translateX(-60%); animation: sheen 7s var(--ease) infinite; }
+@keyframes sheen { 0%, 55% { transform: translateX(-60%); } 100% { transform: translateX(80%); } }
+.card-top { display: flex; justify-content: space-between; align-items: center; }
+.card-top img { height: 26px; width: auto; }
+.card-top span { color: var(--sand); font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; }
+.chip { width: 44px; height: 34px; margin-top: 22px; border-radius: 7px; background: linear-gradient(135deg, #e9d6b6, #b99c6c); opacity: 0.85; }
+.card-bottom { display: flex; justify-content: space-between; align-items: end; font-variant-numeric: tabular-nums; }
+.card-bottom b { display: block; font-family: var(--serif); font-weight: 400; font-size: var(--fs-card); letter-spacing: 0.08em; text-transform: uppercase; }
+.card-bottom small { display: block; margin-top: 4px; color: var(--muted); font-size: var(--fs-label); letter-spacing: 0.18em; text-transform: uppercase; }
+
+/* ---------- How you arrive ---------- */
+.arrive { position: relative; min-height: 640px; display: grid; align-items: end; overflow: hidden; border-block: 1px solid var(--line); }
+.arrive > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.arrive::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,15,12,0.92), rgba(11,15,12,0.35) 60%, rgba(11,15,12,0.15)); }
+.arrive .wrap { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 40px; padding-block: clamp(64px, 8vw, 104px); }
+.arrive .display { font-size: var(--fs-display-l); }
+.arrive .lede { max-width: 440px; margin-top: 22px; }
+.toasts { display: grid; gap: 10px; width: 280px; }
+.toast {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px;
+  background: rgba(18, 25, 21, 0.78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); font-size: var(--fs-small);
+  opacity: 0; transform: translateY(12px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+}
+.toast.is-in { opacity: 1; transform: none; }
+.toast i { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--green); color: var(--sand); font-style: normal; font-size: 13px; }
+.toast small { display: block; color: var(--faint); font-size: var(--fs-label); }
+
+/* ---------- Beginning + marquee ---------- */
+.begin { padding: clamp(88px, 11vw, 150px) 0 0; text-align: center; }
+.begin .display { font-size: var(--fs-display-xl); }
+.marquee { margin-top: clamp(48px, 6vw, 80px); padding: 16px 0; border-block: 1px solid var(--line); overflow: hidden; }
+.marquee-track { display: flex; gap: 40px; width: max-content; animation: slide 38s linear infinite; }
+.marquee span { font-family: var(--serif); font-style: italic; font-size: clamp(20px, 1.7vw, 26px); color: var(--muted); white-space: nowrap; }
+.marquee span::after { content: "·"; margin-left: 40px; color: var(--sand); font-style: normal; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* ---------- Included ---------- */
+.included { padding: clamp(88px, 11vw, 140px) 0; }
+.included-head { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 48px; }
+.included-head .display { font-size: var(--fs-display-m); }
+.included-head .lede { max-width: 380px; }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.tile { display: grid; align-content: space-between; min-height: 260px; padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--night-2); }
+.tile big { font-family: var(--serif); font-weight: 300; font-size: var(--fs-number); line-height: 0.9; color: var(--sand); }
+.tile b { display: block; font-size: var(--fs-body); font-weight: 600; }
+.tile p { margin: 8px 0 0; color: var(--muted); font-size: var(--fs-small); line-height: 1.55; }
+
+/* ---------- Network list ---------- */
+.network { padding: 0 0 clamp(88px, 11vw, 140px); }
+.network-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.network .display { font-size: var(--fs-display-m); }
+.network-img { position: sticky; top: 140px; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 14px; }
+.network-img img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.6s var(--ease); }
+.cats { margin: 36px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.cats li { display: grid; grid-template-columns: 48px 1fr; align-items: baseline; gap: 12px; padding: 22px 0; border-bottom: 1px solid var(--line); cursor: default; }
+.cats small { color: var(--faint); font-size: var(--fs-label); font-variant-numeric: tabular-nums; padding-top: 8px; }
+.cats b { font-family: var(--serif); font-weight: 400; font-size: var(--fs-title); line-height: 1; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); transition: color 0.3s; }
+.cats p { grid-column: 2; margin: 8px 0 0; color: var(--faint); font-size: var(--fs-small); line-height: 1.55; }
+.cats li:hover b, .cats li.is-on b { color: var(--text); }
+
+/* ---------- FAQ ---------- */
+.faq { padding: clamp(80px, 10vw, 128px) 0; border-top: 1px solid var(--line); }
+.faq-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 96px); }
+.faq .display { font-size: var(--fs-display-m); }
+details { border-bottom: 1px solid var(--line); }
+details:first-of-type { border-top: 1px solid var(--line); }
+summary { display: flex; justify-content: space-between; gap: 20px; padding: 22px 0; list-style: none; cursor: pointer; font-size: var(--fs-body); }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--sand); font-family: var(--serif); font-size: 26px; line-height: 0.8; transition: transform 0.3s var(--ease); }
+details[open] summary::after { transform: rotate(45deg); }
+details p { margin: 0 0 22px; max-width: 620px; color: var(--muted); font-size: var(--fs-small); line-height: 1.65; }
+
+/* ---------- Apply ---------- */
+.apply { position: relative; padding: clamp(96px, 12vw, 160px) 0; text-align: center; overflow: hidden; border-top: 1px solid var(--line); }
+.apply > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.35; }
+.apply .wrap { position: relative; }
+.apply .display { font-size: var(--fs-display-xl); }
+.apply .lede { max-width: 480px; margin: 24px auto 36px; }
+
+/* ---------- Reveal ---------- */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+@media (max-width: 1024px) {
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .hero, .network-grid, .faq-grid { grid-template-columns: 1fr; }
+  .hero { min-height: 0; text-align: left; }
+  .card-stage { padding-block: 20px; }
+  .arrive .wrap { grid-template-columns: 1fr; }
+  .arrive::after { background: linear-gradient(0deg, rgba(11,15,12,0.94) 20%, rgba(11,15,12,0.3)); }
+  .included-head { flex-direction: column; align-items: flex-start; }
+  .network-img { position: relative; top: 0; aspect-ratio: 4 / 3; }
+}
+@media (max-width: 560px) {
+  .tiles { grid-template-columns: 1fr; }
+  .tile { min-height: 200px; }
+  .toasts { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal, .toast { opacity: 1; transform: none; transition: none; }
+  .marquee-track, .card::after { animation: none; }
+}
+</style>
+<link rel="stylesheet" href="footer.css?v=d544415f">
+<link rel="stylesheet" href="nav.css?v=d544415f">
+</head>
+<body>
+
+<!-- nav:start · generated by tools/build_nav.py from partials/nav.html. Edit the partial, then run the script; do not edit this block by hand. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="avetre-mark" viewBox="226 217 779 578">
+    <path d="M 238 743 L 239 747 L 241 751 L 245 755 L 250 757 L 258 757 L 261 756 L 264 754 L 266 752 L 276 736 L 279 733 L 312 684 L 323 666 L 343 637 L 352 626 L 374 604 L 387 594 L 403 584 L 417 577 L 436 570 L 448 567 L 459 565 L 468 564 L 488 564 L 502 566 L 510 568 L 521 572 L 532 577 L 548 587 L 564 600 L 588 624 L 606 645 L 610 651 L 618 660 L 643 686 L 663 704 L 684 721 L 704 735 L 731 751 L 757 763 L 783 772 L 807 778 L 834 782 L 845 783 L 968 783 L 972 782 L 980 778 L 983 775 L 984 775 L 986 773 L 986 772 L 989 769 L 992 763 L 993 759 L 993 748 L 991 741 L 960 684 L 954 675 L 944 655 L 932 635 L 928 626 L 921 613 L 917 608 L 912 597 L 895 568 L 890 557 L 833 456 L 828 449 L 816 428 L 808 412 L 788 379 L 785 372 L 780 365 L 777 358 L 735 286 L 724 271 L 708 255 L 700 249 L 692 244 L 678 237 L 666 233 L 658 231 L 644 229 L 628 229 L 613 231 L 602 234 L 589 239 L 581 243 L 573 248 L 562 256 L 543 275 L 524 302 L 483 363 L 425 452 L 418 461 L 378 523 L 375 526 L 356 555 L 344 575 L 341 578 L 329 598 L 302 638 L 290 658 L 276 678 L 240 734 Z M 582 294 L 588 290 L 602 283 L 608 281 L 622 278 L 639 278 L 650 280 L 656 282 L 665 286 L 675 293 L 685 303 L 692 312 L 698 322 L 731 386 L 766 457 L 791 506 L 814 549 L 840 602 L 874 666 L 889 692 L 900 709 L 912 725 L 918 732 L 926 740 L 926 742 L 919 748 L 908 754 L 896 758 L 888 760 L 873 762 L 853 762 L 843 761 L 831 759 L 816 755 L 797 748 L 776 737 L 771 734 L 753 721 L 738 708 L 724 694 L 716 685 L 699 664 L 697 660 L 693 656 L 688 648 L 679 636 L 672 628 L 669 624 L 667 620 L 654 603 L 648 596 L 630 578 L 617 567 L 607 560 L 597 554 L 575 543 L 555 536 L 547 534 L 528 531 L 495 531 L 486 532 L 469 535 L 457 538 L 430 547 L 410 556 L 390 568 L 385 570 L 386 568 L 389 565 L 411 533 L 423 514 L 444 485 L 513 383 L 514 380 L 548 331 L 560 315 L 577 298 Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" stroke="currentColor" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="avetre-word" viewBox="23 837 1183 134">
+    <path d="M 1069 841 L 1066 846 L 1066 963 L 1067 965 L 1071 969 L 1073 970 L 1079 971 L 1104 970 L 1124 971 L 1195 971 L 1196 970 L 1200 970 L 1204 966 L 1205 964 L 1205 958 L 1203 954 L 1200 952 L 1182 951 L 1161 952 L 1148 951 L 1086 951 L 1085 924 L 1087 913 L 1182 913 L 1184 912 L 1187 909 L 1189 904 L 1189 902 L 1187 897 L 1185 895 L 1180 893 L 1086 892 L 1085 889 L 1087 857 L 1198 857 L 1202 855 L 1204 853 L 1206 848 L 1206 846 L 1204 841 L 1202 839 L 1196 837 L 1171 838 L 1150 837 L 1080 837 L 1074 838 Z M 853 841 L 853 842 L 851 844 L 850 847 L 850 964 L 851 966 L 855 970 L 858 971 L 861 971 L 864 970 L 867 968 L 869 965 L 869 920 L 871 918 L 919 918 L 926 925 L 933 930 L 963 957 L 977 969 L 982 971 L 984 971 L 985 970 L 988 970 L 992 966 L 993 964 L 993 957 L 992 955 L 967 932 L 957 924 L 952 919 L 959 917 L 966 917 L 970 916 L 975 914 L 984 909 L 993 900 L 998 891 L 1000 884 L 1000 871 L 998 864 L 993 855 L 984 846 L 975 841 L 966 838 L 959 837 L 861 837 L 858 838 Z M 870 857 L 879 856 L 956 856 L 962 857 L 971 861 L 977 867 L 980 873 L 980 881 L 978 886 L 976 889 L 972 893 L 965 897 L 961 898 L 947 899 L 871 899 L 869 897 Z M 659 839 L 656 844 L 656 850 L 657 852 L 661 856 L 712 856 L 714 858 L 714 964 L 715 966 L 718 969 L 723 971 L 725 971 L 726 970 L 729 970 L 733 966 L 734 964 L 735 857 L 745 856 L 788 856 L 790 855 L 793 852 L 794 850 L 794 844 L 792 840 L 787 837 L 663 837 Z M 477 842 L 475 846 L 474 851 L 475 963 L 476 965 L 480 969 L 486 971 L 502 971 L 506 970 L 527 971 L 602 971 L 608 970 L 610 968 L 611 968 L 612 967 L 614 961 L 613 957 L 612 955 L 610 953 L 604 951 L 581 952 L 562 951 L 524 951 L 498 952 L 496 951 L 496 913 L 590 913 L 594 911 L 597 906 L 597 900 L 596 898 L 592 894 L 589 893 L 495 892 L 494 860 L 495 858 L 606 857 L 610 855 L 612 853 L 613 851 L 613 843 L 612 841 L 610 839 L 604 837 L 598 837 L 588 838 L 587 837 L 563 837 L 550 838 L 537 837 L 489 837 L 483 838 Z M 239 843 L 239 851 L 254 875 L 263 888 L 280 915 L 284 923 L 290 931 L 294 939 L 303 953 L 312 966 L 313 966 L 315 968 L 319 970 L 323 971 L 327 971 L 331 970 L 335 968 L 340 963 L 376 909 L 408 859 L 411 856 L 414 851 L 414 844 L 412 840 L 407 837 L 402 837 L 399 838 L 395 842 L 352 908 L 328 944 L 325 947 L 323 945 L 317 936 L 311 925 L 303 914 L 282 881 L 273 865 L 268 857 L 262 849 L 261 846 L 257 841 L 257 840 L 252 837 L 246 837 L 243 838 L 240 841 Z M 23 961 L 24 965 L 26 968 L 29 970 L 32 971 L 35 971 L 40 969 L 42 967 L 50 954 L 64 935 L 64 934 L 167 933 L 170 936 L 186 961 L 191 967 L 191 968 L 192 969 L 197 971 L 200 971 L 203 970 L 208 965 L 208 957 L 206 953 L 204 950 L 201 947 L 199 944 L 198 941 L 195 938 L 178 911 L 139 854 L 132 845 L 132 844 L 125 839 L 117 837 L 110 838 L 103 842 L 100 845 L 44 926 L 37 938 L 30 947 L 25 955 Z M 152 913 L 79 912 L 82 907 L 85 904 L 96 887 L 114 862 L 118 861 L 147 902 Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/>
+  </symbol>
+</svg>
+<nav class="site-nav" id="site-nav" aria-label="Main navigation" data-bar="dark" data-autohide>
+  <div class="nav-main">
+    <a class="brand-link" href="index.html" aria-label="Avetre home">
+      <svg class="brand-mark" aria-hidden="true"><use href="#avetre-mark"/></svg>
+      <svg class="brand-word" aria-hidden="true"><use href="#avetre-word"/></svg>
+    </a>
+    <div class="nav-links" aria-label="Primary">
+      <div class="nav-group">
+        <button class="nav-group-toggle" type="button" aria-expanded="false" aria-controls="nav-stays">Stays <svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-dropdown" id="nav-stays" hidden>
+          <a href="grace-bay-pavilion.html"><b>Turks &amp; Caicos</b><span>Grace Bay Pavilion, Providenciales</span></a>
+          <a href="colombier-house.html"><b>St. Barts</b><span>Colombier House, Gustavia</span></a>
+          <a href="pink-sands-courtyard.html"><b>Bahamas</b><span>Pink Sands Courtyard, Harbour Island</span></a>
+          <a href="index.html#homes"><b>All stays</b><span>See all three homes and ask about dates</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-group-toggle" type="button" aria-expanded="false" aria-controls="nav-charter">Charter <svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-dropdown" id="nav-charter" hidden>
+          <a href="charter.html#jets"><b>Private jets</b><span>Island hops and nonstop flights home</span></a>
+          <a href="charter.html#yachts"><b>Yachts</b><span>Day sails and crewed weeks</span></a>
+          <a href="charter.html#cars"><b>Chauffeured cars</b><span>Airport and island drivers</span></a>
+          <a href="charter.html"><b>All of Charter</b><span>One request for the flights, the boat and every drive</span></a>
+        </div>
+      </div>
+      <a href="owners.html">Owners</a>
+      <a href="partners.html">Partners</a>
+    </div>
+    <div class="nav-actions">
+      <a class="nav-access-btn" href="access.html" aria-current="page">Access</a>
+      <a class="nav-cta" href="#apply"><span>Apply<span class="cta-long"> for access</span></span><span class="cta-arrow" aria-hidden="true">→</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span></span></button>
+    </div>
+  </div>
+  <div class="nav-sub" role="navigation" aria-label="On this page"><div class="nav-sub-links"><a href="#included" data-spy="included">Membership</a><a href="#network" data-spy="network">Network</a><a href="#faq" data-spy="faq">FAQ</a></div><p class="nav-sub-aside" aria-label="Local times"><span><i>Providenciales</i> <time data-tz="America/Grand_Turk"></time></span><span><i>Gustavia</i> <time data-tz="America/St_Barthelemy"></time></span><span><i>Harbour Island</i> <time data-tz="America/Nassau"></time></span></p></div>
+  <div class="nav-menu" id="nav-menu" hidden>
+    <p class="nav-menu-heading">Stays</p>
+    <a href="grace-bay-pavilion.html" title="Grace Bay Pavilion, Providenciales">Turks &amp; Caicos</a>
+    <a href="colombier-house.html" title="Colombier House, Gustavia">St. Barts</a>
+    <a href="pink-sands-courtyard.html" title="Pink Sands Courtyard, Harbour Island">Bahamas</a>
+    <a href="index.html#homes">All stays</a>
+    <p class="nav-menu-heading">Charter</p>
+    <a href="charter.html#jets">Private jets</a>
+    <a href="charter.html#yachts">Yachts</a>
+    <a href="charter.html#cars">Chauffeured cars</a>
+    <a href="charter.html">All of Charter</a>
+    <p class="nav-menu-heading">More from Avetre</p>
+    <a class="nav-access" href="access.html" aria-current="page">Avetre Access</a>
+    <a href="owners.html">Owners</a>
+    <a href="partners.html">Partners</a>
+  </div>
+</nav>
+<!-- nav:end -->
+
+
+<main id="top">
+  <section class="wrap hero">
+    <div class="reveal">
+      <p class="label">Avetre Access</p>
+      <h1 class="display" style="margin-top:22px">Built for <em>island</em> living</h1>
+      <p class="lede">One card. One contact. Three islands.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#apply">Apply for access <i aria-hidden="true">→</i></a>
+        <a class="btn btn--ghost" href="#included">What's included <i aria-hidden="true">↓</i></a>
+      </div>
+    </div>
+    <div class="card-stage reveal" aria-hidden="true">
+      <div class="card">
+        <div class="card-top"><img src="img/avetre-mark-white.svg" alt=""><span>Access</span></div>
+        <div class="chip"></div>
+        <div class="card-bottom">
+          <div><b>A. Member</b><small>Member since 2026</small></div>
+          <small>No. 0047</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="arrive">
+    <img src="img/colombier/hero-night-sm.jpg" alt="Colombier House lit at night above Gustavia harbour" loading="lazy">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="label">How you arrive</p>
+        <h2 class="display" style="margin-top:18px">A quieter way <em>to land</em></h2>
+        <p class="lede">One message. Everything arranged.</p>
+      </div>
+      <div class="toasts" id="toasts">
+        <div class="toast"><i>✓</i><div>Villa reserved<small>Colombier House · 12–19 Feb</small></div></div>
+        <div class="toast"><i>✓</i><div>Jet booked<small>Teterboro → St. Barts</small></div></div>
+        <div class="toast"><i>✓</i><div>Chef confirmed<small>Dinner on arrival, 8 pm</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="begin">
+    <div class="wrap reveal">
+      <p class="label">More than a stay</p>
+      <h2 class="display" style="margin-top:20px">The villa is only <em>the beginning</em></h2>
+    </div>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Turks &amp; Caicos</span><span>St. Barts</span><span>Harbour Island</span><span>Private jets</span><span>Yachts</span><span>Chefs</span><span>Boat days</span><span>Transfers</span>
+        <span>Turks &amp; Caicos</span><span>St. Barts</span><span>Harbour Island</span><span>Private jets</span><span>Yachts</span><span>Chefs</span><span>Boat days</span><span>Transfers</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="included" id="included">
+    <div class="wrap">
+      <div class="included-head reveal">
+        <h2 class="display">Membership <em>includes</em></h2>
+      </div>
+      <div class="tiles">
+        <div class="tile reveal"><big>01</big><div><b>First choice of dates</b><p>The best weeks, held for you.</p></div></div>
+        <div class="tile reveal"><big>24/7</big><div><b>A dedicated contact</b><p>One person, always.</p></div></div>
+        <div class="tile reveal"><big>03</big><div><b>One account</b><p>Every island, booked the same way.</p></div></div>
+        <div class="tile reveal"><big>∞</big><div><b>Charter, arranged</b><p>Jets, yachts and cars.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="network" id="network">
+    <div class="wrap network-grid">
+      <div class="network-img reveal"><img id="net-img" src="img/grace-bay/hero-day-sm.jpg" alt="" loading="lazy"></div>
+      <div class="reveal">
+        <p class="label">Our network</p>
+        <h2 class="display" style="margin-top:18px">Made for the places <em>you return to</em></h2>
+        <ul class="cats" id="cats">
+          <li class="is-on" data-img="img/grace-bay/hero-day-sm.jpg"><small>01</small><b>Stays</b></li>
+          <li data-img="img/charter/jet-cabin.webp"><small>02</small><b>Charter</b></li>
+          <li data-img="img/grace-bay/dining-sm.jpg"><small>03</small><b>Dining</b></li>
+          <li data-img="img/charter/yacht-tender.webp"><small>04</small><b>Experiences</b></li>
+          <li data-img="img/pink-sands/courtyard-sm.jpg"><small>05</small><b>Wellness</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="wrap faq-grid">
+      <h2 class="display reveal">Questions</h2>
+      <div class="reveal">
+        <details><summary>What is Avetre Access?</summary><p>A membership for returning guests.</p></details>
+        <details><summary>Who can join?</summary><p>Guests and owners, by application.</p></details>
+        <details><summary>What does it cost?</summary><p>To be set.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="apply" id="apply">
+    <img src="img/grace-bay/moonlit-sm.jpg" alt="" loading="lazy">
+    <div class="wrap reveal">
+      <p class="label">By application</p>
+      <h2 class="display" style="margin-top:20px">Apply for <em>access</em></h2>
+      <p class="lede">We reply to every application.</p>
+      <a class="btn" href="#apply">Start an application <i aria-hidden="true">→</i></a>
+    </div>
+  </section>
+</main>
+
+<!-- footer:start · generated by tools/build_nav.py from partials/footer.html. Edit the partial, then run the script; do not edit this block by hand. -->
+<footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="footer-logo" href="index.html" aria-label="Avetre home"><svg class="brand-mark" aria-hidden="true"><use href="#avetre-mark"/></svg><svg class="brand-word" aria-hidden="true"><use href="#avetre-word"/></svg></a>
+        <p>Full-service management for luxury villas in Turks &amp; Caicos, St. Barts, and the Bahamas.</p>
+      </div>
+      <div class="footer-column"><h3>Owners</h3><a href="owners.html#property-review">Free property review</a><a href="owners.html#how-it-works">Property memory</a><a href="owners.html#savings">Earnings calculator</a><a href="owners.html#faq">Owner FAQ</a></div>
+      <div class="footer-column"><h3>Markets</h3><a href="index.html#turks-caicos">Turks &amp; Caicos</a><a href="index.html#st-barts">St. Barts</a><a href="index.html#bahamas">Bahamas</a></div>
+      <div class="footer-column"><h3>Resources</h3><a href="owners.html#savings">Management fee guide</a><a href="owners.html#product">Getting started</a></div>
+      <div class="footer-column"><h3>Company</h3><a href="index.html#homes">Find a stay</a><a href="charter.html">Charter</a><a href="access.html">Avetre Access</a><a href="partners.html">Partners</a><a href="owners.html#owners">About Avetre</a></div>
+    </div>
+    <div class="footer-legal">
+      <span>© 2026 Avetre. All rights reserved.</span>
+      <a href="owners.html#privacy">Privacy Policy</a>
+      <a href="owners.html#terms">Terms of Service</a>
+    </div>
+  </footer>
+<!-- footer:end -->
+
+<script src="nav.js?v=d544415f"></script>
+<script>
+(function () {
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Local times in the islands and two home cities */
+  var clocks = document.querySelectorAll("time[data-tz]");
+  function tick() {
+    var now = new Date();
+    clocks.forEach(function (t) {
+      t.textContent = now.toLocaleTimeString("en-US", { timeZone: t.getAttribute("data-tz"), hour: "numeric", minute: "2-digit" })
+        .replace(/\s?(AM|PM)$/, function (m, p) { return " " + p.toLowerCase(); });
+    });
+  }
+  tick(); setInterval(tick, 15000);
+
+  /* Reveal on scroll; the arrival notes appear one after another */
+  var items = document.querySelectorAll(".reveal, #toasts");
+  function show(el) {
+    if (el.id === "toasts") {
+      el.querySelectorAll(".toast").forEach(function (t, i) { setTimeout(function () { t.classList.add("is-in"); }, reduced ? 0 : 450 * i); });
+    } else el.classList.add("is-in");
+  }
+  if (reduced || !("IntersectionObserver" in window)) items.forEach(show);
+  else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } });
+    }, { threshold: 0.2 });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  /* Network list: hovering or tapping a category swaps the picture */
+  var img = document.getElementById("net-img");
+  document.querySelectorAll("#cats li").forEach(function (li, _, all) {
+    function on() {
+      all.forEach(function (x) { x.classList.toggle("is-on", x === li); });
+      if (img.getAttribute("src") !== li.dataset.img) img.src = li.dataset.img;
+    }
+    li.addEventListener("mouseenter", on);
+    li.addEventListener("click", on);
+  });
+})();
+</script>
+</body>
+</html>

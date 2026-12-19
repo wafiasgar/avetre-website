@@ -286,10 +286,10 @@ em { font-style: italic; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
 </style>
-<link rel="stylesheet" href="nav.css?v=4b55d90d">
-<link rel="stylesheet" href="footer.css?v=4b55d90d">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="type.css?v=10">
+<link rel="stylesheet" href="nav.css?v=d544415f">
+<link rel="stylesheet" href="footer.css?v=d544415f">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="type.css?v=11">
 </head>
 <body>
 
@@ -304,30 +304,112 @@ em { font-style: italic; }
 </svg>
 <nav class="site-nav" id="site-nav" aria-label="Main navigation">
   <div class="nav-main">
-    <div class="nav-links" aria-label="Primary">
-      <a href="grace-bay-pavilion.html" title="Grace Bay Pavilion, Providenciales">Turks &amp; Caicos</a>
-      <a href="colombier-house.html" title="Colombier House, Gustavia">St. Barts</a>
-      <a href="pink-sands-courtyard.html" title="Pink Sands Courtyard, Harbour Island">Bahamas</a>
-    </div>
     <a class="brand-link" href="index.html" aria-label="Avetre home">
       <svg class="brand-mark" aria-hidden="true"><use href="#avetre-mark"/></svg>
       <svg class="brand-word" aria-hidden="true"><use href="#avetre-word"/></svg>
     </a>
+    <div class="nav-links" aria-label="Primary">
+      <div class="nav-group">
+        <button class="nav-group-toggle" type="button" aria-expanded="false" aria-controls="nav-stays">Stays <svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-dropdown" id="nav-stays" hidden>
+          <a href="grace-bay-pavilion.html"><b>Turks &amp; Caicos</b><span>Grace Bay Pavilion, Providenciales</span></a>
+          <a href="colombier-house.html"><b>St. Barts</b><span>Colombier House, Gustavia</span></a>
+          <a href="pink-sands-courtyard.html"><b>Bahamas</b><span>Pink Sands Courtyard, Harbour Island</span></a>
+          <a href="index.html#homes"><b>All stays</b><span>See all three homes and ask about dates</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-group-toggle" type="button" aria-expanded="false" aria-controls="nav-charter">Charter <svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-dropdown" id="nav-charter" hidden>
+          <a href="charter.html#jets"><b>Private jets</b><span>Island hops and nonstop flights home</span></a>
+          <a href="charter.html#yachts"><b>Yachts</b><span>Day sails and crewed weeks</span></a>
+          <a href="charter.html#cars"><b>Chauffeured cars</b><span>Airport and island drivers</span></a>
+          <a href="charter.html"><b>All of Charter</b><span>One request for the flights, the boat and every drive</span></a>
+        </div>
+      </div>
+      <a href="owners.html">Owners</a>
+      <a href="partners.html" aria-current="page">Partners</a>
+    </div>
     <div class="nav-actions">
-      <a class="nav-secondary" href="partners.html" aria-current="page">Partners</a>
-      <a class="nav-cta" href="#apply" data-form="apply"><span>Contact</span><span class="cta-arrow" aria-hidden="true">→</span></a>
+      <a class="nav-access-btn" href="access.html">Access</a>
+      <button class="nav-cta" type="button" data-request="stay"><span>Contact</span><span class="cta-arrow" aria-hidden="true">→</span></button>
       <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span></span></button>
     </div>
   </div>
   <div class="nav-menu" id="nav-menu" hidden>
-    <p class="nav-menu-heading">Stay</p>
+    <p class="nav-menu-heading">Stays</p>
     <a href="grace-bay-pavilion.html" title="Grace Bay Pavilion, Providenciales">Turks &amp; Caicos</a>
     <a href="colombier-house.html" title="Colombier House, Gustavia">St. Barts</a>
     <a href="pink-sands-courtyard.html" title="Pink Sands Courtyard, Harbour Island">Bahamas</a>
-    <p class="nav-menu-heading">Work with us</p>
+    <a href="index.html#homes">All stays</a>
+    <p class="nav-menu-heading">Charter</p>
+    <a href="charter.html#jets">Private jets</a>
+    <a href="charter.html#yachts">Yachts</a>
+    <a href="charter.html#cars">Chauffeured cars</a>
+    <a href="charter.html">All of Charter</a>
+    <p class="nav-menu-heading">More from Avetre</p>
+    <a class="nav-access" href="access.html">Avetre Access</a>
+    <a href="owners.html">Owners</a>
     <a href="partners.html" aria-current="page">Partners</a>
   </div>
 </nav>
+<!-- Contact pop-up ("Tell us the trip"), opened by any [data-request] button: data-request="stay" or "charter" picks
+     the kind, "jet", "yacht" or "car" picks Charter with that service. Written into each page by tools/build_nav.py. -->
+<dialog class="request" id="request" aria-labelledby="request-title">
+  <div class="request-bg" aria-hidden="true"><img src="img/charter/harbour.webp" alt=""></div>
+  <button class="request-close" type="button" data-close aria-label="Close">×</button>
+  <div class="request-inner">
+    <div class="request-intro">
+      <h2 id="request-title">Tell us the trip</h2>
+      <p>A villa, a charter, or both. Tell us where, when and who is travelling, and we reply with availability, options and a quote.</p>
+    </div>
+    <form class="request-form" id="request-form" novalidate>
+      <fieldset>
+        <legend>What can we arrange?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="kind" value="stay" checked><span>Stay</span></label>
+          <label class="choice"><input type="radio" name="kind" value="charter"><span>Charter</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="rq-group" data-kind="stay">
+        <legend class="visually-hidden">Your stay</legend>
+        <div class="field"><label for="rq-home">Home</label>
+          <select id="rq-home" name="home">
+            <option value="">Not sure yet</option>
+            <option value="Grace Bay Pavilion">Grace Bay Pavilion · Turks &amp; Caicos</option>
+            <option value="Colombier House">Colombier House · St. Barts</option>
+            <option value="Pink Sands Courtyard">Pink Sands Courtyard · Bahamas</option>
+          </select></div>
+        <div class="field"><label for="rq-stay-guests">Guests</label><input id="rq-stay-guests" name="guests" type="number" min="1" max="20" placeholder="2"></div>
+        <div class="field"><label for="rq-in">Check in</label><input id="rq-in" name="checkin" type="date"></div>
+        <div class="field"><label for="rq-out">Check out</label><input id="rq-out" name="checkout" type="date"></div>
+      </fieldset>
+      <fieldset class="rq-group" data-kind="charter" hidden disabled>
+        <fieldset>
+          <legend>What do you need?</legend>
+          <div class="choices">
+            <label class="choice"><input type="checkbox" name="service" value="jet"><span>Jet</span></label>
+            <label class="choice"><input type="checkbox" name="service" value="yacht"><span>Yacht</span></label>
+            <label class="choice"><input type="checkbox" name="service" value="car"><span>Car</span></label>
+          </div>
+        </fieldset>
+        <div class="field"><label for="rq-from">From</label><input id="rq-from" name="from" placeholder="City or airport"></div>
+        <div class="field"><label for="rq-to">To</label><input id="rq-to" name="to" placeholder="Island or airport"></div>
+        <div class="field"><label for="rq-date">Date</label><input id="rq-date" name="date" type="date"></div>
+        <div class="field"><label for="rq-guests">Guests</label><input id="rq-guests" name="guests" type="number" min="1" max="40" placeholder="2"></div>
+      </fieldset>
+      <div class="field"><label for="rq-name">Your name</label><input id="rq-name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="rq-email">Email</label><input id="rq-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field field--wide"><label for="rq-notes">Anything else</label><textarea id="rq-notes" name="notes" placeholder="A celebration, a private chef, children, arrival times"
+        data-stay="A celebration, a private chef, children, arrival times" data-charter="Return dates, luggage, children, the villa you are staying at"></textarea></div>
+      <button class="text-link request-send" type="submit">send request <span aria-hidden="true">→</span></button>
+    </form>
+    <div class="request-done" id="request-done" hidden>
+      <b>Thank you</b>
+      <p id="request-done-copy">We have your request and will reply by email.</p>
+    </div>
+  </div>
+</dialog>
 <!-- nav:end -->
 
 <main>
@@ -622,7 +704,7 @@ em { font-style: italic; }
           </fieldset>
           <div class="field field--wide"><label for="ap-notes">How would you like to work together?</label><textarea id="ap-notes" name="notes" placeholder="Your clients and the introductions you expect"></textarea></div>
           <button class="form-submit" type="submit">Send application<span aria-hidden="true">→</span></button>
-          <p class="form-legal">By applying, you agree that Avetre may contact you about a partnership. See our <a href="index.html#privacy">Privacy Policy</a>.</p>
+          <p class="form-legal">By applying, you agree that Avetre may contact you about a partnership. See our <a href="owners.html#privacy">Privacy Policy</a>.</p>
         </form>
         <form class="form" id="refer-form" role="tabpanel" aria-labelledby="switch-refer" hidden novalidate>
           <p class="form-intro">We'll reply to you before we contact the owner.</p>
@@ -641,7 +723,7 @@ em { font-style: italic; }
           </div>
           <div class="field field--wide"><label for="rf-notes">Anything we should know?</label><textarea id="rf-notes" name="notes" placeholder="Bedrooms, current rentals, best way to reach the owner"></textarea></div>
           <button class="form-submit" type="submit">Send referral<span aria-hidden="true">→</span></button>
-          <p class="form-legal">By sending, you agree that Avetre may contact you about this referral. See our <a href="index.html#privacy">Privacy Policy</a>.</p>
+          <p class="form-legal">By sending, you agree that Avetre may contact you about this referral. See our <a href="owners.html#privacy">Privacy Policy</a>.</p>
         </form>
         <div class="apply-done" id="apply-done" hidden>
           <b>Thank you</b>
@@ -672,20 +754,20 @@ em { font-style: italic; }
         <a class="footer-logo" href="index.html" aria-label="Avetre home"><svg class="brand-mark" aria-hidden="true"><use href="#avetre-mark"/></svg><svg class="brand-word" aria-hidden="true"><use href="#avetre-word"/></svg></a>
         <p>Full-service management for luxury villas in Turks &amp; Caicos, St. Barts, and the Bahamas.</p>
       </div>
-      <div class="footer-column"><h3>Owners</h3><a href="index.html#property-review">Free property review</a><a href="index.html#how-it-works">Property memory</a><a href="index.html#savings">Earnings calculator</a><a href="index.html#faq">Owner FAQ</a></div>
-      <div class="footer-column"><h3>Markets</h3><a href="index.html#our-homes">Turks &amp; Caicos</a><a href="index.html#our-homes">St. Barts</a><a href="index.html#our-homes">Bahamas</a></div>
-      <div class="footer-column"><h3>Resources</h3><a href="index.html#savings">Management fee guide</a><a href="index.html#product">Getting started</a></div>
-      <div class="footer-column"><h3>Company</h3><a href="index.html#our-homes">Find a stay</a><a href="partners.html">Partners</a><a href="index.html#owners">About Avetre</a></div>
+      <div class="footer-column"><h3>Owners</h3><a href="owners.html#property-review">Free property review</a><a href="owners.html#how-it-works">Property memory</a><a href="owners.html#savings">Earnings calculator</a><a href="owners.html#faq">Owner FAQ</a></div>
+      <div class="footer-column"><h3>Markets</h3><a href="index.html#turks-caicos">Turks &amp; Caicos</a><a href="index.html#st-barts">St. Barts</a><a href="index.html#bahamas">Bahamas</a></div>
+      <div class="footer-column"><h3>Resources</h3><a href="owners.html#savings">Management fee guide</a><a href="owners.html#product">Getting started</a></div>
+      <div class="footer-column"><h3>Company</h3><a href="index.html#homes">Find a stay</a><a href="charter.html">Charter</a><a href="access.html">Avetre Access</a><a href="partners.html">Partners</a><a href="owners.html#owners">About Avetre</a></div>
     </div>
     <div class="footer-legal">
       <span>© 2026 Avetre. All rights reserved.</span>
-      <a href="index.html#privacy">Privacy Policy</a>
-      <a href="index.html#terms">Terms of Service</a>
+      <a href="owners.html#privacy">Privacy Policy</a>
+      <a href="owners.html#terms">Terms of Service</a>
     </div>
   </footer>
 <!-- footer:end -->
 
-<script src="nav.js?v=4b55d90d"></script>
+<script src="nav.js?v=d544415f"></script>
 <script>
 (function () {
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
