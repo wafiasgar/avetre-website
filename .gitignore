@@ -8,3 +8,7 @@ webflow/
 
 # Old layout template from before the Avetre site, kept locally only
 /index.html
+
+# Photo supplied for reference, rights unclear; not used on any page
+site/img/buy-sell/hero-pool.webp
+site/img/buy-sell/hero-pool-portrait.webp
